@@ -218,16 +218,45 @@
 
         .workspace {
             display: grid;
-            grid-template-columns: minmax(340px, 460px) 1fr;
-            gap: 24px;
+            grid-template-columns: var(--editor-width, 460px) 10px 1fr;
+            gap: 10px;
             padding: 24px;
-            max-width: 1480px;
+            max-width: 1600px;
             width: 100%;
             margin: 0 auto;
+            align-items: start;
+        }
+
+        .panel-resizer {
+            width: 10px;
+            min-height: 420px;
+            height: 100%;
+            cursor: col-resize;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            user-select: none;
+            touch-action: none;
+        }
+
+        .panel-resizer::before {
+            content: '';
+            width: 3px;
+            height: 64px;
+            border-radius: 999px;
+            background: rgba(197, 179, 88, 0.32);
+            transition: background 0.15s, height 0.15s;
+        }
+
+        .panel-resizer:hover::before,
+        .panel-resizer.dragging::before {
+            background: var(--gold);
+            height: 110px;
         }
 
         @media (max-width: 1080px) {
-            .workspace { grid-template-columns: 1fr; }
+            .workspace { grid-template-columns: 1fr; gap: 20px; }
+            .panel-resizer { display: none; }
         }
 
         .editor-card {
@@ -261,6 +290,272 @@
             min-height: 210px;
             resize: vertical;
             line-height: 1.55;
+        }
+
+        /* Rich Text Editor & Toolbar */
+        .rte-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px;
+            padding: 6px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border);
+            border-bottom: none;
+            border-radius: 10px 10px 0 0;
+            position: relative;
+        }
+
+        .rte-btn {
+            background: transparent;
+            border: 1px solid transparent;
+            color: var(--text);
+            border-radius: 6px;
+            padding: 5px 7px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            line-height: 1.2;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            transition: background 0.15s, border-color 0.15s;
+        }
+
+        .rte-btn:hover {
+            background: rgba(197, 179, 88, 0.16);
+            border-color: rgba(197, 179, 88, 0.35);
+        }
+
+        .rte-sep {
+            width: 1px;
+            background: var(--border);
+            margin: 2px 3px;
+        }
+
+        .rte-dropdown {
+            position: relative;
+            display: inline-flex;
+        }
+
+        .rte-menu {
+            position: absolute;
+            top: calc(100% + 4px);
+            left: 0;
+            z-index: 25;
+            display: none;
+            flex-direction: column;
+            min-width: 165px;
+            padding: 5px;
+            background: #1d1a17;
+            border: 1px solid var(--gold);
+            border-radius: 10px;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
+        }
+
+        .rte-menu button {
+            background: transparent;
+            border: none;
+            color: var(--text);
+            text-align: left;
+            padding: 7px 10px;
+            border-radius: 6px;
+            font-size: 12.5px;
+            cursor: pointer;
+        }
+
+        .rte-menu button:hover {
+            background: rgba(197, 179, 88, 0.18);
+            color: var(--gold);
+        }
+
+        .rte-table-actions {
+            display: none;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 4px;
+            padding: 4px 7px;
+            background: rgba(197, 179, 88, 0.08);
+            border-left: 1px solid var(--border);
+            border-right: 1px solid var(--border);
+            font-size: 11px;
+            color: var(--muted);
+        }
+
+        .rte-table-actions .tbl-grp {
+            display: inline-flex;
+            align-items: center;
+            gap: 2px;
+            padding-right: 6px;
+            border-right: 1px solid var(--border);
+        }
+
+        .rte-table-actions button {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid var(--border);
+            color: var(--text);
+            border-radius: 4px;
+            padding: 2px 6px;
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
+            line-height: 1.25;
+        }
+
+        .rte-table-actions button:hover {
+            border-color: var(--gold);
+            color: var(--gold);
+        }
+
+        .rte-table-actions button.danger:hover {
+            border-color: #e74c3c;
+            color: #ff7b88;
+        }
+
+        .rte-editor-wrap {
+            position: relative;
+        }
+
+        .rte-table-drag-handle {
+            position: absolute;
+            z-index: 15;
+            display: none;
+            align-items: center;
+            gap: 4px;
+            padding: 2px 7px;
+            background: #231f1a;
+            border: 1px solid var(--gold);
+            border-radius: 6px;
+            color: var(--gold);
+            font-size: 10.5px;
+            font-weight: 600;
+            cursor: grab;
+            user-select: none;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+        }
+
+        .rte-table-drag-handle:active {
+            cursor: grabbing;
+        }
+
+        .rte-drop-line {
+            position: absolute;
+            left: 10px;
+            right: 10px;
+            height: 2px;
+            background: var(--gold);
+            box-shadow: 0 0 8px rgba(197, 179, 88, 0.8);
+            pointer-events: none;
+            display: none;
+            z-index: 14;
+        }
+
+        .rte-color-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            padding: 6px 8px;
+            align-items: center;
+        }
+
+        .rte-color-ball {
+            width: 20px !important;
+            height: 20px !important;
+            padding: 0 !important;
+            border-radius: 50% !important;
+            border: 1.5px solid rgba(255, 255, 255, 0.35) !important;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .rte-color-ball:hover {
+            transform: scale(1.12);
+            border-color: var(--gold) !important;
+        }
+
+        .rte-color-dot {
+            width: 11px;
+            height: 11px;
+            border-radius: 50%;
+            display: inline-block;
+            border: 1px solid rgba(255, 255, 255, 0.45);
+            background: #2D1A10;
+        }
+
+        .rte-table-popover {
+            position: absolute;
+            top: calc(100% + 4px);
+            left: 6px;
+            z-index: 20;
+            display: none;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 10px;
+            background: #1d1a17;
+            border: 1px solid var(--gold);
+            border-radius: 10px;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
+            font-size: 12px;
+        }
+
+        .rte-table-popover input {
+            width: 48px;
+            padding: 4px 6px;
+            background: rgba(255, 255, 255, 0.07);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            color: var(--text);
+            font-size: 12px;
+            text-align: center;
+        }
+
+        .rte-editor {
+            min-height: 220px;
+            max-height: 420px;
+            overflow-y: auto;
+            font-size: var(--body-font-size, 14.5px);
+            line-height: var(--body-line-height, 1.65);
+            border-radius: 0 0 10px 10px;
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+
+        .rte-editor:empty::before {
+            content: attr(data-placeholder);
+            color: rgba(166, 153, 140, 0.55);
+            pointer-events: none;
+        }
+
+        .rte-editor ul, .rte-editor ol {
+            padding-left: 22px;
+            margin: 4px 0;
+        }
+
+        .rte-editor p, .rte-editor div {
+            margin: 0 0 var(--body-para-gap, 8px);
+        }
+
+        .rte-editor p:last-child, .rte-editor div:last-child {
+            margin-bottom: 0;
+        }
+
+        .rte-editor table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 8px 0;
+            font-size: 13px;
+        }
+
+        .rte-editor th, .rte-editor td {
+            border: 1px solid rgba(197, 179, 88, 0.45);
+            padding: 5px 8px;
+            min-width: 40px;
+            text-align: left;
+        }
+
+        .rte-editor th {
+            background: rgba(197, 179, 88, 0.14);
+            color: var(--gold);
         }
 
         .status-bar {
@@ -421,12 +716,52 @@
         }
 
         .lh-body {
-            font-size: 14.5px;
-            line-height: 1.65;
+            font-size: var(--body-font-size, 14.5px);
+            line-height: var(--body-line-height, 1.65);
             color: #2D1A10;
-            white-space: pre-wrap;
             word-break: break-word;
             margin-bottom: 22px;
+        }
+
+        .lh-body p, .lh-body div {
+            margin: 0 0 var(--body-para-gap, 8px);
+        }
+
+        .lh-body p:last-child, .lh-body div:last-child {
+            margin-bottom: 0;
+        }
+
+        .lh-body ul, .lh-body ol {
+            padding-left: 24px;
+            margin: 6px 0 10px;
+        }
+
+        .lh-body li {
+            margin-bottom: 3px;
+        }
+
+        .lh-body blockquote {
+            margin: 6px 0 10px 24px;
+        }
+
+        .lh-body table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 10px 0 14px;
+            font-size: 13.5px;
+        }
+
+        .lh-body th, .lh-body td {
+            border: 1px solid rgba(197, 179, 88, 0.65);
+            padding: 7px 10px;
+            text-align: left;
+            vertical-align: top;
+        }
+
+        .lh-body th {
+            background: #F6EFE3;
+            color: #6B4226;
+            font-weight: 700;
         }
 
         .lh-signoff {
@@ -651,7 +986,7 @@
                 <img src="./yatramore_logo_circular.png" alt="YatrAmore" />
                 <div>
                     <div class="topbar-title">YatrAmore Letterhead Studio</div>
-                    <div style="font-size: 12px; color: var(--muted);">150–300 KB Compressed PDF &bull; Auto Drive &amp; QR Registry</div>
+                    <div style="font-size: 12px; color: var(--muted);">Official Correspondence &bull; Cloud Archive &amp; QR Verification</div>
                 </div>
             </div>
             <div class="topbar-actions">
@@ -716,8 +1051,122 @@
                 </div>
 
                 <div class="field">
-                    <label for="doc-body">Body Text (Enter = new line, emojis &amp; symbols supported)</label>
-                    <textarea id="doc-body" class="input" placeholder="Write your letter body manually here..."></textarea>
+                    <label for="doc-body">Body Text (Rich formatting, Tab indent, Alignment &amp; Tables)</label>
+                    <div class="rte-toolbar" id="rte-toolbar" role="toolbar" aria-label="Body formatting">
+                        <button type="button" class="rte-btn" data-cmd="undo" title="Undo (⌘Z / Ctrl+Z)">&#8630;</button>
+                        <button type="button" class="rte-btn" data-cmd="redo" title="Redo (⌘⇧Z / Ctrl+Y)">&#8631;</button>
+                        <span class="rte-sep"></span>
+                        <button type="button" class="rte-btn" data-cmd="bold" title="Bold (⌘B / Ctrl+B)"><strong>B</strong></button>
+                        <button type="button" class="rte-btn" data-cmd="italic" title="Italic (⌘I / Ctrl+I)"><em>I</em></button>
+                        <button type="button" class="rte-btn" data-cmd="underline" title="Underline (⌘U / Ctrl+U)"><u>U</u></button>
+                        <div class="rte-dropdown">
+                            <button type="button" class="rte-btn" id="rte-size-btn" title="Font Size" aria-label="Font Size">
+                                <span id="rte-size-label" style="font-size: 11.5px;">14.5</span>
+                                <span style="font-size: 9px; opacity: 0.8;">&#9662;</span>
+                            </button>
+                            <div class="rte-menu" id="rte-size-menu" style="min-width: 140px;">
+                                <button type="button" data-fs="12px">12px &mdash; Small</button>
+                                <button type="button" data-fs="13px">13px &mdash; Compact</button>
+                                <button type="button" data-fs="14.5px">14.5px &mdash; Standard</button>
+                                <button type="button" data-fs="16px">16px &mdash; Large</button>
+                                <button type="button" data-fs="18px">18px &mdash; Display</button>
+                            </div>
+                        </div>
+                        <div class="rte-dropdown">
+                            <button type="button" class="rte-btn" id="rte-color-btn" title="Text Color" aria-label="Text Color">
+                                <span style="font-weight: 700;">A</span>
+                                <span class="rte-color-dot" id="rte-color-dot"></span>
+                            </button>
+                            <div class="rte-menu" id="rte-color-menu" style="min-width: 196px;">
+                                <button type="button" data-color="#2D1A10" style="font-weight: 600;">&#8634; Default (Letter Ink)</button>
+                                <div class="rte-color-grid">
+                                    <button type="button" class="rte-color-ball" data-color="#2D1A10" style="background: #2D1A10;" title="Letter Ink"></button>
+                                    <button type="button" class="rte-color-ball" data-color="#6B4226" style="background: #6B4226;" title="YatrAmore Brown"></button>
+                                    <button type="button" class="rte-color-ball" data-color="#9E8628" style="background: #9E8628;" title="Antique Gold"></button>
+                                    <button type="button" class="rte-color-ball" data-color="#7A5A44" style="background: #7A5A44;" title="Warm Muted"></button>
+                                    <button type="button" class="rte-color-ball" data-color="#A93226" style="background: #A93226;" title="Crimson"></button>
+                                    <button type="button" class="rte-color-ball" data-color="#1E6B52" style="background: #1E6B52;" title="Forest Green"></button>
+                                    <button type="button" class="rte-color-ball" data-color="#24527A" style="background: #24527A;" title="Royal Navy"></button>
+                                    <input type="color" id="rte-color-picker" value="#6B4226" title="Custom Color Ball" style="width: 24px; height: 22px; padding: 0; border: none; background: transparent; cursor: pointer;" />
+                                </div>
+                            </div>
+                        </div>
+                        <span class="rte-sep"></span>
+                        <button type="button" class="rte-btn" data-cmd="justifyLeft" title="Align Left" aria-label="Align Left">
+                            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><line x1="2" y1="3.5" x2="14" y2="3.5"/><line x1="2" y1="6.5" x2="10" y2="6.5"/><line x1="2" y1="9.5" x2="14" y2="9.5"/><line x1="2" y1="12.5" x2="9" y2="12.5"/></svg>
+                        </button>
+                        <button type="button" class="rte-btn" data-cmd="justifyCenter" title="Align Center" aria-label="Align Center">
+                            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><line x1="2" y1="3.5" x2="14" y2="3.5"/><line x1="4" y1="6.5" x2="12" y2="6.5"/><line x1="2" y1="9.5" x2="14" y2="9.5"/><line x1="4.5" y1="12.5" x2="11.5" y2="12.5"/></svg>
+                        </button>
+                        <button type="button" class="rte-btn" data-cmd="justifyRight" title="Align Right" aria-label="Align Right">
+                            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><line x1="2" y1="3.5" x2="14" y2="3.5"/><line x1="6" y1="6.5" x2="14" y2="6.5"/><line x1="2" y1="9.5" x2="14" y2="9.5"/><line x1="7" y1="12.5" x2="14" y2="12.5"/></svg>
+                        </button>
+                        <button type="button" class="rte-btn" data-cmd="justifyFull" title="Justify" aria-label="Justify">
+                            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><line x1="2" y1="3.5" x2="14" y2="3.5"/><line x1="2" y1="6.5" x2="14" y2="6.5"/><line x1="2" y1="9.5" x2="14" y2="9.5"/><line x1="2" y1="12.5" x2="14" y2="12.5"/></svg>
+                        </button>
+                        <span class="rte-sep"></span>
+                        <div class="rte-dropdown">
+                            <button type="button" class="rte-btn" id="rte-list-btn" title="List Options" aria-label="List Options">
+                                <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="2.8" cy="4" r="0.8" fill="currentColor"/><line x1="5.5" y1="4" x2="14" y2="4"/><circle cx="2.8" cy="8" r="0.8" fill="currentColor"/><line x1="5.5" y1="8" x2="14" y2="8"/><circle cx="2.8" cy="12" r="0.8" fill="currentColor"/><line x1="5.5" y1="12" x2="14" y2="12"/></svg>
+                                <span style="font-size: 9px; opacity: 0.8;">&#9662;</span>
+                            </button>
+                            <div class="rte-menu" id="rte-list-menu">
+                                <button type="button" data-list-cmd="insertUnorderedList" data-list-style="disc">&bull; Bullet (Disc)</button>
+                                <button type="button" data-list-cmd="insertUnorderedList" data-list-style="circle">&#9702; Circle</button>
+                                <button type="button" data-list-cmd="insertUnorderedList" data-list-style="square">&#9642; Square</button>
+                                <button type="button" data-list-cmd="insertOrderedList" data-list-style="decimal">1. Numbered (1, 2, 3)</button>
+                                <button type="button" data-list-cmd="insertOrderedList" data-list-style="lower-alpha">a. Letters (a, b, c)</button>
+                                <button type="button" data-list-cmd="insertOrderedList" data-list-style="lower-roman">i. Roman (i, ii, iii)</button>
+                            </div>
+                        </div>
+                        <button type="button" class="rte-btn" data-cmd="indent" title="Indent (Tab)">&#8677;</button>
+                        <button type="button" class="rte-btn" data-cmd="outdent" title="Outdent (Shift+Tab)">&#8676;</button>
+                        <div class="rte-dropdown">
+                            <button type="button" class="rte-btn" id="rte-spacing-btn" title="Line Spacing" aria-label="Line Spacing">
+                                <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 2.5v11M2 4l1.5-1.5L5 4M2 12l1.5 1.5L5 12"/><line x1="7.5" y1="4" x2="14.5" y2="4"/><line x1="7.5" y1="8" x2="14.5" y2="8"/><line x1="7.5" y1="12" x2="14.5" y2="12"/></svg>
+                                <span style="font-size: 9px; opacity: 0.8;">&#9662;</span>
+                            </button>
+                            <div class="rte-menu" id="rte-spacing-menu" style="min-width: 185px;">
+                                <div style="padding: 4px 10px; font-size: 10px; text-transform: uppercase; letter-spacing: 0.7px; color: var(--gold); font-weight: 700;">Line Spacing</div>
+                                <button type="button" data-lh="1.15">1.15 &mdash; Compact</button>
+                                <button type="button" data-lh="1.35">1.35 &mdash; Tight</button>
+                                <button type="button" data-lh="1.5">1.50 &mdash; Cozy</button>
+                                <button type="button" data-lh="1.65">1.65 &mdash; Standard</button>
+                                <button type="button" data-lh="1.85">1.85 &mdash; Relaxed</button>
+                                <button type="button" data-lh="2.0">2.00 &mdash; Double</button>
+                                <div style="height: 1px; background: var(--border); margin: 4px 6px;"></div>
+                                <div style="padding: 4px 10px; font-size: 10px; text-transform: uppercase; letter-spacing: 0.7px; color: var(--gold); font-weight: 700;">Paragraph Space</div>
+                                <button type="button" data-pg="0px">0px &mdash; None</button>
+                                <button type="button" data-pg="4px">4px &mdash; Tight</button>
+                                <button type="button" data-pg="8px">8px &mdash; Standard</button>
+                                <button type="button" data-pg="12px">12px &mdash; Airy</button>
+                                <button type="button" data-pg="16px">16px &mdash; Wide</button>
+                                <button type="button" data-pg="22px">22px &mdash; Extra</button>
+                            </div>
+                        </div>
+                        <span class="rte-sep"></span>
+                        <button type="button" class="rte-btn" id="rte-table-btn" title="Insert Table">+ Table</button>
+                        <div class="rte-table-popover" id="rte-table-popover">
+                            <span>Rows</span>
+                            <input type="number" id="rte-table-rows" min="1" max="15" value="3" />
+                            <span>&times; Cols</span>
+                            <input type="number" id="rte-table-cols" min="1" max="8" value="2" />
+                            <button type="button" class="btn btn-gold" id="rte-table-insert" style="padding: 4px 10px; font-size: 12px;">Insert</button>
+                        </div>
+                    </div>
+                    <div class="rte-table-actions" id="rte-table-actions">
+                        <span class="tbl-grp"><span>Move</span><button type="button" id="tbl-move-up" title="Move table up one line">&uarr;</button><button type="button" id="tbl-move-down" title="Move table down one line">&darr;</button></span>
+                        <span class="tbl-grp"><span>Row</span><button type="button" id="tbl-add-row" title="Add row">+</button><button type="button" id="tbl-del-row" class="danger" title="Delete row">&minus;</button></span>
+                        <span class="tbl-grp"><span>Col</span><button type="button" id="tbl-add-col" title="Add column">+</button><button type="button" id="tbl-del-col" class="danger" title="Delete column">&minus;</button></span>
+                        <span class="tbl-grp"><span>W</span><button type="button" id="tbl-col-narrow" title="Reduce column width">&minus;</button><button type="button" id="tbl-col-wide" title="Increase column width">+</button></span>
+                        <span class="tbl-grp"><span>H</span><button type="button" id="tbl-row-compact" title="Reduce row height">&minus;</button><button type="button" id="tbl-row-tall" title="Increase row height">+</button></span>
+                        <button type="button" id="tbl-del-all" class="danger" title="Delete entire table">Delete</button>
+                    </div>
+                    <div class="rte-editor-wrap" id="rte-editor-wrap">
+                        <div class="rte-table-drag-handle" id="rte-table-drag-handle" title="Hold &amp; drag to move table">&#8942;&#8942;</div>
+                        <div class="rte-drop-line" id="rte-drop-line"></div>
+                        <div id="doc-body" class="input rte-editor" contenteditable="true" role="textbox" aria-multiline="true" data-placeholder="Write your letter body here... Use toolbar or Tab to indent, or insert a table."></div>
+                    </div>
                 </div>
 
                 <div class="field-row">
@@ -732,8 +1181,8 @@
                 </div>
 
                 <div style="display: flex; gap: 10px;">
-                    <button type="button" id="generate-btn" class="btn btn-gold" style="flex: 1; padding: 14px; font-size: 15px;">
-                        Generate Compressed PDF, Save &amp; Verify
+                    <button type="button" id="generate-btn" class="btn btn-gold" title="Generate PDF, Archive to Drive &amp; Verify QR" style="flex: 1; padding: 14px; font-size: 15px;">
+                        Generate
                     </button>
                     <button type="button" id="clear-draft-btn" class="btn btn-outline" title="Clear draft &amp; start a fresh letter" style="padding: 14px 16px;">
                         New
@@ -741,6 +1190,8 @@
                 </div>
                 <div id="studio-status" class="status-bar"></div>
             </section>
+
+            <div id="panel-resizer" class="panel-resizer" title="Drag to resize editor &amp; preview panels"></div>
 
             <!-- RIGHT: LIVE A4 PREVIEW (Multi-page container) -->
             <section class="preview-pane" id="preview-pages"></section>
@@ -1163,7 +1614,7 @@
 
             const bodyDiv = document.createElement("div");
             bodyDiv.className = "lh-body";
-            bodyDiv.textContent = bodyChunk;
+            bodyDiv.innerHTML = bodyChunk;
             content.appendChild(bodyDiv);
 
             if (includeSignoff) {
@@ -1189,6 +1640,64 @@
             return page;
         }
 
+        function sanitizeBodyHtml(rawHtml) {
+            const tpl = document.createElement("template");
+            tpl.innerHTML = rawHtml || "";
+            const allowedTags = new Set(["P", "DIV", "BR", "B", "STRONG", "I", "EM", "U", "S", "UL", "OL", "LI", "BLOCKQUOTE", "SPAN", "FONT", "TABLE", "THEAD", "TBODY", "TR", "TH", "TD"]);
+            const allowedStyles = new Set(["text-align", "margin-left", "padding-left", "padding-top", "padding-right", "padding-bottom", "padding", "width", "font-weight", "font-style", "text-decoration", "list-style-type", "color"]);
+
+            function cleanNode(node) {
+                if (node.nodeType === Node.TEXT_NODE) return;
+                if (node.nodeType !== Node.ELEMENT_NODE) {
+                    node.remove();
+                    return;
+                }
+                if (node.tagName === "FONT") {
+                    const span = document.createElement("span");
+                    const col = node.getAttribute("color");
+                    if (col) span.style.color = col;
+                    while (node.firstChild) span.appendChild(node.firstChild);
+                    node.replaceWith(span);
+                    cleanNode(span);
+                    return;
+                }
+                if (!allowedTags.has(node.tagName)) {
+                    const frag = document.createDocumentFragment();
+                    while (node.firstChild) {
+                        const child = node.firstChild;
+                        frag.appendChild(child);
+                        cleanNode(child);
+                    }
+                    node.replaceWith(frag);
+                    return;
+                }
+                const keptStyle = [];
+                if (node.hasAttribute("style")) {
+                    for (let i = 0; i < node.style.length; i++) {
+                        const prop = node.style[i];
+                        if (allowedStyles.has(prop)) {
+                            keptStyle.push(prop + ": " + node.style.getPropertyValue(prop));
+                        }
+                    }
+                }
+                Array.from(node.attributes).forEach((attr) => node.removeAttribute(attr.name));
+                if (keptStyle.length) node.setAttribute("style", keptStyle.join("; "));
+                Array.from(node.childNodes).forEach(cleanNode);
+            }
+
+            Array.from(tpl.content.childNodes).forEach(cleanNode);
+            return tpl.innerHTML;
+        }
+
+        function getBodyHtml() {
+            const el = document.getElementById("doc-body");
+            if (!el) return "";
+            const text = (el.innerText || "").replace(/\u00A0/g, " ").trim();
+            const hasTable = Boolean(el.querySelector("table"));
+            if (!text && !hasTable) return "";
+            return sanitizeBodyHtml(el.innerHTML);
+        }
+
         async function renderPreview() {
             const docId = document.getElementById("doc-id").value.trim() || "YA-PREVIEW";
             const dateStr = document.getElementById("doc-date").value.trim();
@@ -1197,7 +1706,7 @@
             const recCompany = document.getElementById("rec-company").value.trim();
             const salutation = document.getElementById("salutation-custom").value;
             const subject = document.getElementById("doc-subject").value;
-            const bodyText = document.getElementById("doc-body").value;
+            const bodyHtml = getBodyHtml();
             const warmth = document.getElementById("doc-warmth").value;
             const signoff = document.getElementById("doc-signoff").value;
 
@@ -1211,26 +1720,59 @@
             container.innerHTML = "";
 
             // Render single page first to check if body overflows A4 height
-            const firstPage = createPageElement(docId, dateStr, recipientLines, salutation, subject, bodyText, true, true, warmth, signoff);
-            container.appendChild(firstPage);
+            let currentPage = createPageElement(docId, dateStr, recipientLines, salutation, subject, bodyHtml, true, true, warmth, signoff);
+            container.appendChild(currentPage);
 
-            if (firstPage.scrollHeight > 1126 && bodyText.includes("\n")) {
-                // Split lines cleanly across pages
-                const lines = bodyText.split("\n");
-                let splitIdx = lines.length - 1;
-                const bodyEl = firstPage.querySelector(".lh-body");
-                const signEl = firstPage.querySelector(".lh-signoff");
+            // Multi-page block splitting when rich body (or signoff) overflows A4 height
+            let safety = 0;
+            while (currentPage.scrollHeight > 1126 && safety < 10) {
+                safety++;
+                const bodyEl = currentPage.querySelector(".lh-body");
+                const signEl = currentPage.querySelector(".lh-signoff");
+                const childNodes = Array.from(bodyEl.childNodes);
+
+                if (childNodes.length <= 1) {
+                    const rawText = bodyEl.textContent || "";
+                    if (childNodes.length === 1 && childNodes[0].nodeType === Node.TEXT_NODE && rawText.includes("\n")) {
+                        const lines = rawText.split("\n");
+                        let splitIdx = lines.length - 1;
+                        if (signEl) signEl.remove();
+                        while (splitIdx > 1 && currentPage.scrollHeight > 1126) {
+                            splitIdx--;
+                            bodyEl.textContent = lines.slice(0, splitIdx).join("\n");
+                        }
+                        const rem = lines.slice(splitIdx).join("\n").replace(/^\n+/, "");
+                        const nextPage = createPageElement(docId, dateStr, "", "", "", rem ? rem.replace(/\n/g, "<br />") : "", false, true, warmth, signoff);
+                        container.appendChild(nextPage);
+                        currentPage = nextPage;
+                        continue;
+                    }
+                    // Only signoff overflowed a single-block body -> move signoff to next page
+                    if (signEl) {
+                        signEl.remove();
+                        const nextPage = createPageElement(docId, dateStr, "", "", "", "", false, true, warmth, signoff);
+                        container.appendChild(nextPage);
+                        currentPage = nextPage;
+                        continue;
+                    }
+                    break;
+                }
+
                 if (signEl) signEl.remove();
+                const movedNodes = [];
+                while (bodyEl.childNodes.length > 1 && currentPage.scrollHeight > 1126) {
+                    movedNodes.unshift(bodyEl.removeChild(bodyEl.lastChild));
+                }
+                // If only signoff caused the overflow, also bring the last non-empty block with it so Page 2 isn't bare
+                if (!movedNodes.length && signEl && bodyEl.childNodes.length > 1) {
+                    movedNodes.unshift(bodyEl.removeChild(bodyEl.lastChild));
+                }
 
-                while (splitIdx > 1 && firstPage.scrollHeight > 1126) {
-                    splitIdx--;
-                    bodyEl.textContent = lines.slice(0, splitIdx).join("\n");
-                }
-                const remaining = lines.slice(splitIdx).join("\n").replace(/^\n+/, "");
-                if (remaining) {
-                    const secondPage = createPageElement(docId, dateStr, "", "", "", remaining, false, true, warmth, signoff);
-                    container.appendChild(secondPage);
-                }
+                const tempDiv = document.createElement("div");
+                movedNodes.forEach((n) => tempDiv.appendChild(n));
+                const nextPage = createPageElement(docId, dateStr, "", "", "", tempDiv.innerHTML, false, true, warmth, signoff);
+                container.appendChild(nextPage);
+                currentPage = nextPage;
             }
 
             // Update "Page X of Y" indicators
@@ -1238,6 +1780,18 @@
             allPages.forEach((pg, idx) => {
                 const numEl = pg.querySelector(".lh-page-num");
                 if (numEl) numEl.textContent = `Page ${idx + 1} of ${allPages.length}`;
+            });
+            fitPreviewZoom();
+        }
+
+        function fitPreviewZoom() {
+            const pane = document.getElementById("preview-pages");
+            if (!pane) return;
+            const avail = pane.clientWidth;
+            if (!avail) return;
+            const zoom = Math.min(1, Math.max(0.35, (avail - 8) / 794));
+            pane.querySelectorAll(".a4-page").forEach((pg) => {
+                pg.style.zoom = zoom < 0.99 ? zoom.toFixed(3) : "";
             });
         }
 
@@ -1494,12 +2048,46 @@
         const DRAFT_KEY = "ym_studio_draft_v1";
         const DRAFT_FIELDS = ["rec-name", "rec-title", "rec-company", "salutation-preset", "salutation-custom", "doc-subject", "doc-body", "doc-warmth", "doc-signoff"];
 
+        let currentLineHeight = "1.65";
+        let currentFontSize = "14.5px";
+        let currentParaGap = "8px";
+
+        function applyLineHeight(val) {
+            currentLineHeight = String(val || "1.65");
+            document.documentElement.style.setProperty("--body-line-height", currentLineHeight);
+            document.querySelectorAll("#rte-spacing-menu button[data-lh]").forEach((b) => {
+                b.style.color = b.dataset.lh === currentLineHeight ? "var(--gold)" : "";
+            });
+        }
+
+        function applyParaGap(val) {
+            currentParaGap = String(val || "8px");
+            document.documentElement.style.setProperty("--body-para-gap", currentParaGap);
+            document.querySelectorAll("#rte-spacing-menu button[data-pg]").forEach((b) => {
+                b.style.color = b.dataset.pg === currentParaGap ? "var(--gold)" : "";
+            });
+        }
+
+        function applyBodyFontSize(val) {
+            currentFontSize = String(val || "14.5px");
+            document.documentElement.style.setProperty("--body-font-size", currentFontSize);
+            const lbl = document.getElementById("rte-size-label");
+            if (lbl) lbl.textContent = currentFontSize.replace("px", "");
+            document.querySelectorAll("#rte-size-menu button").forEach((b) => {
+                b.style.color = b.dataset.fs === currentFontSize ? "var(--gold)" : "";
+            });
+        }
+
         function saveDraft() {
             const draft = {};
             DRAFT_FIELDS.forEach((id) => {
                 const el = document.getElementById(id);
-                if (el) draft[id] = el.value;
+                if (!el) return;
+                draft[id] = id === "doc-body" ? sanitizeBodyHtml(el.innerHTML) : el.value;
             });
+            draft["doc-line-height"] = currentLineHeight;
+            draft["doc-font-size"] = currentFontSize;
+            draft["doc-para-gap"] = currentParaGap;
             localStorage.setItem(DRAFT_KEY, JSON.stringify(draft));
         }
 
@@ -1508,9 +2096,24 @@
                 const raw = localStorage.getItem(DRAFT_KEY);
                 if (!raw) return;
                 const draft = JSON.parse(raw);
+                if (draft["doc-line-height"]) applyLineHeight(draft["doc-line-height"]);
+                if (draft["doc-font-size"]) applyBodyFontSize(draft["doc-font-size"]);
+                if (draft["doc-para-gap"]) applyParaGap(draft["doc-para-gap"]);
                 DRAFT_FIELDS.forEach((id) => {
                     const el = document.getElementById(id);
-                    if (el && draft[id] !== undefined) el.value = draft[id];
+                    if (!el || draft[id] === undefined) return;
+                    if (id === "doc-body") {
+                        const val = String(draft[id]);
+                        // Support migrating older plain-text drafts safely
+                        if (val && !/<[a-z][\s\S]*>/i.test(val)) {
+                            el.textContent = val;
+                            el.innerHTML = el.innerHTML.replace(/\n/g, "<br>");
+                        } else {
+                            el.innerHTML = sanitizeBodyHtml(val);
+                        }
+                    } else {
+                        el.value = draft[id];
+                    }
                 });
             } catch (e) {}
         }
@@ -1535,9 +2138,13 @@
 
             document.getElementById("clear-draft-btn").addEventListener("click", () => {
                 localStorage.removeItem(DRAFT_KEY);
-                ["rec-name", "rec-title", "rec-company", "doc-subject", "doc-body"].forEach((id) => {
+                ["rec-name", "rec-title", "rec-company", "doc-subject"].forEach((id) => {
                     document.getElementById(id).value = "";
                 });
+                document.getElementById("doc-body").innerHTML = "";
+                applyLineHeight("1.65");
+                applyBodyFontSize("14.5px");
+                applyParaGap("8px");
                 document.getElementById("salutation-preset").value = "Dear";
                 document.getElementById("doc-warmth").value = "With warmth,";
                 document.getElementById("doc-signoff").value = "YatrAmore Official";
@@ -1562,6 +2169,631 @@
                 document.getElementById(id).addEventListener("input", () => {
                     updateSalutationField();
                 });
+            });
+
+            // Rich Text Toolbar, List Menu, Table Row/Col Actions & Panel Resizer
+            const bodyEditor = document.getElementById("doc-body");
+            const tableBtn = document.getElementById("rte-table-btn");
+            const tablePopover = document.getElementById("rte-table-popover");
+            const listBtn = document.getElementById("rte-list-btn");
+            const listMenu = document.getElementById("rte-list-menu");
+            const spacingBtn = document.getElementById("rte-spacing-btn");
+            const spacingMenu = document.getElementById("rte-spacing-menu");
+            const sizeBtn = document.getElementById("rte-size-btn");
+            const sizeMenu = document.getElementById("rte-size-menu");
+            const colorBtn = document.getElementById("rte-color-btn");
+            const colorMenu = document.getElementById("rte-color-menu");
+            const colorDot = document.getElementById("rte-color-dot");
+            const colorPicker = document.getElementById("rte-color-picker");
+            const tableActions = document.getElementById("rte-table-actions");
+            let savedSelectionRange = null;
+            let activeTableCell = null;
+
+            function syncActiveTableState() {
+                const sel = window.getSelection();
+                const anchor = sel && sel.anchorNode ? (sel.anchorNode.nodeType === 1 ? sel.anchorNode : sel.anchorNode.parentElement) : null;
+                const cell = anchor && bodyEditor.contains(anchor) ? anchor.closest("td, th") : null;
+                if (cell) {
+                    activeTableCell = cell;
+                    tableActions.style.display = "flex";
+                } else if (!document.activeElement?.closest("#rte-table-actions")) {
+                    activeTableCell = null;
+                    tableActions.style.display = "none";
+                }
+            }
+
+            document.querySelectorAll("#rte-toolbar .rte-btn[data-cmd]").forEach((btn) => {
+                btn.addEventListener("mousedown", (e) => {
+                    e.preventDefault();
+                    bodyEditor.focus();
+                    document.execCommand(btn.dataset.cmd, false, null);
+                    saveDraft();
+                    renderPreview();
+                });
+            });
+
+            listBtn.addEventListener("mousedown", (e) => {
+                e.preventDefault();
+                tablePopover.style.display = "none";
+                spacingMenu.style.display = "none";
+                listMenu.style.display = listMenu.style.display === "flex" ? "none" : "flex";
+            });
+
+            spacingBtn.addEventListener("mousedown", (e) => {
+                e.preventDefault();
+                tablePopover.style.display = "none";
+                listMenu.style.display = "none";
+                sizeMenu.style.display = "none";
+                colorMenu.style.display = "none";
+                spacingMenu.style.display = spacingMenu.style.display === "flex" ? "none" : "flex";
+            });
+
+            sizeBtn.addEventListener("mousedown", (e) => {
+                e.preventDefault();
+                tablePopover.style.display = "none";
+                listMenu.style.display = "none";
+                spacingMenu.style.display = "none";
+                colorMenu.style.display = "none";
+                sizeMenu.style.display = sizeMenu.style.display === "flex" ? "none" : "flex";
+            });
+
+            document.querySelectorAll("#rte-size-menu button").forEach((btn) => {
+                btn.addEventListener("mousedown", (e) => {
+                    e.preventDefault();
+                    sizeMenu.style.display = "none";
+                    applyBodyFontSize(btn.dataset.fs);
+                    saveDraft();
+                    renderPreview();
+                });
+            });
+
+            function applyTextColor(hex) {
+                if (savedSelectionRange) {
+                    const sel = window.getSelection();
+                    sel.removeAllRanges();
+                    sel.addRange(savedSelectionRange);
+                }
+                bodyEditor.focus();
+                try { document.execCommand("styleWithCSS", false, true); } catch (e) {}
+                document.execCommand("foreColor", false, hex);
+                if (colorDot) colorDot.style.background = hex;
+                saveDraft();
+                renderPreview();
+            }
+
+            colorBtn.addEventListener("mousedown", (e) => {
+                e.preventDefault();
+                const sel = window.getSelection();
+                if (sel && sel.rangeCount > 0 && bodyEditor.contains(sel.anchorNode)) {
+                    savedSelectionRange = sel.getRangeAt(0).cloneRange();
+                }
+                tablePopover.style.display = "none";
+                listMenu.style.display = "none";
+                spacingMenu.style.display = "none";
+                sizeMenu.style.display = "none";
+                colorMenu.style.display = colorMenu.style.display === "flex" ? "none" : "flex";
+            });
+
+            document.querySelectorAll("#rte-color-menu [data-color]").forEach((btn) => {
+                btn.addEventListener("mousedown", (e) => {
+                    e.preventDefault();
+                    colorMenu.style.display = "none";
+                    applyTextColor(btn.dataset.color);
+                });
+            });
+
+            colorPicker.addEventListener("input", (e) => {
+                if (colorDot) colorDot.style.background = e.target.value;
+            });
+            colorPicker.addEventListener("change", (e) => {
+                colorMenu.style.display = "none";
+                applyTextColor(e.target.value);
+            });
+
+            document.querySelectorAll("#rte-spacing-menu button[data-lh]").forEach((btn) => {
+                btn.addEventListener("mousedown", (e) => {
+                    e.preventDefault();
+                    spacingMenu.style.display = "none";
+                    applyLineHeight(btn.dataset.lh);
+                    saveDraft();
+                    renderPreview();
+                });
+            });
+
+            document.querySelectorAll("#rte-spacing-menu button[data-pg]").forEach((btn) => {
+                btn.addEventListener("mousedown", (e) => {
+                    e.preventDefault();
+                    spacingMenu.style.display = "none";
+                    applyParaGap(btn.dataset.pg);
+                    saveDraft();
+                    renderPreview();
+                });
+            });
+
+            document.querySelectorAll("#rte-list-menu button").forEach((btn) => {
+                btn.addEventListener("mousedown", (e) => {
+                    e.preventDefault();
+                    listMenu.style.display = "none";
+                    bodyEditor.focus();
+                    document.execCommand(btn.dataset.listCmd, false, null);
+                    const sel = window.getSelection();
+                    const anchor = sel && sel.anchorNode ? (sel.anchorNode.nodeType === 1 ? sel.anchorNode : sel.anchorNode.parentElement) : null;
+                    const listEl = anchor ? anchor.closest("ul, ol") : null;
+                    if (listEl) listEl.style.listStyleType = btn.dataset.listStyle;
+                    saveDraft();
+                    renderPreview();
+                });
+            });
+
+            tableBtn.addEventListener("mousedown", (e) => {
+                e.preventDefault();
+                listMenu.style.display = "none";
+                tablePopover.style.display = tablePopover.style.display === "flex" ? "none" : "flex";
+            });
+
+            document.getElementById("rte-table-insert").addEventListener("click", () => {
+                const rows = Math.min(15, Math.max(1, Number(document.getElementById("rte-table-rows").value) || 3));
+                const cols = Math.min(8, Math.max(1, Number(document.getElementById("rte-table-cols").value) || 2));
+                let html = "<table><thead><tr>";
+                for (let c = 0; c < cols; c++) html += `<th>Header ${c + 1}</th>`;
+                html += "</tr></thead><tbody>";
+                for (let r = 1; r < rows; r++) {
+                    html += "<tr>";
+                    for (let c = 0; c < cols; c++) html += "<td>Cell</td>";
+                    html += "</tr>";
+                }
+                html += "</tbody></table><p><br></p>";
+                tablePopover.style.display = "none";
+                bodyEditor.focus();
+                document.execCommand("insertHTML", false, html);
+                saveDraft();
+                renderPreview();
+                syncActiveTableState();
+            });
+
+            function finishTableEdit(table) {
+                if (table && !table.querySelector("tr")) table.remove();
+                syncActiveTableState();
+                saveDraft();
+                renderPreview();
+            }
+
+            document.getElementById("tbl-add-row").addEventListener("mousedown", (e) => {
+                e.preventDefault();
+                if (!activeTableCell) return;
+                const row = activeTableCell.closest("tr");
+                const table = activeTableCell.closest("table");
+                const colCount = row.children.length;
+                const newRow = document.createElement("tr");
+                for (let i = 0; i < colCount; i++) {
+                    const td = document.createElement("td");
+                    td.textContent = "Cell";
+                    newRow.appendChild(td);
+                }
+                if (row.parentElement.tagName === "THEAD") {
+                    const tbody = table.querySelector("tbody") || table.appendChild(document.createElement("tbody"));
+                    tbody.prepend(newRow);
+                } else {
+                    row.after(newRow);
+                }
+                finishTableEdit(table);
+            });
+
+            document.getElementById("tbl-del-row").addEventListener("mousedown", (e) => {
+                e.preventDefault();
+                if (!activeTableCell) return;
+                const row = activeTableCell.closest("tr");
+                const table = activeTableCell.closest("table");
+                row.remove();
+                activeTableCell = null;
+                finishTableEdit(table);
+            });
+
+            document.getElementById("tbl-add-col").addEventListener("mousedown", (e) => {
+                e.preventDefault();
+                if (!activeTableCell) return;
+                const table = activeTableCell.closest("table");
+                const colIdx = activeTableCell.cellIndex;
+                table.querySelectorAll("tr").forEach((tr) => {
+                    const isHead = tr.parentElement.tagName === "THEAD" || tr.querySelector("th");
+                    const cell = document.createElement(isHead ? "th" : "td");
+                    cell.textContent = isHead ? "Header" : "Cell";
+                    const ref = tr.children[colIdx];
+                    if (ref) ref.after(cell);
+                    else tr.appendChild(cell);
+                });
+                finishTableEdit(table);
+            });
+
+            document.getElementById("tbl-del-col").addEventListener("mousedown", (e) => {
+                e.preventDefault();
+                if (!activeTableCell) return;
+                const table = activeTableCell.closest("table");
+                const colIdx = activeTableCell.cellIndex;
+                table.querySelectorAll("tr").forEach((tr) => {
+                    if (tr.children[colIdx]) tr.children[colIdx].remove();
+                    if (!tr.children.length) tr.remove();
+                });
+                activeTableCell = null;
+                finishTableEdit(table);
+            });
+
+            function normalizeEditorBlocks() {
+                Array.from(bodyEditor.childNodes).forEach((node) => {
+                    if (node.nodeType === Node.TEXT_NODE && node.textContent.includes("\n")) {
+                        const frag = document.createDocumentFragment();
+                        node.textContent.split("\n").forEach((line) => {
+                            const p = document.createElement("p");
+                            if (line.trim()) p.textContent = line;
+                            else p.innerHTML = "<br>";
+                            frag.appendChild(p);
+                        });
+                        node.replaceWith(frag);
+                    } else if (node.nodeType === Node.ELEMENT_NODE && (node.tagName === "P" || node.tagName === "DIV") && !node.querySelector("table")) {
+                        // Also split <br>-separated lines inside a single block so tables can drop between any lines
+                        const brs = node.querySelectorAll("br");
+                        if (brs.length > 0 && node.textContent.trim().length > 0) {
+                            const parts = node.innerHTML.split(/<br\s*\/?>/i);
+                            if (parts.length > 1) {
+                                const frag = document.createDocumentFragment();
+                                parts.forEach((part) => {
+                                    const p = document.createElement("p");
+                                    p.innerHTML = part.trim() ? part : "<br>";
+                                    frag.appendChild(p);
+                                });
+                                node.replaceWith(frag);
+                            }
+                        }
+                    }
+                });
+            }
+
+            // Hold & Drag handle anchored at top-left of active/hovered table
+            const editorWrap = document.getElementById("rte-editor-wrap");
+            const dropLine = document.getElementById("rte-drop-line");
+            const dragHandle = document.getElementById("rte-table-drag-handle");
+            let targetTable = null;
+            let dragState = null;
+            let hideHandleTimer = null;
+
+            function getNodeRect(node) {
+                if (node.nodeType === Node.ELEMENT_NODE) return node.getBoundingClientRect();
+                const r = document.createRange();
+                r.selectNodeContents(node);
+                return r.getBoundingClientRect();
+            }
+
+            function positionDragHandle(table) {
+                clearTimeout(hideHandleTimer);
+                if (!table || !editorWrap.contains(table)) {
+                    dragHandle.style.display = "none";
+                    targetTable = null;
+                    return;
+                }
+                targetTable = table;
+                const wrapRect = editorWrap.getBoundingClientRect();
+                const tblRect = table.getBoundingClientRect();
+                dragHandle.style.top = Math.max(2, tblRect.top - wrapRect.top - 10) + "px";
+                dragHandle.style.left = Math.max(6, tblRect.left - wrapRect.left) + "px";
+                dragHandle.style.display = "inline-flex";
+            }
+
+            function scheduleHideHandle() {
+                clearTimeout(hideHandleTimer);
+                hideHandleTimer = setTimeout(() => {
+                    if (!dragState && !activeTableCell) dragHandle.style.display = "none";
+                }, 260);
+            }
+
+            dragHandle.addEventListener("mouseenter", () => clearTimeout(hideHandleTimer));
+            dragHandle.addEventListener("mouseleave", () => {
+                if (!dragState && !activeTableCell) scheduleHideHandle();
+            });
+
+            bodyEditor.addEventListener("mousemove", (e) => {
+                if (dragState) return;
+                const tbl = e.target.closest("table");
+                if (tbl && bodyEditor.contains(tbl)) {
+                    positionDragHandle(tbl);
+                } else if (activeTableCell && bodyEditor.contains(activeTableCell)) {
+                    positionDragHandle(activeTableCell.closest("table"));
+                } else {
+                    scheduleHideHandle();
+                }
+            });
+
+            bodyEditor.addEventListener("scroll", () => {
+                if (targetTable && dragHandle.style.display !== "none") {
+                    positionDragHandle(targetTable);
+                }
+            });
+
+            dragHandle.addEventListener("pointerdown", (e) => {
+                const table = targetTable || (activeTableCell ? activeTableCell.closest("table") : null);
+                if (!table) return;
+                e.preventDefault();
+                clearTimeout(hideHandleTimer);
+                normalizeEditorBlocks();
+                if (table.parentElement !== bodyEditor) {
+                    const wrapper = table.parentElement;
+                    bodyEditor.insertBefore(table, wrapper);
+                    if (!wrapper.textContent.trim() && !wrapper.querySelector("table")) wrapper.remove();
+                }
+                const cell = activeTableCell && table.contains(activeTableCell) ? activeTableCell : table.querySelector("th, td");
+                table.style.opacity = "0.45";
+                dragHandle.setPointerCapture(e.pointerId);
+                dragState = { table, cell, target: null, after: false };
+            });
+
+            dragHandle.addEventListener("pointermove", (e) => {
+                if (!dragState) return;
+                const edRect = bodyEditor.getBoundingClientRect();
+                if (e.clientY < edRect.top + 28) bodyEditor.scrollTop -= 14;
+                else if (e.clientY > edRect.bottom - 28) bodyEditor.scrollTop += 14;
+
+                const nodes = Array.from(bodyEditor.childNodes).filter((n) => {
+                    if (n === dragState.table) return false;
+                    if (n.nodeType === Node.TEXT_NODE) return n.textContent.trim().length > 0;
+                    return n.nodeType === Node.ELEMENT_NODE;
+                });
+                if (!nodes.length) return;
+
+                let chosen = nodes[0];
+                let after = false;
+                for (const blk of nodes) {
+                    const r = getNodeRect(blk);
+                    if (r.height === 0 && r.width === 0) continue;
+                    const mid = r.top + r.height / 2;
+                    if (e.clientY >= mid) {
+                        chosen = blk;
+                        after = true;
+                    } else {
+                        chosen = blk;
+                        after = false;
+                        break;
+                    }
+                }
+                dragState.target = chosen;
+                dragState.after = after;
+                const wrapRect = editorWrap.getBoundingClientRect();
+                const cr = getNodeRect(chosen);
+                const y = (after ? cr.bottom : cr.top) - wrapRect.top;
+                dropLine.style.top = Math.max(2, Math.min(editorWrap.clientHeight - 3, y)) + "px";
+                dropLine.style.display = "block";
+            });
+
+            function finishBtnDrag() {
+                if (!dragState) return;
+                const { table, cell, target, after } = dragState;
+                table.style.opacity = "";
+                dropLine.style.display = "none";
+                if (target && target !== table) {
+                    bodyEditor.insertBefore(table, after ? target.nextSibling : target);
+                    if (cell) {
+                        const sel = window.getSelection();
+                        const range = document.createRange();
+                        range.selectNodeContents(cell);
+                        range.collapse(true);
+                        sel.removeAllRanges();
+                        sel.addRange(range);
+                        activeTableCell = cell;
+                    }
+                    table.scrollIntoView({ block: "nearest" });
+                    finishTableEdit(table);
+                    positionDragHandle(table);
+                }
+                dragState = null;
+            }
+
+            dragHandle.addEventListener("pointerup", finishBtnDrag);
+            dragHandle.addEventListener("pointercancel", finishBtnDrag);
+
+            function moveActiveTable(direction) {
+                if (!activeTableCell) return;
+                const cellToKeep = activeTableCell;
+                const table = cellToKeep.closest("table");
+                if (!table) return;
+                normalizeEditorBlocks();
+
+                // Ensure table is a direct child of bodyEditor for clean stepping
+                if (table.parentElement !== bodyEditor) {
+                    const wrapper = table.parentElement;
+                    bodyEditor.insertBefore(table, wrapper);
+                    if (!wrapper.textContent.trim() && !wrapper.querySelector("table")) {
+                        wrapper.remove();
+                    }
+                }
+
+                const isMeaningful = (n) => {
+                    if (!n) return false;
+                    if (n.nodeType === Node.TEXT_NODE) return n.textContent.trim().length > 0;
+                    if (n.nodeType === Node.ELEMENT_NODE) {
+                        return n.tagName === "TABLE" || n.textContent.trim().length > 0;
+                    }
+                    return false;
+                };
+
+                if (direction === "up") {
+                    let prev = table.previousSibling;
+                    while (prev && !isMeaningful(prev)) prev = prev.previousSibling;
+                    if (prev) bodyEditor.insertBefore(table, prev);
+                } else {
+                    let next = table.nextSibling;
+                    while (next && !isMeaningful(next)) next = next.nextSibling;
+                    if (next) bodyEditor.insertBefore(table, next.nextSibling);
+                }
+
+                // Restore selection inside the moved table so consecutive Move clicks work
+                const sel = window.getSelection();
+                const range = document.createRange();
+                range.selectNodeContents(cellToKeep);
+                range.collapse(true);
+                sel.removeAllRanges();
+                sel.addRange(range);
+                activeTableCell = cellToKeep;
+
+                table.scrollIntoView({ block: "nearest" });
+                finishTableEdit(table);
+            }
+
+            document.getElementById("tbl-move-up").addEventListener("mousedown", (e) => {
+                e.preventDefault();
+                moveActiveTable("up");
+            });
+
+            document.getElementById("tbl-move-down").addEventListener("mousedown", (e) => {
+                e.preventDefault();
+                moveActiveTable("down");
+            });
+
+            function adjustColWidth(deltaPct) {
+                if (!activeTableCell) return;
+                const table = activeTableCell.closest("table");
+                const colIdx = activeTableCell.cellIndex;
+                const rowCells = activeTableCell.closest("tr")?.children.length || 2;
+                const curStr = activeTableCell.style.width || "";
+                const curPct = curStr.endsWith("%") ? parseFloat(curStr) : Math.round(100 / rowCells);
+                const nextPct = Math.min(85, Math.max(10, Math.round(curPct + deltaPct)));
+                table.querySelectorAll("tr").forEach((tr) => {
+                    if (tr.children[colIdx]) tr.children[colIdx].style.width = nextPct + "%";
+                });
+                finishTableEdit(table);
+            }
+
+            function adjustRowPadding(deltaPx) {
+                if (!activeTableCell) return;
+                const table = activeTableCell.closest("table");
+                const row = activeTableCell.closest("tr");
+                const curPad = parseInt(activeTableCell.style.paddingTop || "7", 10);
+                const nextV = Math.min(18, Math.max(2, curPad + deltaPx));
+                const nextH = Math.min(18, Math.max(4, nextV + 3));
+                row.querySelectorAll("th, td").forEach((cell) => {
+                    cell.style.padding = `${nextV}px ${nextH}px`;
+                });
+                finishTableEdit(table);
+            }
+
+            document.getElementById("tbl-col-narrow").addEventListener("mousedown", (e) => { e.preventDefault(); adjustColWidth(-5); });
+            document.getElementById("tbl-col-wide").addEventListener("mousedown", (e) => { e.preventDefault(); adjustColWidth(5); });
+            document.getElementById("tbl-row-compact").addEventListener("mousedown", (e) => { e.preventDefault(); adjustRowPadding(-2); });
+            document.getElementById("tbl-row-tall").addEventListener("mousedown", (e) => { e.preventDefault(); adjustRowPadding(2); });
+
+            document.getElementById("tbl-del-all").addEventListener("mousedown", (e) => {
+                e.preventDefault();
+                if (!activeTableCell) return;
+                const table = activeTableCell.closest("table");
+                if (table) table.remove();
+                activeTableCell = null;
+                finishTableEdit(null);
+            });
+
+            document.addEventListener("click", (e) => {
+                if (!e.target.closest("#rte-table-btn") && !e.target.closest("#rte-table-popover")) {
+                    tablePopover.style.display = "none";
+                }
+                if (!e.target.closest("#rte-list-btn") && !e.target.closest("#rte-list-menu")) {
+                    listMenu.style.display = "none";
+                }
+                if (!e.target.closest("#rte-spacing-btn") && !e.target.closest("#rte-spacing-menu")) {
+                    spacingMenu.style.display = "none";
+                }
+                if (!e.target.closest("#rte-size-btn") && !e.target.closest("#rte-size-menu")) {
+                    sizeMenu.style.display = "none";
+                }
+                if (!e.target.closest("#rte-color-btn") && !e.target.closest("#rte-color-menu")) {
+                    colorMenu.style.display = "none";
+                }
+            });
+
+            bodyEditor.addEventListener("keyup", syncActiveTableState);
+            bodyEditor.addEventListener("mouseup", syncActiveTableState);
+            bodyEditor.addEventListener("focus", syncActiveTableState);
+
+            // Draggable Panel Resizer (keeps A4 PDF constant while scaling preview uniformly)
+            const workspace = document.querySelector(".workspace");
+            const resizer = document.getElementById("panel-resizer");
+            const savedWidth = localStorage.getItem("ym_studio_editor_w");
+            if (savedWidth && workspace) {
+                workspace.style.setProperty("--editor-width", savedWidth + "px");
+                fitPreviewZoom();
+            }
+            if (resizer && workspace) {
+                let dragging = false;
+                resizer.addEventListener("pointerdown", (e) => {
+                    dragging = true;
+                    resizer.classList.add("dragging");
+                    resizer.setPointerCapture(e.pointerId);
+                });
+                resizer.addEventListener("pointermove", (e) => {
+                    if (!dragging) return;
+                    const rect = workspace.getBoundingClientRect();
+                    const newW = Math.round(Math.min(780, Math.max(340, e.clientX - rect.left - 24)));
+                    workspace.style.setProperty("--editor-width", newW + "px");
+                    localStorage.setItem("ym_studio_editor_w", String(newW));
+                    fitPreviewZoom();
+                });
+                const stopDrag = () => {
+                    dragging = false;
+                    resizer.classList.remove("dragging");
+                };
+                resizer.addEventListener("pointerup", stopDrag);
+                resizer.addEventListener("pointercancel", stopDrag);
+            }
+            window.addEventListener("resize", fitPreviewZoom);
+
+            bodyEditor.addEventListener("keydown", (e) => {
+                if (e.key === "Tab") {
+                    e.preventDefault();
+                    const sel = window.getSelection();
+                    const anchor = sel && sel.anchorNode ? (sel.anchorNode.nodeType === 1 ? sel.anchorNode : sel.anchorNode.parentElement) : null;
+                    const cell = anchor ? anchor.closest("td, th") : null;
+                    if (cell) {
+                        const table = cell.closest("table");
+                        const cells = Array.from(table.querySelectorAll("th, td"));
+                        const idx = cells.indexOf(cell);
+                        const nextCell = cells[e.shiftKey ? idx - 1 : idx + 1];
+                        if (nextCell) {
+                            const range = document.createRange();
+                            range.selectNodeContents(nextCell);
+                            sel.removeAllRanges();
+                            sel.addRange(range);
+                        }
+                        return;
+                    }
+                    if (anchor && anchor.closest("li")) {
+                        document.execCommand(e.shiftKey ? "outdent" : "indent", false, null);
+                    } else if (!e.shiftKey) {
+                        document.execCommand("insertText", false, "\u00A0\u00A0\u00A0\u00A0");
+                    } else {
+                        document.execCommand("outdent", false, null);
+                    }
+                    saveDraft();
+                    renderPreview();
+                }
+            });
+
+            bodyEditor.addEventListener("paste", (e) => {
+                const html = e.clipboardData?.getData("text/html");
+                if (html) {
+                    e.preventDefault();
+                    document.execCommand("insertHTML", false, sanitizeBodyHtml(html));
+                    saveDraft();
+                    renderPreview();
+                    return;
+                }
+                const plain = e.clipboardData?.getData("text/plain");
+                if (plain && plain.includes("\n")) {
+                    e.preventDefault();
+                    const pHtml = plain.replace(/\r\n/g, "\n").split("\n").map((line) => {
+                        if (!line.trim()) return "<p><br></p>";
+                        const tmp = document.createElement("div");
+                        tmp.textContent = line;
+                        return `<p>${tmp.innerHTML}</p>`;
+                    }).join("");
+                    document.execCommand("insertHTML", false, pHtml);
+                    saveDraft();
+                    renderPreview();
+                }
             });
 
             ["doc-id", "doc-date", "rec-name", "rec-title", "rec-company", "salutation-custom", "doc-subject", "doc-body", "doc-warmth", "doc-signoff"].forEach((id) => {
@@ -1594,11 +2826,12 @@
                 const recipient = document.getElementById("rec-name").value.trim();
                 const dateStr = document.getElementById("doc-date").value.trim();
                 const subject = document.getElementById("doc-subject").value.trim();
-                const bodyText = document.getElementById("doc-body").value.trim();
+                const bodyText = (document.getElementById("doc-body").innerText || "").trim();
+                const hasTable = Boolean(document.getElementById("doc-body").querySelector("table"));
                 const statusEl = document.getElementById("studio-status");
                 const genBtn = document.getElementById("generate-btn");
 
-                if (!docId || !recipient || !bodyText) {
+                if (!docId || !recipient || (!bodyText && !hasTable)) {
                     statusEl.style.display = "block";
                     statusEl.textContent = "Please fill in Document ID, Recipient Name, and Body Text.";
                     return;
@@ -1649,7 +2882,7 @@
                     statusEl.textContent = "Error: " + err.message;
                 } finally {
                     genBtn.disabled = false;
-                    genBtn.textContent = "Generate Compressed PDF, Save & Verify";
+                    genBtn.textContent = "Generate";
                 }
             });
         }

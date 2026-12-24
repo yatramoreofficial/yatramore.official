@@ -5,62 +5,126 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
     <title>YatrAmore | Document Authentication</title>
-    <meta name="robots" content="noindex, nofollow">
+    <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+    <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet">
 
     <!-- pag -->
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://pagead2.googlesyndication.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://translate.google.com https://translate.googleapis.com https://challenges.cloudflare.com https://script.google.com https://translate-pa.googleapis.com https://www.gstatic.com https://script.googleusercontent.com https://ep1.adtrafficquality.google https://ep2.adtrafficquality.google https://unpkg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com https://www.gstatic.com https://unpkg.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com; connect-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://www.google-analytics.com https://api.yatramore.com https://translate.googleapis.com https://translate-pa.googleapis.com https://script.google.com https://region1.analytics.google.com https://pagead2.googlesyndication.com https://script.googleusercontent.com https://ep1.adtrafficquality.google https://ep2.adtrafficquality.google; img-src 'self' data: blob: https: http://translate.google.com; media-src 'self' data: blob: https:; worker-src 'self' blob:; frame-src 'self' https://www.youtube-nocookie.com https://www.youtube.com https://googleads.g.doubleclick.net https://challenges.cloudflare.com https://pagead2.googlesyndication.com https://ep1.adtrafficquality.google https://ep2.adtrafficquality.google;">
     <meta name="referrer" content="strict-origin-when-cross-origin">
 
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script>
+        (function () {
+            const saved = localStorage.getItem('theme');
+            const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+            document.documentElement.setAttribute('data-theme', saved || (prefersDark ? 'dark' : 'light'));
+        })();
+    </script>
     <style>
+        :root {
+            --bg-page: radial-gradient(circle at 50% 20%, #f6efe3 0%, #FDFBF7 60%, #efe6d7 100%);
+            --card-bg: rgba(255, 255, 255, 0.92);
+            --card-border: rgba(197, 179, 88, 0.55);
+            --card-shadow: 0 20px 60px rgba(107, 66, 38, 0.12);
+            --brand: #6B4226;
+            --gold: #C5B358;
+            --text-main: #2D1A10;
+            --text-muted: #7a5a44;
+            --detail-bg: rgba(107, 66, 38, 0.04);
+            --divider: rgba(107, 66, 38, 0.12);
+            --verified-bg: rgba(45, 90, 39, 0.08);
+            --verified-border: rgba(45, 90, 39, 0.28);
+            --verified-title: #23581d;
+            --invalid-bg: rgba(139, 0, 0, 0.07);
+            --invalid-border: rgba(139, 0, 0, 0.26);
+            --invalid-title: #8B0000;
+        }
+
+        [data-theme="dark"] {
+            --bg-page: radial-gradient(circle at 50% 20%, #241d17 0%, #12100e 65%, #0a0908 100%);
+            --card-bg: rgba(26, 23, 21, 0.94);
+            --card-border: rgba(212, 175, 55, 0.35);
+            --card-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
+            --brand: #D4C4B0;
+            --gold: #D4AF37;
+            --text-main: #FDFBF7;
+            --text-muted: #b3a496;
+            --detail-bg: rgba(255, 255, 255, 0.04);
+            --divider: rgba(255, 255, 255, 0.1);
+            --verified-bg: rgba(46, 204, 113, 0.1);
+            --verified-border: rgba(46, 204, 113, 0.3);
+            --verified-title: #58d68d;
+            --invalid-bg: rgba(231, 76, 60, 0.1);
+            --invalid-border: rgba(231, 76, 60, 0.3);
+            --invalid-title: #ff7b88;
+        }
+
         * { margin: 0; padding: 0; box-sizing: border-box; }
 
         body {
             font-family: 'Outfit', sans-serif;
-            background: #FDFBF7;
-            color: #2D1A10;
+            background: var(--bg-page);
+            color: var(--text-main);
             display: flex;
             justify-content: center;
             align-items: center;
-            min-height: 100vh;
-            padding: 20px;
+            min-height: 100dvh;
+            padding: clamp(14px, 4vw, 32px);
         }
 
         .container {
             text-align: center;
-            background: white;
-            padding: 40px 30px;
-            border-radius: 20px;
-            box-shadow: 0 10px 40px rgba(107, 66, 38, 0.08);
-            border: 2px solid #C5B358;
-            max-width: 420px;
+            background: var(--card-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            padding: clamp(26px, 5vw, 44px) clamp(20px, 5vw, 36px);
+            border-radius: 24px;
+            box-shadow: var(--card-shadow);
+            border: 1.5px solid var(--card-border);
+            max-width: 480px;
             width: 100%;
+            animation: cardIn 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes cardIn {
+            from { opacity: 0; transform: translateY(14px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .brand-logo {
+            width: clamp(64px, 14vw, 78px);
+            height: clamp(64px, 14vw, 78px);
+            border-radius: 50%;
+            border: 2px solid var(--gold);
+            box-shadow: 0 6px 20px rgba(197, 179, 88, 0.25);
+            margin-bottom: 12px;
         }
 
         .brand {
             font-family: 'Georgia', serif;
-            font-size: 28px;
+            font-size: clamp(24px, 5vw, 30px);
             font-weight: bold;
-            color: #6B4226;
-            margin-bottom: 8px;
+            color: var(--brand);
+            margin-bottom: 4px;
         }
 
         .subtitle {
-            font-size: 12px;
+            font-size: 11.5px;
             text-transform: uppercase;
-            letter-spacing: 2px;
-            color: #C5B358;
-            margin-bottom: 30px;
+            letter-spacing: 2.2px;
+            color: var(--gold);
+            margin-bottom: 24px;
+            font-weight: 600;
         }
 
         .loader {
-            border: 4px solid #f3f3f3;
-            border-top: 4px solid #C5B358;
+            border: 3.5px solid var(--divider);
+            border-top: 3.5px solid var(--gold);
             border-radius: 50%;
             width: 44px;
             height: 44px;
-            animation: spin 1s linear infinite;
-            margin: 20px auto;
+            animation: spin 0.9s linear infinite;
+            margin: 18px auto;
         }
         @keyframes spin {
             0% { transform: rotate(0deg); }
@@ -69,95 +133,149 @@
 
         .loading-text {
             font-size: 14px;
-            color: #6B4226;
-            margin-bottom: 10px;
+            color: var(--text-muted);
+            margin-bottom: 8px;
         }
 
         /* Result Cards */
         .result-card {
             display: none;
-            padding: 25px;
-            border-radius: 12px;
-            margin-top: 10px;
+            padding: clamp(18px, 4vw, 24px);
+            border-radius: 16px;
+            margin-top: 6px;
         }
 
         .result-card.verified {
-            background: #f0faf0;
-            border: 1px solid #c0e0c0;
+            background: var(--verified-bg);
+            border: 1px solid var(--verified-border);
         }
 
         .result-card.invalid {
-            background: #faf0f0;
-            border: 1px solid #e0c0c0;
+            background: var(--invalid-bg);
+            border: 1px solid var(--invalid-border);
         }
 
         .result-card h2 {
-            font-size: 20px;
-            margin-bottom: 15px;
+            font-size: clamp(18px, 4vw, 21px);
+            margin-bottom: 12px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
         }
 
-        .result-card.verified h2 { color: #2D5A27; }
-        .result-card.invalid h2 { color: #8B0000; }
+        .status-icon-svg {
+            width: 30px;
+            height: 30px;
+            flex-shrink: 0;
+            filter: drop-shadow(0 4px 10px rgba(46, 204, 113, 0.35));
+        }
+
+        .result-card.invalid .status-icon-svg {
+            filter: drop-shadow(0 4px 10px rgba(231, 76, 60, 0.35));
+        }
+
+        .tick-path {
+            stroke-dasharray: 28;
+            stroke-dashoffset: 28;
+            animation: drawTick 0.45s 0.15s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes drawTick {
+            to { stroke-dashoffset: 0; }
+        }
+
+        .result-card.verified h2 { color: var(--verified-title); }
+        .result-card.invalid h2 { color: var(--invalid-title); }
 
         .divider {
             border: none;
-            border-top: 1px solid #eee;
-            margin: 15px 0;
+            border-top: 1px solid var(--divider);
+            margin: 14px 0;
         }
 
         .detail {
             text-align: left;
-            margin: 12px 0;
-            font-size: 15px;
-            line-height: 1.5;
+            margin: 10px 0;
+            padding: 10px 12px;
+            border-radius: 10px;
+            background: var(--detail-bg);
+            font-size: clamp(14px, 3.5vw, 15px);
+            line-height: 1.45;
+            word-break: break-word;
         }
 
         .detail b {
-            color: #6B4226;
+            color: var(--brand);
             display: block;
-            font-size: 11px;
+            font-size: 10.5px;
             text-transform: uppercase;
             letter-spacing: 1px;
             margin-bottom: 3px;
         }
 
+        .detail code {
+            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+            font-size: 0.92em;
+        }
+
         .status-badge {
             display: inline-block;
-            padding: 4px 16px;
-            border-radius: 20px;
+            padding: 4px 14px;
+            border-radius: 999px;
             font-size: 12px;
-            font-weight: 600;
+            font-weight: 700;
             text-transform: uppercase;
-            letter-spacing: 1px;
+            letter-spacing: 0.8px;
+            margin-top: 2px;
         }
 
         .status-badge.active {
             background: #2D5A27;
-            color: white;
+            color: #ffffff;
         }
 
         .status-badge.revoked {
-            background: #8B0000;
-            color: white;
+            background: #b02a37;
+            color: #ffffff;
         }
 
         .no-id {
-            color: #6B4226;
+            color: var(--text-muted);
             font-size: 14px;
-            margin-top: 10px;
-            line-height: 1.8;
+            margin-top: 8px;
+            line-height: 1.7;
         }
 
         .footer {
-            margin-top: 30px;
-            font-size: 10px;
-            color: #C5B358;
+            margin-top: 24px;
+            padding-top: 16px;
+            border-top: 1px solid var(--divider);
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            align-items: center;
+            font-size: 10.5px;
+            color: var(--gold);
             text-transform: uppercase;
             letter-spacing: 1.5px;
         }
 
+        .footer a {
+            color: var(--brand);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 12px;
+            text-transform: none;
+            letter-spacing: 0.3px;
+        }
+
+        .footer a:hover {
+            text-decoration: underline;
+        }
+
         .error-text {
-            color: #8B0000;
+            color: var(--invalid-title);
             font-size: 14px;
             margin-top: 10px;
             display: none;
@@ -168,6 +286,7 @@
 </head>
 <body>
     <div class="container">
+        <img src="./yatramore_logo_circular.png" alt="YatrAmore" class="brand-logo">
         <div class="brand">YatrAmore</div>
         <div class="subtitle">Document Authentication Portal</div>
 
@@ -179,30 +298,59 @@
 
         <!-- ver -->
         <div id="verified" class="result-card verified">
-            <h2>✅ Document Authentic</h2>
+            <h2 id="v-heading">
+                <svg id="v-icon-ok" class="status-icon-svg" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+                    <defs>
+                        <linearGradient id="okGrad" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#34D399"/>
+                            <stop offset="100%" stop-color="#15803D"/>
+                        </linearGradient>
+                    </defs>
+                    <circle cx="18" cy="18" r="16" fill="url(#okGrad)"/>
+                    <circle cx="18" cy="18" r="15" stroke="rgba(255,255,255,0.28)" stroke-width="1.5"/>
+                    <path class="tick-path" d="M11 18.5L15.8 23.2L25.5 13.2" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span id="v-heading-text">Document Authentic</span>
+            </h2>
             <hr class="divider">
-            <div class="detail"><b>Document ID</b><span id="v-id"></span></div>
+            <div class="detail"><b>Document ID</b><code id="v-id"></code></div>
             <div class="detail"><b>Issued To</b><span id="v-recipient"></span></div>
             <div class="detail"><b>Issue Date</b><span id="v-date"></span></div>
             <div class="detail"><b>Status</b><span id="v-status" class="status-badge active">Active</span></div>
+            <p id="v-revoked-help" style="display: none; font-size: 13px; color: var(--invalid-title); margin-top: 12px; line-height: 1.5;">
+                This document is no longer active. Questions? Contact <a href="mailto:contact@yatramore.com" style="color: inherit; font-weight: 700; text-decoration: underline;">contact@yatramore.com</a>
+            </p>
         </div>
 
         <!-- inv -->
         <div id="invalid" class="result-card invalid">
-            <h2>❌ Invalid Document</h2>
+            <h2>
+                <svg class="status-icon-svg" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+                    <circle cx="18" cy="18" r="16" fill="#DC2626"/>
+                    <circle cx="18" cy="18" r="15" stroke="rgba(255,255,255,0.25)" stroke-width="1.5"/>
+                    <path d="M13 13L23 23M23 13L13 23" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round"/>
+                </svg>
+                <span>Invalid Document</span>
+            </h2>
             <hr class="divider">
-            <p style="font-size: 14px; color: #8B0000;">This Document ID is not recognized in our official registry or has been revoked.</p>
+            <p style="font-size: 14px; color: var(--invalid-title); line-height: 1.6;">
+                This Document ID is not recognized in our official registry or has been revoked.<br><br>
+                Questions? Contact <a href="mailto:contact@yatramore.com" style="color: inherit; font-weight: 700; text-decoration: underline;">contact@yatramore.com</a>
+            </p>
         </div>
 
         <!-- no- -->
         <div id="no-id" style="display: none;">
-            <p class="no-id">⚠️ No Document ID provided.<br><br>Please scan an original YatrAmore document to verify its authenticity.</p>
+            <p class="no-id">⚠️ No Document ID provided.<br><br>Please scan an original YatrAmore document QR code to verify its authenticity.</p>
         </div>
 
         <!-- err -->
-        <p id="error" class="error-text">Unable to connect to registry. Please try again.</p>
+        <p id="error" class="error-text">Unable to connect to registry. Please try again or contact <a href="mailto:contact@yatramore.com" style="color: inherit; font-weight: 700; text-decoration: underline;">contact@yatramore.com</a>.</p>
 
-        <div class="footer">© YatrAmore Official Registry</div>
+        <div class="footer">
+            <span>&copy; YatrAmore Official Registry</span>
+            <a href="https://www.yatramore.com" target="_blank" rel="noopener noreferrer">Visit yatramore.com &rarr;</a>
+        </div>
     </div>
 
     <script>
@@ -222,6 +370,10 @@
                 document.getElementById('v-date').textContent = data.date || "—";
                 document.getElementById('v-status').textContent = data.docStatus;
                 document.getElementById('v-status').className = 'status-badge revoked';
+                document.getElementById('v-icon-ok').innerHTML = '<circle cx="18" cy="18" r="16" fill="#DC2626"/><circle cx="18" cy="18" r="15" stroke="rgba(255,255,255,0.25)" stroke-width="1.5"/><path d="M18 11V19.5M18 24.5H18.01" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>';
+                document.getElementById('v-heading-text').textContent = 'Document ' + data.docStatus;
+                document.getElementById('v-revoked-help').style.display = 'block';
+                document.getElementById('verified').className = 'result-card invalid';
                 document.getElementById('verified').style.display = 'block';
             } else {
                 document.getElementById('invalid').style.display = 'block';

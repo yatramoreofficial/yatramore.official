@@ -1,0 +1,1663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>YatrAmore | Official Letterhead Studio</title>
+    <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex" />
+    <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet" />
+    <meta name="referrer" content="no-referrer" />
+    <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com; img-src 'self' data: blob:; worker-src 'self';" />
+
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
+    <style>
+        :root {
+            --bg: #0f0e0d;
+            --panel: #181614;
+            --border: rgba(197, 179, 88, 0.25);
+            --gold: #C5B358;
+            --brown: #6B4226;
+            --cream: #FDFBF7;
+            --dark-text: #2D1A10;
+            --text: #f3eee8;
+            --muted: #a6998c;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+        }
+
+        /* Lock Screen & Honeypot Trap */
+        #lock-screen {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            background: radial-gradient(circle at 50% 25%, #231c16 0%, #0f0e0d 70%);
+        }
+
+        .lock-card {
+            width: 100%;
+            max-width: 440px;
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 36px 30px;
+            text-align: center;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+        }
+
+        .lock-logo {
+            width: 78px;
+            height: 78px;
+            border-radius: 50%;
+            margin-bottom: 14px;
+            border: 2px solid var(--gold);
+        }
+
+        .lock-card h1 {
+            font-family: Georgia, serif;
+            color: var(--gold);
+            font-size: 24px;
+            margin-bottom: 6px;
+        }
+
+        .lock-card p {
+            color: var(--muted);
+            font-size: 14px;
+            margin-bottom: 22px;
+        }
+
+        .input {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 12px 14px;
+            color: var(--text);
+            font-family: inherit;
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .input:focus {
+            border-color: var(--gold);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px 20px;
+            border-radius: 10px;
+            border: none;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.15s, opacity 0.2s;
+        }
+
+        .btn:hover:not(:disabled) { transform: translateY(-1px); }
+        .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+        .btn-gold {
+            background: linear-gradient(135deg, #D4AF37, #AA771C);
+            color: #12100e;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text);
+        }
+
+        .btn-danger {
+            background: rgba(220, 53, 69, 0.15);
+            border: 1px solid rgba(220, 53, 69, 0.4);
+            color: #ff7b88;
+        }
+
+        .decoy-link {
+            display: inline-block;
+            margin-top: 16px;
+            font-size: 12px;
+            color: rgba(197, 179, 88, 0.45);
+            text-decoration: underline;
+            cursor: pointer;
+            background: none;
+            border: none;
+            font-family: inherit;
+        }
+
+        #prank-box {
+            display: none;
+            margin-top: 18px;
+            padding: 18px;
+            border-radius: 12px;
+            background: rgba(0, 0, 0, 0.45);
+            border: 1px dashed #ff5f56;
+            text-align: left;
+            font-family: monospace;
+            font-size: 12.5px;
+            color: #5af78e;
+            line-height: 1.55;
+        }
+
+        /* Studio Workspace */
+        #studio-app {
+            display: none;
+            min-height: 100vh;
+            flex-direction: column;
+        }
+
+        .topbar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 14px 24px;
+            background: var(--panel);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 30;
+        }
+
+        .topbar-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .topbar-left img {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: 1px solid var(--gold);
+        }
+
+        .topbar-title {
+            font-family: Georgia, serif;
+            font-size: 18px;
+            color: var(--gold);
+            font-weight: 700;
+        }
+
+        .topbar-actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .pill {
+            font-size: 12px;
+            padding: 6px 12px;
+            border-radius: 999px;
+            font-weight: 600;
+            border: 1px solid var(--border);
+        }
+
+        .pill.online { background: rgba(46, 204, 113, 0.14); color: #58d68d; border-color: rgba(46, 204, 113, 0.35); }
+        .pill.offline { background: rgba(243, 156, 18, 0.15); color: #f5b041; border-color: rgba(243, 156, 18, 0.35); }
+
+        .workspace {
+            display: grid;
+            grid-template-columns: minmax(340px, 460px) 1fr;
+            gap: 24px;
+            padding: 24px;
+            max-width: 1480px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        @media (max-width: 1080px) {
+            .workspace { grid-template-columns: 1fr; }
+        }
+
+        .editor-card {
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 22px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            height: fit-content;
+        }
+
+        .field-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .field label {
+            display: block;
+            font-size: 11.5px;
+            text-transform: uppercase;
+            letter-spacing: 0.9px;
+            color: var(--gold);
+            margin-bottom: 6px;
+            font-weight: 600;
+        }
+
+        textarea.input {
+            min-height: 210px;
+            resize: vertical;
+            line-height: 1.55;
+        }
+
+        .status-bar {
+            font-size: 13px;
+            padding: 10px 12px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border);
+            color: var(--muted);
+            display: none;
+        }
+
+        /* Live A4 Preview */
+        .preview-pane {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .a4-page {
+            width: 794px;
+            min-height: 1123px;
+            height: 1123px;
+            background: #FDFBF7;
+            color: #2D1A10;
+            padding: 48px 72px 42px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55);
+            position: relative;
+            font-family: Georgia, 'Times New Roman', serif;
+            transform-origin: top center;
+            overflow: hidden;
+        }
+
+        /* Double-line Gold Stationery Frame */
+        .a4-page::before {
+            content: '';
+            position: absolute;
+            inset: 18px;
+            border: 1.5px solid rgba(197, 179, 88, 0.55);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .a4-page::after {
+            content: '';
+            position: absolute;
+            inset: 23px;
+            border: 0.75px solid rgba(197, 179, 88, 0.28);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* Ultra-faint Centered Watermark */
+        .lh-watermark {
+            position: absolute;
+            top: 52%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 340px;
+            height: 340px;
+            opacity: 0.04;
+            pointer-events: none;
+            z-index: 0;
+            border-radius: 50%;
+        }
+
+        .lh-header, .lh-content, .lh-footer {
+            position: relative;
+            z-index: 2;
+        }
+
+        @media (max-width: 900px) {
+            .a4-page { zoom: 0.65; }
+        }
+
+        @media (max-width: 560px) {
+            .a4-page { zoom: 0.42; }
+        }
+
+        .lh-header {
+            text-align: center;
+        }
+
+        .lh-header img {
+            width: 96px;
+            height: 96px;
+            border-radius: 50%;
+            display: block;
+            margin: 0 auto 6px;
+        }
+
+        .lh-brand {
+            font-size: 28px;
+            font-weight: 700;
+            color: #6B4226;
+            letter-spacing: 0.4px;
+        }
+
+        .lh-official-sub {
+            font-family: 'Outfit', Arial, sans-serif;
+            font-size: 8.5px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            color: #8b6b4d;
+            text-transform: uppercase;
+            margin-top: 4px;
+        }
+
+        .lh-gold-line {
+            height: 2px;
+            background: #C5B358;
+            margin-top: 10px;
+            margin-bottom: 22px;
+        }
+
+        .lh-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .lh-ref-date {
+            display: flex;
+            justify-content: space-between;
+            font-size: 13.5px;
+            color: #2D1A10;
+            margin-bottom: 22px;
+        }
+
+        .lh-recipient {
+            font-size: 14.5px;
+            font-weight: 700;
+            line-height: 1.45;
+            color: #2D1A10;
+            margin-bottom: 22px;
+            white-space: pre-line;
+        }
+
+        .lh-salutation {
+            font-size: 14.5px;
+            color: #2D1A10;
+            margin-bottom: 24px;
+        }
+
+        .lh-subject {
+            font-size: 14.5px;
+            font-weight: 700;
+            color: #2D1A10;
+            margin-bottom: 18px;
+            padding: 8px 14px;
+            background: #F6EFE3;
+            border-left: 3px solid #C5B358;
+            border-radius: 0 6px 6px 0;
+        }
+
+        .lh-body {
+            font-size: 14.5px;
+            line-height: 1.65;
+            color: #2D1A10;
+            white-space: pre-wrap;
+            word-break: break-word;
+            margin-bottom: 22px;
+        }
+
+        .lh-signoff {
+            margin-top: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .lh-warmth {
+            font-style: italic;
+            font-size: 14.5px;
+            color: #2D1A10;
+            margin-bottom: 10px;
+        }
+
+        .lh-signature {
+            font-size: 16px;
+            font-weight: 700;
+            color: #6B4226;
+            margin-bottom: 6px;
+        }
+
+        .lh-sig-contact {
+            font-family: 'Outfit', Arial, sans-serif;
+            font-size: 10.5px;
+            line-height: 1.65;
+            color: #7a5a44;
+            margin-top: 8px;
+            padding-left: 10px;
+            border-left: 2px solid #C5B358;
+        }
+
+        .lh-sig-contact strong {
+            color: #6B4226;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+        }
+
+        /* Official Gold Seal Stamp */
+        .lh-seal-stamp {
+            width: 82px;
+            height: 82px;
+            border-radius: 50%;
+            border: 2px solid rgba(197, 179, 88, 0.85);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 6px;
+            transform: rotate(-8deg);
+            background: radial-gradient(circle, rgba(197, 179, 88, 0.08) 0%, rgba(197, 179, 88, 0.02) 100%);
+            box-shadow: inset 0 0 0 3px #FDFBF7, inset 0 0 0 4px rgba(197, 179, 88, 0.55);
+            flex-shrink: 0;
+        }
+
+        .lh-seal-stamp span:first-child {
+            font-family: 'Outfit', Arial, sans-serif;
+            font-size: 7.5px;
+            font-weight: 700;
+            letter-spacing: 1.2px;
+            color: #6B4226;
+        }
+
+        .lh-seal-stamp span:nth-child(2) {
+            font-size: 11px;
+            color: #C5B358;
+            margin: 1px 0;
+        }
+
+        .lh-seal-stamp span:last-child {
+            font-family: 'Outfit', Arial, sans-serif;
+            font-size: 6.5px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            color: #8b6b4d;
+        }
+
+        .lh-footer {
+            margin-top: 18px;
+        }
+
+        .lh-footer-line {
+            height: 2px;
+            background: #C5B358;
+            margin-bottom: 12px;
+        }
+
+        .lh-qr-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+        }
+
+        .lh-qr-left {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .lh-page-num {
+            font-family: 'Outfit', Arial, sans-serif;
+            font-size: 10px;
+            font-weight: 600;
+            color: #8b6b4d;
+            letter-spacing: 0.6px;
+            white-space: nowrap;
+        }
+
+        .lh-qr-img {
+            width: 78px;
+            height: 78px;
+            flex-shrink: 0;
+        }
+
+        .lh-auth-title {
+            font-size: 10.5px;
+            font-weight: 700;
+            color: #6B4226;
+            letter-spacing: 0.7px;
+            margin-bottom: 3px;
+        }
+
+        .lh-auth-desc {
+            font-size: 10.5px;
+            color: #2D1A10;
+            line-height: 1.4;
+        }
+
+        .lh-micro {
+            margin-top: 10px;
+            text-align: center;
+            font-family: Arial, sans-serif;
+            font-size: 5.5px;
+            letter-spacing: 0.6px;
+            color: #C5B358;
+            white-space: nowrap;
+            overflow: hidden;
+        }
+
+        /* Registry Table */
+        .registry-card {
+            max-width: 1432px;
+            width: calc(100% - 48px);
+            margin: 0 auto 36px;
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 20px 22px;
+        }
+
+        .registry-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 12px;
+            font-size: 13.5px;
+        }
+
+        .registry-table th,
+        .registry-table td {
+            text-align: left;
+            padding: 10px 12px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .registry-table th {
+            color: var(--gold);
+            font-size: 11.5px;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+        }
+
+        .badge-active { color: #58d68d; font-weight: 600; }
+        .badge-revoked { color: #ff7b88; font-weight: 600; }
+    </style>
+</head>
+<body>
+
+    <!-- LOCK SCREEN (Zero secrets in HTML) -->
+    <section id="lock-screen">
+        <div class="lock-card">
+            <img src="./yatramore_logo_circular.png" alt="YatrAmore" class="lock-logo" />
+            <h1>YatrAmore Letter Studio</h1>
+            <p>Authorized Collaborator &amp; Official Document Portal</p>
+
+            <!-- STAGE 1: Fake Admin Login Gate + Honeypots -->
+            <form id="stage1-form" style="display: flex; flex-direction: column; gap: 12px;">
+                <input type="text" id="fake-user-id" class="input" placeholder="Admin User ID" autocomplete="off" required />
+                <input type="password" id="fake-user-pass" class="input" placeholder="Password" autocomplete="off" required />
+                <!-- Honeypot fields for bots/scanners -->
+                <input type="text" id="hp-website" tabindex="-1" autocomplete="off" aria-hidden="true"
+                    style="position: absolute; left: -9999px; opacity: 0; height: 0; width: 0;" placeholder="Website" />
+                <input type="text" id="hp-secret-key" tabindex="-1" autocomplete="off" aria-hidden="true"
+                    style="position: absolute; left: -9999px; opacity: 0; height: 0; width: 0;" placeholder="API Secret" />
+                <button type="submit" class="btn btn-gold">Sign In</button>
+            </form>
+
+            <!-- STAGE 2: Real Server-Verified Admin Passphrase -->
+            <form id="unlock-form" style="display: none; flex-direction: column; gap: 12px;">
+                <div style="font-size: 12px; color: #58d68d; margin-bottom: 2px;">✓ Stage 1 verified — enter your secret Admin Passphrase</div>
+                <input type="password" id="admin-passphrase" class="input" placeholder="Enter Admin Passphrase" autocomplete="current-password" required />
+                <input type="text" id="hp-bypass-code" tabindex="-1" autocomplete="off" aria-hidden="true"
+                    style="position: absolute; left: -9999px; opacity: 0; height: 0; width: 0;" placeholder="Bypass Token" />
+                <button type="submit" id="unlock-btn" class="btn btn-gold">Unlock Studio</button>
+            </form>
+
+            <div id="lock-error" style="color: #ff7b88; font-size: 13px; margin-top: 12px; display: none;"></div>
+
+            <!-- Honeypot decoy for curious visitors/hackers -->
+            <button type="button" id="decoy-bypass-btn" class="decoy-link">Emergency Admin Bypass (Legacy)</button>
+            <div id="prank-box"></div>
+        </div>
+    </section>
+
+    <!-- MAIN STUDIO -->
+    <div id="studio-app">
+        <header class="topbar">
+            <div class="topbar-left">
+                <img src="./yatramore_logo_circular.png" alt="YatrAmore" />
+                <div>
+                    <div class="topbar-title">YatrAmore Letterhead Studio</div>
+                    <div style="font-size: 12px; color: var(--muted);">150–300 KB Compressed PDF &bull; Auto Drive &amp; QR Registry</div>
+                </div>
+            </div>
+            <div class="topbar-actions">
+                <span id="net-pill" class="pill online">Online</span>
+                <button type="button" id="sync-pending-btn" class="btn btn-outline" style="display: none;">Sync Pending (0)</button>
+                <button type="button" id="lock-now-btn" class="btn btn-outline">Lock</button>
+            </div>
+        </header>
+
+        <main class="workspace">
+            <!-- LEFT: EDITABLE FORM -->
+            <section class="editor-card">
+                <div class="field-row">
+                    <div class="field">
+                        <label for="doc-id">Document ID (QR)</label>
+                        <div style="display: flex; gap: 6px;">
+                            <input type="text" id="doc-id" class="input" />
+                            <button type="button" id="regen-id-btn" class="btn btn-outline" title="Generate new complex ID" style="padding: 0 12px;">↻</button>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label for="doc-date">Date</label>
+                        <input type="text" id="doc-date" class="input" />
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label for="rec-name">Recipient Name *</label>
+                    <input type="text" id="rec-name" class="input" placeholder="e.g. Marco Rossi" />
+                </div>
+
+                <div class="field-row">
+                    <div class="field">
+                        <label for="rec-title">Recipient Title</label>
+                        <input type="text" id="rec-title" class="input" placeholder="e.g. Creative Collaborator" />
+                    </div>
+                    <div class="field">
+                        <label for="rec-company">Company / Channel</label>
+                        <input type="text" id="rec-company" class="input" placeholder="e.g. Studio Italia" />
+                    </div>
+                </div>
+
+                <div class="field-row">
+                    <div class="field">
+                        <label for="salutation-preset">Greeting / Salutation</label>
+                        <select id="salutation-preset" class="input">
+                            <option value="Dear">Dear [First Name],</option>
+                            <option value="Warm Greetings">Warm Greetings [First Name],</option>
+                            <option value="Namaste & Ciao">Namaste &amp; Ciao [First Name],</option>
+                            <option value="custom">Custom Greeting...</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label for="salutation-custom">Salutation Line</label>
+                        <input type="text" id="salutation-custom" class="input" placeholder="Dear Marco," />
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label for="doc-subject">Subject (Optional)</label>
+                    <input type="text" id="doc-subject" class="input" placeholder="e.g. Official YatrAmore Collaboration" />
+                </div>
+
+                <div class="field">
+                    <label for="doc-body">Body Text (Enter = new line, emojis &amp; symbols supported)</label>
+                    <textarea id="doc-body" class="input" placeholder="Write your letter body manually here..."></textarea>
+                </div>
+
+                <div class="field-row">
+                    <div class="field">
+                        <label for="doc-warmth">Closing</label>
+                        <input type="text" id="doc-warmth" class="input" value="With warmth," />
+                    </div>
+                    <div class="field">
+                        <label for="doc-signoff">Signature</label>
+                        <input type="text" id="doc-signoff" class="input" value="YatrAmore Official" />
+                    </div>
+                </div>
+
+                <div style="display: flex; gap: 10px;">
+                    <button type="button" id="generate-btn" class="btn btn-gold" style="flex: 1; padding: 14px; font-size: 15px;">
+                        Generate Compressed PDF, Save &amp; Verify
+                    </button>
+                    <button type="button" id="clear-draft-btn" class="btn btn-outline" title="Clear draft &amp; start a fresh letter" style="padding: 14px 16px;">
+                        New
+                    </button>
+                </div>
+                <div id="studio-status" class="status-bar"></div>
+            </section>
+
+            <!-- RIGHT: LIVE A4 PREVIEW (Multi-page container) -->
+            <section class="preview-pane" id="preview-pages"></section>
+        </main>
+
+        <!-- ISSUED LETTERS REGISTRY -->
+        <section class="registry-card">
+            <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;">
+                <h2 style="font-size: 18px; color: var(--gold);">Issued Letters &amp; QR Verification Status</h2>
+                <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+                    <input type="text" id="registry-search" class="input" placeholder="Search Doc ID, Recipient, Status..." style="width: 240px; padding: 8px 12px; font-size: 13px;" />
+                    <button type="button" id="refresh-docs-btn" class="btn btn-outline" style="padding: 8px 14px;">Refresh List</button>
+                </div>
+            </div>
+            <div style="overflow-x: auto;">
+                <table class="registry-table">
+                    <thead>
+                        <tr>
+                            <th>Document ID</th>
+                            <th>Recipient</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                            <th>Drive PDF</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="registry-tbody">
+                        <tr><td colspan="6" style="color: var(--muted);">Loading registry...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div id="registry-footer" style="display: none; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border); font-size: 13px; color: var(--muted);">
+                <span id="registry-count"></span>
+                <button type="button" id="load-more-docs-btn" class="btn btn-outline" style="display: none; padding: 7px 14px; font-size: 13px;">Load More (50)</button>
+            </div>
+        </section>
+    </div>
+
+    <!-- Hidden background canvas for custom artistic QR -->
+    <canvas id="qr-canvas" style="display: none;"></canvas>
+
+    <script>
+        const GAS_URL = "https://script.google.com/macros/s/AKfycbyJaRzxuFP7O0wl3iHN7fo1770Hi-gPlZX29kvPMbY-zvz4g2FHdIBcD7yeCoUcWnNT1Q/exec";
+        const VERIFY_BASE = "https://www.yatramore.com/Document/verify.html";
+        const TRUST_HASH_KEY = "ym_studio_trust_hash_v1";
+        const SESSION_PASS_KEY = "ym_studio_session_pass";
+        const HONEYPOT_WORDS = ["admin", "admin123", "123456", "password", "yatramore", "root", "test", "qwerty"];
+
+        let cachedLogoImg = null;
+        let currentQrDataUrl = "";
+
+        // Register Offline Service Worker
+        if ("serviceWorker" in navigator) {
+            navigator.serviceWorker.register("./sw.js").catch((e) => console.warn("SW failed:", e));
+        }
+
+        // IndexedDB Offline Queue Helpers
+        function openQueueDB() {
+            return new Promise((resolve, reject) => {
+                const req = indexedDB.open("YatrAmoreLetterQueue", 1);
+                req.onupgradeneeded = () => {
+                    const db = req.result;
+                    if (!db.objectStoreNames.contains("pending")) {
+                        db.createObjectStore("pending", { keyPath: "docId" });
+                    }
+                };
+                req.onsuccess = () => resolve(req.result);
+                req.onerror = () => reject(req.error);
+            });
+        }
+
+        async function savePendingItem(item) {
+            const db = await openQueueDB();
+            return new Promise((resolve, reject) => {
+                const tx = db.transaction("pending", "readwrite");
+                tx.objectStore("pending").put(item);
+                tx.oncomplete = resolve;
+                tx.onerror = () => reject(tx.error);
+            });
+        }
+
+        async function getPendingItems() {
+            const db = await openQueueDB();
+            return new Promise((resolve, reject) => {
+                const tx = db.transaction("pending", "readonly");
+                const req = tx.objectStore("pending").getAll();
+                req.onsuccess = () => resolve(req.result || []);
+                req.onerror = () => reject(req.error);
+            });
+        }
+
+        async function removePendingItem(docId) {
+            const db = await openQueueDB();
+            return new Promise((resolve, reject) => {
+                const tx = db.transaction("pending", "readwrite");
+                tx.objectStore("pending").delete(docId);
+                tx.oncomplete = resolve;
+                tx.onerror = () => reject(tx.error);
+            });
+        }
+
+        // Crypto Helpers
+        async function sha256(str) {
+            const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
+            return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, "0")).join("");
+        }
+
+        function generateComplexDocId() {
+            const alphabet = "23456789ABCDEFGHJKLMNPQRSTUVWXYZ";
+            const bytes = new Uint8Array(10);
+            crypto.getRandomValues(bytes);
+            let suffix = "";
+            for (let i = 0; i < bytes.length; i++) {
+                suffix += alphabet[bytes[i] % alphabet.length];
+            }
+            const d = new Date();
+            const ymd = d.getFullYear() + String(d.getMonth() + 1).padStart(2, "0") + String(d.getDate()).padStart(2, "0");
+            return `YA-${ymd}-${suffix}`;
+        }
+
+        function getClientFp() {
+            let fp = localStorage.getItem("ym_studio_fp");
+            if (!fp) {
+                const arr = new Uint8Array(8);
+                crypto.getRandomValues(arr);
+                fp = Array.from(arr).map((b) => b.toString(16).padStart(2, "0")).join("");
+                localStorage.setItem("ym_studio_fp", fp);
+            }
+            return fp;
+        }
+
+        // Hacker Prank Trap
+        function triggerHackerPrank(reasonText) {
+            const box = document.getElementById("prank-box");
+            box.style.display = "block";
+            box.textContent = "> Initializing root_bypass.sh...\n";
+            const steps = [
+                "> Bypassing YatrAmore firewall... [OK]",
+                "> Extracting Google Drive master keys... [OK]",
+                "> Downloading secret_recipe_masala_chai.zip... 100%",
+                "\n🎭 NICE TRY, HACKER!\nYou unlocked... absolutely nothing.\n" + (reasonText || "Security logged this attempt. Enjoy a virtual Masala Chai ☕ instead!")
+            ];
+            steps.forEach((line, idx) => {
+                setTimeout(() => {
+                    box.textContent += line + "\n";
+                }, (idx + 1) * 450);
+            });
+        }
+
+        document.getElementById("decoy-bypass-btn").addEventListener("click", () => {
+            triggerHackerPrank("Legacy bypass endpoint is a decoy trap 😉");
+        });
+
+        // Unlock Flow (Online via GAS + Offline Trusted Device fallback)
+        async function callGas(payload) {
+            const res = await fetch(GAS_URL, {
+                method: "POST",
+                body: JSON.stringify({ ...payload, clientFp: getClientFp() })
+            });
+            return res.json();
+        }
+
+        function enterStudio() {
+            document.getElementById("lock-screen").style.display = "none";
+            document.getElementById("studio-app").style.display = "flex";
+            initStudio();
+        }
+
+        document.getElementById("stage1-form").addEventListener("submit", (e) => {
+            e.preventDefault();
+            const errEl = document.getElementById("lock-error");
+            errEl.style.display = "none";
+
+            // Honeypot check
+            if (document.getElementById("hp-website").value || document.getElementById("hp-secret-key").value) {
+                triggerHackerPrank("Automated bot honeypot triggered.");
+                return;
+            }
+
+            const uid = document.getElementById("fake-user-id").value.trim();
+            const pwd = document.getElementById("fake-user-pass").value.trim();
+
+            if (uid === "admin" && pwd === "admin") {
+                document.getElementById("stage1-form").style.display = "none";
+                document.getElementById("unlock-form").style.display = "flex";
+                document.getElementById("admin-passphrase").focus();
+            } else {
+                triggerHackerPrank("Invalid credentials logged. Initiating decoy protocol...");
+            }
+        });
+
+        document.getElementById("unlock-form").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            if (document.getElementById("hp-bypass-code").value) {
+                triggerHackerPrank("Honeypot bypass field triggered.");
+                return;
+            }
+            const pass = document.getElementById("admin-passphrase").value;
+            const errEl = document.getElementById("lock-error");
+            const btn = document.getElementById("unlock-btn");
+            errEl.style.display = "none";
+
+            if (HONEYPOT_WORDS.includes(pass.trim().toLowerCase())) {
+                triggerHackerPrank("Common dictionary password detected.");
+                return;
+            }
+
+            btn.disabled = true;
+            btn.textContent = "Verifying...";
+
+            if (!navigator.onLine) {
+                const savedHash = localStorage.getItem(TRUST_HASH_KEY);
+                const enteredHash = await sha256("ym_offline_salt_" + pass);
+                if (savedHash && savedHash === enteredHash) {
+                    sessionStorage.setItem(SESSION_PASS_KEY, pass);
+                    enterStudio();
+                    return;
+                }
+                errEl.textContent = "Offline: connect once online to verify this device.";
+                errEl.style.display = "block";
+                btn.disabled = false;
+                btn.textContent = "Unlock Studio";
+                return;
+            }
+
+            try {
+                const res = await callGas({ action: "verifyKey", adminKey: pass });
+                if (res.status === "success") {
+                    sessionStorage.setItem(SESSION_PASS_KEY, pass);
+                    const hash = await sha256("ym_offline_salt_" + pass);
+                    localStorage.setItem(TRUST_HASH_KEY, hash);
+                    enterStudio();
+                } else if (res.status === "locked") {
+                    triggerHackerPrank(res.message);
+                } else {
+                    errEl.textContent = res.message || "Invalid passphrase.";
+                    errEl.style.display = "block";
+                    if (res.attemptsLeft !== undefined && res.attemptsLeft <= 2) {
+                        triggerHackerPrank("Multiple failed attempts detected.");
+                    }
+                }
+            } catch (err) {
+                errEl.textContent = "Could not reach GAS server. Check deployment.";
+                errEl.style.display = "block";
+            } finally {
+                btn.disabled = false;
+                btn.textContent = "Unlock Studio";
+            }
+        });
+
+        // Auto-unlock check runs at bottom after initStudio is ready
+
+        // ==========================================
+        // BACKGROUND CUSTOM ARTISTIC QR GENERATOR
+        // Exact port of generator.py's generate_perfect_qr(doc_id)
+        // ==========================================
+        function loadCircularLogo() {
+            return new Promise((resolve) => {
+                if (cachedLogoImg) return resolve(cachedLogoImg);
+                const img = new Image();
+                img.onload = () => { cachedLogoImg = img; resolve(img); };
+                img.onerror = () => resolve(null);
+                img.src = "./yatramore_logo_circular.png";
+            });
+        }
+
+        async function generateArtisticQR(docId) {
+            const verifyUrl = `${VERIFY_BASE}?id=${encodeURIComponent(docId)}`;
+            const qr = qrcode(0, "H");
+            qr.addData(verifyUrl);
+            qr.make();
+
+            const moduleCount = qr.getModuleCount();
+            const border = 6;
+            const box = 14;
+            const totalModules = moduleCount + border * 2;
+            const imgSize = totalModules * box;
+
+            const canvas = document.getElementById("qr-canvas");
+            canvas.width = imgSize;
+            canvas.height = imgSize;
+            const ctx = canvas.getContext("2d");
+
+            ctx.fillStyle = "#FFFFFF";
+            ctx.fillRect(0, 0, imgSize, imgSize);
+
+            const brandBrown = "#6B4226";
+            ctx.fillStyle = brandBrown;
+
+            // 1. Draw circular dots (skip 7x7 finder eyes)
+            for (let r = 0; r < moduleCount; r++) {
+                for (let c = 0; c < moduleCount; c++) {
+                    if (!qr.isDark(r, c)) continue;
+                    const inTopLeft = r < 7 && c < 7;
+                    const inTopRight = r < 7 && c >= moduleCount - 7;
+                    const inBotLeft = r >= moduleCount - 7 && c < 7;
+                    if (inTopLeft || inTopRight || inBotLeft) continue;
+
+                    const cx = (c + border) * box + box / 2;
+                    const cy = (r + border) * box + box / 2;
+                    ctx.beginPath();
+                    ctx.arc(cx, cy, box * 0.41, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+            }
+
+            // 2. Bold circular eyes
+            function drawEye(modX, modY) {
+                const cx = (modX + 3.5) * box;
+                const cy = (modY + 3.5) * box;
+                ctx.strokeStyle = brandBrown;
+                ctx.lineWidth = box;
+                ctx.beginPath();
+                ctx.arc(cx, cy, box * 3.0, 0, Math.PI * 2);
+                ctx.stroke();
+
+                ctx.fillStyle = brandBrown;
+                ctx.beginPath();
+                ctx.arc(cx, cy, box * 1.4, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            drawEye(border, border);
+            drawEye(border + moduleCount - 7, border);
+            drawEye(border, border + moduleCount - 7);
+
+            // 3. Center YatrAmore circular logo with white buffer
+            const logo = await loadCircularLogo();
+            if (logo) {
+                const logoSize = imgSize * 0.27;
+                const cx = imgSize / 2;
+                const cy = imgSize / 2;
+                ctx.fillStyle = "#FFFFFF";
+                ctx.beginPath();
+                ctx.arc(cx, cy, logoSize / 2 + 8, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.save();
+                ctx.beginPath();
+                ctx.arc(cx, cy, logoSize / 2, 0, Math.PI * 2);
+                ctx.clip();
+                ctx.drawImage(logo, cx - logoSize / 2, cy - logoSize / 2, logoSize, logoSize);
+                ctx.restore();
+            }
+
+            currentQrDataUrl = canvas.toDataURL("image/png");
+            return currentQrDataUrl;
+        }
+
+        // ==========================================
+        // LIVE A4 PREVIEW & AUTO-PAGINATION
+        // ==========================================
+        function createPageElement(docId, dateStr, recipientLines, salutation, subject, bodyChunk, includeTopMeta, includeSignoff, warmth, signoff) {
+            const page = document.createElement("div");
+            page.className = "a4-page";
+
+            const microText = ("ORIGINAL DOCUMENT • YATRAMORE OFFICIAL • ").repeat(4).slice(0, -3);
+
+            page.innerHTML = `
+                <img src="./yatramore_logo_circular.png" alt="" class="lh-watermark" />
+                <div class="lh-header">
+                    <img src="./yatramore_logo_circular.png" alt="YatrAmore" />
+                    <div class="lh-brand">YatrAmore</div>
+                    <div class="lh-gold-line"></div>
+                </div>
+                <div class="lh-content"></div>
+                <div class="lh-footer">
+                    <div class="lh-footer-line"></div>
+                    <div class="lh-qr-row">
+                        <div class="lh-qr-left">
+                            <img class="lh-qr-img" src="${currentQrDataUrl}" alt="QR" />
+                            <div>
+                                <div class="lh-auth-title">DOCUMENT AUTHENTICATION</div>
+                                <div class="lh-auth-desc">
+                                    Scan to verify authenticity and access origin record.<br />
+                                    Doc ID: <span class="qr-doc-id"></span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="lh-page-num">Page 1 of 1</div>
+                    </div>
+                    <div class="lh-micro">${microText}</div>
+                </div>
+            `;
+
+            page.querySelector(".qr-doc-id").textContent = docId;
+            const content = page.querySelector(".lh-content");
+
+            if (includeTopMeta) {
+                const refDate = document.createElement("div");
+                refDate.className = "lh-ref-date";
+                const refSpan = document.createElement("span");
+                refSpan.textContent = "Ref.: " + docId;
+                const dateSpan = document.createElement("span");
+                dateSpan.textContent = "Date: " + dateStr;
+                refDate.append(refSpan, dateSpan);
+                content.appendChild(refDate);
+
+                if (recipientLines.trim()) {
+                    const recip = document.createElement("div");
+                    recip.className = "lh-recipient";
+                    recip.textContent = recipientLines;
+                    content.appendChild(recip);
+                }
+
+                if (salutation.trim()) {
+                    const sal = document.createElement("div");
+                    sal.className = "lh-salutation";
+                    sal.textContent = salutation;
+                    content.appendChild(sal);
+                }
+
+                if (subject.trim()) {
+                    const subj = document.createElement("div");
+                    subj.className = "lh-subject";
+                    subj.textContent = "Subject: " + subject;
+                    content.appendChild(subj);
+                }
+            }
+
+            const bodyDiv = document.createElement("div");
+            bodyDiv.className = "lh-body";
+            bodyDiv.textContent = bodyChunk;
+            content.appendChild(bodyDiv);
+
+            if (includeSignoff) {
+                const signWrap = document.createElement("div");
+                signWrap.className = "lh-signoff";
+
+                const textCol = document.createElement("div");
+                const wDiv = document.createElement("div");
+                wDiv.className = "lh-warmth";
+                wDiv.textContent = warmth;
+                const sDiv = document.createElement("div");
+                sDiv.className = "lh-signature";
+                sDiv.textContent = signoff;
+                const cDiv = document.createElement("div");
+                cDiv.className = "lh-sig-contact";
+                cDiv.innerHTML = "<strong>Inquiries</strong> &mdash; contact@yatramore.com<br /><strong>Collaborations</strong> &mdash; collab@yatramore.com<br /><strong>Official Portal</strong> &mdash; yatramore.com";
+                textCol.append(wDiv, sDiv, cDiv);
+
+                signWrap.append(textCol);
+                content.appendChild(signWrap);
+            }
+
+            return page;
+        }
+
+        async function renderPreview() {
+            const docId = document.getElementById("doc-id").value.trim() || "YA-PREVIEW";
+            const dateStr = document.getElementById("doc-date").value.trim();
+            const recName = document.getElementById("rec-name").value.trim();
+            const recTitle = document.getElementById("rec-title").value.trim();
+            const recCompany = document.getElementById("rec-company").value.trim();
+            const salutation = document.getElementById("salutation-custom").value;
+            const subject = document.getElementById("doc-subject").value;
+            const bodyText = document.getElementById("doc-body").value;
+            const warmth = document.getElementById("doc-warmth").value;
+            const signoff = document.getElementById("doc-signoff").value;
+
+            await generateArtisticQR(docId);
+
+            // Only show the formal recipient address block if Title or Company is filled (avoids "Laura" right above "Dear Laura,")
+            const recipientLines = (recTitle || recCompany)
+                ? [recName, recTitle, recCompany].filter(Boolean).join("\n")
+                : "";
+            const container = document.getElementById("preview-pages");
+            container.innerHTML = "";
+
+            // Render single page first to check if body overflows A4 height
+            const firstPage = createPageElement(docId, dateStr, recipientLines, salutation, subject, bodyText, true, true, warmth, signoff);
+            container.appendChild(firstPage);
+
+            if (firstPage.scrollHeight > 1126 && bodyText.includes("\n")) {
+                // Split lines cleanly across pages
+                const lines = bodyText.split("\n");
+                let splitIdx = lines.length - 1;
+                const bodyEl = firstPage.querySelector(".lh-body");
+                const signEl = firstPage.querySelector(".lh-signoff");
+                if (signEl) signEl.remove();
+
+                while (splitIdx > 1 && firstPage.scrollHeight > 1126) {
+                    splitIdx--;
+                    bodyEl.textContent = lines.slice(0, splitIdx).join("\n");
+                }
+                const remaining = lines.slice(splitIdx).join("\n").replace(/^\n+/, "");
+                if (remaining) {
+                    const secondPage = createPageElement(docId, dateStr, "", "", "", remaining, false, true, warmth, signoff);
+                    container.appendChild(secondPage);
+                }
+            }
+
+            // Update "Page X of Y" indicators
+            const allPages = container.querySelectorAll(".a4-page");
+            allPages.forEach((pg, idx) => {
+                const numEl = pg.querySelector(".lh-page-num");
+                if (numEl) numEl.textContent = `Page ${idx + 1} of ${allPages.length}`;
+            });
+        }
+
+        // ==========================================
+        // DUAL PDF BUILDER:
+        // - downloadBlob: High-quality 300 DPI (0.95 JPEG) for sending
+        // - driveBlob: Strictly <= 300 KB for Google Drive archive
+        // ==========================================
+        async function renderPagesAtScale(scale) {
+            const pages = Array.from(document.querySelectorAll("#preview-pages .a4-page"));
+            const canvases = [];
+            for (const pg of pages) {
+                const prevZoom = pg.style.zoom;
+                pg.style.zoom = "1";
+                const c = await html2canvas(pg, {
+                    scale,
+                    backgroundColor: "#FDFBF7",
+                    useCORS: true,
+                    logging: false
+                });
+                pg.style.zoom = prevZoom;
+                canvases.push(c);
+            }
+            return canvases;
+        }
+
+        function assemblePdfFromCanvases(canvases, quality) {
+            const { jsPDF } = window.jspdf;
+            const pdf = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4", compress: true });
+            canvases.forEach((canvas, idx) => {
+                if (idx > 0) pdf.addPage();
+                const imgData = canvas.toDataURL("image/jpeg", quality);
+                pdf.addImage(imgData, "JPEG", 0, 0, 210, 297, undefined, "NONE");
+            });
+            return pdf.output("blob");
+        }
+
+        async function buildDualPdfBlobs() {
+            const hiCanvases = await renderPagesAtScale(3);
+            const downloadBlob = assemblePdfFromCanvases(hiCanvases, 0.95);
+
+            // If high-res is already <= 300 KB, use it for Drive too
+            if (downloadBlob.size <= 300 * 1024) {
+                return { downloadBlob, driveBlob: downloadBlob };
+            }
+
+            // Otherwise step down JPEG quality until <= 300 KB for Drive
+            let driveBlob = downloadBlob;
+            for (const q of [0.90, 0.84, 0.76, 0.68, 0.58, 0.48]) {
+                driveBlob = assemblePdfFromCanvases(hiCanvases, q);
+                if (driveBlob.size <= 300 * 1024) {
+                    return { downloadBlob, driveBlob };
+                }
+            }
+
+            // Fallback for multi-page letters: re-render at scale 1.8 and compress <= 300 KB
+            const medCanvases = await renderPagesAtScale(1.8);
+            for (const q of [0.80, 0.70, 0.60, 0.50, 0.40]) {
+                driveBlob = assemblePdfFromCanvases(medCanvases, q);
+                if (driveBlob.size <= 300 * 1024) break;
+            }
+            return { downloadBlob, driveBlob };
+        }
+
+        function blobToBase64(blob) {
+            return new Promise((resolve) => {
+                const reader = new FileReader();
+                reader.onloadend = () => resolve(reader.result.split(",")[1]);
+                reader.readAsDataURL(blob);
+            });
+        }
+
+        // ==========================================
+        // SYNC & REGISTRY MANAGEMENT
+        // ==========================================
+        function updateNetworkUI() {
+            const pill = document.getElementById("net-pill");
+            if (navigator.onLine) {
+                pill.textContent = "Online";
+                pill.className = "pill online";
+                syncPendingQueue();
+            } else {
+                pill.textContent = "Offline Mode";
+                pill.className = "pill offline";
+            }
+        }
+
+        async function refreshPendingBadge() {
+            const items = await getPendingItems();
+            const btn = document.getElementById("sync-pending-btn");
+            if (items.length > 0) {
+                btn.style.display = "inline-flex";
+                btn.textContent = `Sync Pending (${items.length})`;
+            } else {
+                btn.style.display = "none";
+            }
+        }
+
+        async function syncPendingQueue() {
+            const adminKey = sessionStorage.getItem(SESSION_PASS_KEY);
+            if (!adminKey || !navigator.onLine) return;
+            const items = await getPendingItems();
+            for (const item of items) {
+                try {
+                    const res = await callGas({ action: "issueDocument", adminKey, ...item });
+                    if (res.status === "success") {
+                        await removePendingItem(item.docId);
+                    }
+                } catch (e) {
+                    console.warn("Pending sync retry failed for", item.docId);
+                }
+            }
+            await refreshPendingBadge();
+            loadRegistry();
+        }
+
+        let cachedRegistryDocs = [];
+        let registryTotalMatched = 0;
+        let registryHasMore = false;
+        let registrySearchTimer = null;
+        const REGISTRY_PAGE_SIZE = 50;
+
+        function updateRegistryFooter() {
+            const footer = document.getElementById("registry-footer");
+            const countEl = document.getElementById("registry-count");
+            const loadMoreBtn = document.getElementById("load-more-docs-btn");
+            if (!footer || !countEl || !loadMoreBtn) return;
+
+            if (!cachedRegistryDocs.length) {
+                footer.style.display = "none";
+                return;
+            }
+            footer.style.display = "flex";
+            const total = registryTotalMatched || cachedRegistryDocs.length;
+            countEl.textContent = `Showing ${cachedRegistryDocs.length} of ${total} document${total === 1 ? "" : "s"}`;
+            loadMoreBtn.style.display = registryHasMore ? "inline-flex" : "none";
+        }
+
+        function renderRegistryTable(filterText = "") {
+            const tbody = document.getElementById("registry-tbody");
+            const q = filterText.trim().toLowerCase();
+            const list = q
+                ? cachedRegistryDocs.filter((d) =>
+                    (d.docId || "").toLowerCase().includes(q) ||
+                    (d.recipient || "").toLowerCase().includes(q) ||
+                    (d.subject || "").toLowerCase().includes(q) ||
+                    (d.docStatus || "").toLowerCase().includes(q)
+                )
+                : cachedRegistryDocs;
+
+            if (!list.length) {
+                tbody.innerHTML = `<tr><td colspan="6" style="color: var(--muted);">${q ? "No matching documents found." : "No issued documents yet."}</td></tr>`;
+                updateRegistryFooter();
+                return;
+            }
+
+            const adminKey = sessionStorage.getItem(SESSION_PASS_KEY);
+            tbody.innerHTML = "";
+            list.forEach((doc) => {
+                const tr = document.createElement("tr");
+                const isActive = doc.docStatus === "Active";
+                tr.innerHTML = `
+                    <td><code></code></td>
+                    <td></td>
+                    <td></td>
+                    <td><span class="${isActive ? 'badge-active' : 'badge-revoked'}"></span></td>
+                    <td></td>
+                    <td><button type="button" class="btn btn-danger" style="padding: 5px 10px; font-size: 12px;"></button></td>
+                `;
+                tr.querySelector("code").textContent = doc.docId;
+                tr.children[1].textContent = doc.recipient;
+                tr.children[2].textContent = doc.date;
+                tr.querySelector("span").textContent = doc.docStatus;
+
+                if (doc.driveUrl) {
+                    const a = document.createElement("a");
+                    a.href = doc.driveUrl;
+                    a.target = "_blank";
+                    a.rel = "noopener noreferrer";
+                    a.style.color = "#C5B358";
+                    a.textContent = "Open PDF";
+                    tr.children[4].appendChild(a);
+                } else {
+                    tr.children[4].textContent = "—";
+                }
+
+                const toggleBtn = tr.querySelector("button");
+                toggleBtn.textContent = isActive ? "Revoke" : "Reactivate";
+                toggleBtn.onclick = async () => {
+                    toggleBtn.disabled = true;
+                    await callGas({
+                        action: "revokeDocument",
+                        adminKey,
+                        docId: doc.docId,
+                        newStatus: isActive ? "Revoked" : "Active"
+                    });
+                    loadRegistry({ append: false });
+                };
+                tbody.appendChild(tr);
+            });
+            updateRegistryFooter();
+        }
+
+        async function loadRegistry({ append = false } = {}) {
+            const tbody = document.getElementById("registry-tbody");
+            const loadMoreBtn = document.getElementById("load-more-docs-btn");
+            const adminKey = sessionStorage.getItem(SESSION_PASS_KEY);
+            if (!adminKey || !navigator.onLine) {
+                tbody.innerHTML = '<tr><td colspan="6" style="color: var(--muted);">Offline — registry list available when online.</td></tr>';
+                updateRegistryFooter();
+                return;
+            }
+            const query = (document.getElementById("registry-search")?.value || "").trim();
+            const offset = append ? cachedRegistryDocs.length : 0;
+            if (append && loadMoreBtn) {
+                loadMoreBtn.disabled = true;
+                loadMoreBtn.textContent = "Loading...";
+            }
+            try {
+                const res = await callGas({
+                    action: "listDocuments",
+                    adminKey,
+                    offset,
+                    limit: REGISTRY_PAGE_SIZE,
+                    query
+                });
+                if (res.status !== "success") {
+                    if (!append) tbody.innerHTML = '<tr><td colspan="6" style="color: var(--muted);">Could not load registry.</td></tr>';
+                    return;
+                }
+                const pageDocs = res.documents || [];
+                cachedRegistryDocs = append ? cachedRegistryDocs.concat(pageDocs) : pageDocs;
+                registryTotalMatched = typeof res.totalMatched === "number" ? res.totalMatched : cachedRegistryDocs.length;
+                registryHasMore = Boolean(res.hasMore);
+                renderRegistryTable(query);
+            } catch (e) {
+                if (!append) tbody.innerHTML = '<tr><td colspan="6" style="color: var(--muted);">Could not load registry.</td></tr>';
+            } finally {
+                if (loadMoreBtn) {
+                    loadMoreBtn.disabled = false;
+                    loadMoreBtn.textContent = "Load More (50)";
+                }
+            }
+        }
+
+        function updateSalutationField() {
+            const preset = document.getElementById("salutation-preset").value;
+            const customInput = document.getElementById("salutation-custom");
+            if (preset === "custom") return;
+            const first = (document.getElementById("rec-name").value.trim().split(/\s+/)[0]) || "";
+            customInput.value = first ? `${preset} ${first},` : `${preset},`;
+        }
+
+        const DRAFT_KEY = "ym_studio_draft_v1";
+        const DRAFT_FIELDS = ["rec-name", "rec-title", "rec-company", "salutation-preset", "salutation-custom", "doc-subject", "doc-body", "doc-warmth", "doc-signoff"];
+
+        function saveDraft() {
+            const draft = {};
+            DRAFT_FIELDS.forEach((id) => {
+                const el = document.getElementById(id);
+                if (el) draft[id] = el.value;
+            });
+            localStorage.setItem(DRAFT_KEY, JSON.stringify(draft));
+        }
+
+        function restoreDraft() {
+            try {
+                const raw = localStorage.getItem(DRAFT_KEY);
+                if (!raw) return;
+                const draft = JSON.parse(raw);
+                DRAFT_FIELDS.forEach((id) => {
+                    const el = document.getElementById(id);
+                    if (el && draft[id] !== undefined) el.value = draft[id];
+                });
+            } catch (e) {}
+        }
+
+        let initialized = false;
+        function initStudio() {
+            if (initialized) return;
+            initialized = true;
+
+            document.getElementById("doc-id").value = generateComplexDocId();
+            document.getElementById("doc-date").value = new Date().toLocaleDateString("en-US", {
+                month: "long", day: "numeric", year: "numeric"
+            });
+            restoreDraft();
+            if (!document.getElementById("salutation-custom").value) {
+                updateSalutationField();
+            }
+            renderPreview();
+            updateNetworkUI();
+            refreshPendingBadge();
+            loadRegistry();
+
+            document.getElementById("clear-draft-btn").addEventListener("click", () => {
+                localStorage.removeItem(DRAFT_KEY);
+                ["rec-name", "rec-title", "rec-company", "doc-subject", "doc-body"].forEach((id) => {
+                    document.getElementById(id).value = "";
+                });
+                document.getElementById("salutation-preset").value = "Dear";
+                document.getElementById("doc-warmth").value = "With warmth,";
+                document.getElementById("doc-signoff").value = "YatrAmore Official";
+                document.getElementById("doc-id").value = generateComplexDocId();
+                document.getElementById("studio-status").style.display = "none";
+                updateSalutationField();
+                renderPreview();
+            });
+
+            document.getElementById("regen-id-btn").addEventListener("click", () => {
+                document.getElementById("doc-id").value = generateComplexDocId();
+                renderPreview();
+            });
+
+            document.getElementById("salutation-preset").addEventListener("change", () => {
+                updateSalutationField();
+                saveDraft();
+                renderPreview();
+            });
+
+            ["rec-name"].forEach((id) => {
+                document.getElementById(id).addEventListener("input", () => {
+                    updateSalutationField();
+                });
+            });
+
+            ["doc-id", "doc-date", "rec-name", "rec-title", "rec-company", "salutation-custom", "doc-subject", "doc-body", "doc-warmth", "doc-signoff"].forEach((id) => {
+                document.getElementById(id).addEventListener("input", () => {
+                    saveDraft();
+                    renderPreview();
+                });
+            });
+
+            document.getElementById("sync-pending-btn").addEventListener("click", syncPendingQueue);
+            document.getElementById("refresh-docs-btn").addEventListener("click", () => loadRegistry({ append: false }));
+            document.getElementById("load-more-docs-btn").addEventListener("click", () => loadRegistry({ append: true }));
+            document.getElementById("registry-search").addEventListener("input", (e) => {
+                renderRegistryTable(e.target.value);
+                clearTimeout(registrySearchTimer);
+                registrySearchTimer = setTimeout(() => {
+                    loadRegistry({ append: false });
+                }, 350);
+            });
+            document.getElementById("lock-now-btn").addEventListener("click", () => {
+                sessionStorage.removeItem(SESSION_PASS_KEY);
+                location.reload();
+            });
+
+            window.addEventListener("online", updateNetworkUI);
+            window.addEventListener("offline", updateNetworkUI);
+
+            document.getElementById("generate-btn").addEventListener("click", async () => {
+                const docId = document.getElementById("doc-id").value.trim();
+                const recipient = document.getElementById("rec-name").value.trim();
+                const dateStr = document.getElementById("doc-date").value.trim();
+                const subject = document.getElementById("doc-subject").value.trim();
+                const bodyText = document.getElementById("doc-body").value.trim();
+                const statusEl = document.getElementById("studio-status");
+                const genBtn = document.getElementById("generate-btn");
+
+                if (!docId || !recipient || !bodyText) {
+                    statusEl.style.display = "block";
+                    statusEl.textContent = "Please fill in Document ID, Recipient Name, and Body Text.";
+                    return;
+                }
+
+                genBtn.disabled = true;
+                genBtn.textContent = "Generating & Compressing PDF...";
+                statusEl.style.display = "block";
+                statusEl.textContent = "Rendering A4 PDF with custom QR...";
+
+                try {
+                    await renderPreview();
+                    const { downloadBlob, driveBlob } = await buildDualPdfBlobs();
+                    const dlKb = Math.round(downloadBlob.size / 1024);
+                    const driveKb = Math.round(driveBlob.size / 1024);
+                    const safeName = recipient.toLowerCase().replace(/[^a-z0-9]+/g, "_");
+                    const filename = `YatrAmore_${safeName}_${docId}.pdf`;
+
+                    // Download high-quality version immediately to device
+                    const dlUrl = URL.createObjectURL(downloadBlob);
+                    const a = document.createElement("a");
+                    a.href = dlUrl;
+                    a.download = filename;
+                    a.click();
+                    URL.revokeObjectURL(dlUrl);
+
+                    const pdfBase64 = await blobToBase64(driveBlob);
+                    const payload = { docId, recipient, date: dateStr, subject, pdfBase64, filename };
+                    const adminKey = sessionStorage.getItem(SESSION_PASS_KEY);
+
+                    if (navigator.onLine) {
+                        statusEl.textContent = `Downloaded (${dlKb} KB)! Saving compressed copy (${driveKb} KB) to Drive & verifying QR...`;
+                        const res = await callGas({ action: "issueDocument", adminKey, ...payload });
+                        if (res.status === "success") {
+                            statusEl.textContent = `✅ Done! Downloaded (${dlKb} KB) & Drive copy (${driveKb} KB) verified for ${docId}.`;
+                            loadRegistry();
+                        } else {
+                            await savePendingItem(payload);
+                            await refreshPendingBadge();
+                            statusEl.textContent = `⚠️ Downloaded (${dlKb} KB), Drive copy (${driveKb} KB) queued (${res.message || "GAS error"}).`;
+                        }
+                    } else {
+                        await savePendingItem(payload);
+                        await refreshPendingBadge();
+                        statusEl.textContent = `📴 Offline: Downloaded (${dlKb} KB)! Drive copy (${driveKb} KB) queued to sync when online.`;
+                    }
+                } catch (err) {
+                    statusEl.textContent = "Error: " + err.message;
+                } finally {
+                    genBtn.disabled = false;
+                    genBtn.textContent = "Generate Compressed PDF, Save & Verify";
+                }
+            });
+        }
+
+        // Auto-unlock if tab session is active
+        if (sessionStorage.getItem(SESSION_PASS_KEY)) {
+            enterStudio();
+        }
+    </script>
+</body>
+</html>

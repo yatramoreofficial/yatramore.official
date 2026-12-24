@@ -245,7 +245,7 @@ textarea:focus {
     top: 3px;
     width: 6px;
     height: 12px;
-    border: solid white;
+    border: solid var(--on-brand);
     border-width: 0 3px 3px 0;
     transform: rotate(45deg);
 }
@@ -261,7 +261,7 @@ textarea:focus {
 
 .btn.submit-btn {
     background-color: var(--brand-brown);
-    color: white;
+    color: var(--on-brand);
     border: none;
     padding: 18px 40px;
     font-size: 1.25rem;
@@ -316,7 +316,7 @@ textarea:focus {
 #success-message .btn {
     display: inline-block;
     background-color: var(--brand-brown);
-    color: white;
+    color: var(--on-brand);
     text-decoration: none;
     padding: 12px 25px;
     border-radius: 30px;

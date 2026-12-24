@@ -356,7 +356,7 @@
 
 .leaflet-bar a:hover {
     background: var(--brand-gold) !important;
-    color: white !important;
+    color: var(--on-gold) !important;
     transform: scale(1.1);
 }
 
@@ -574,7 +574,7 @@
 .spec-item:hover i,
 .spec-item:hover .spec-val,
 .spec-item:hover .spec-lab {
-    color: white !important;
+    color: var(--on-gold) !important;
 }
 
 .spec-item i {

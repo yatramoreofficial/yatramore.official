@@ -206,79 +206,37 @@ const COLLABORATOR_DATA = [
 /* ==========================================================================
    Lucky Draw Contest Logic
    ========================================================================== */
-document.addEventListener('DOMContentLoaded', () => {
+document.addEventListener('DOMContentLoaded', async () => {
     const luckyDrawSection = document.getElementById('lucky-draw');
     if (!luckyDrawSection) return;
-
-    // Configuration
-    // ===== x =====
-    // 🎯 AUTO-LOOPING LUCKY DRAW DATE CONFIGURATION (37-Day Cycle)
-    // ===== x =====
-    const CYCLE_START_DATE = new Date('2026-07-13T00:00:00Z'); // Registrations open on Monday
-    const OPEN_DAYS = 30; // Registration open for 30 days
-    const BREAK_DAYS = 7; // Registration closed for 7 days
-    const CYCLE_LENGTH = OPEN_DAYS + BREAK_DAYS; // 37 days total
-
-    const now = new Date();
-
-    // Calculate how many full days have passed since the very first start date
-    const diffTime = now - CYCLE_START_DATE;
-    const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
-
-    const currentCycleNumber = Math.floor(diffDays / CYCLE_LENGTH);
-    let currentDayInCycle = diffDays % CYCLE_LENGTH;
-
-    // Handle negative days (if the current date is BEFORE July 13, 2026)
-    if (currentDayInCycle < 0) {
-        currentDayInCycle += CYCLE_LENGTH;
-    }
-
-    let CONTEST_DRAW_DATE;
-    let NEXT_CYCLE_START_DATE;
-    let IS_REGISTRATION_OPEN;
-    let IS_BREAK_PERIOD = false;
-
-    // The next cycle always starts after the current cycle's 37 days are complete
-    NEXT_CYCLE_START_DATE = new Date(CYCLE_START_DATE.getTime());
-    NEXT_CYCLE_START_DATE.setDate(NEXT_CYCLE_START_DATE.getDate() + ((currentCycleNumber + 1) * CYCLE_LENGTH));
-
-    if (currentDayInCycle < OPEN_DAYS) {
-        // OPEN PHASE: Global timer counts down to the end of the 30 days
-        IS_REGISTRATION_OPEN = true;
-        CONTEST_DRAW_DATE = new Date(CYCLE_START_DATE.getTime());
-        CONTEST_DRAW_DATE.setDate(CONTEST_DRAW_DATE.getDate() + (currentCycleNumber * CYCLE_LENGTH) + OPEN_DAYS);
-    } else {
-        // BREAK PHASE (or before start date): Global timer counts down to the NEXT open phase
-        IS_REGISTRATION_OPEN = false;
-        IS_BREAK_PERIOD = true;
-        CONTEST_DRAW_DATE = new Date(NEXT_CYCLE_START_DATE.getTime());
-    }
-
-    // Update the description text based on the current phase
-    const descElement = document.getElementById('lucky-draw-description');
-    if (descElement) {
-        if (IS_BREAK_PERIOD) {
-            descElement.innerHTML = "We are currently on a break! The next registration period opens when the countdown ends.";
-        } else {
-            descElement.innerHTML = "Enter our contest to win exclusive discount codes! Register your name and email below. The big draw happens when the countdown ends.";
-        }
-    }
-    // ===== x =====
 
     const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbz-uMWse2zwU5J5EXoJNXCtdmD-3rFBbEEnBj8Wi0EhFj_ElHpgcD7CBlDZEtcsAdCDGQ/exec';
 
     // DOM Elements
+    const titleElement = document.getElementById('lucky-draw-title');
+    const descElement = document.getElementById('lucky-draw-description');
+    const countdownBox = document.getElementById('global-contest-countdown');
     const globalTimerText = document.getElementById('contest-timer-text');
     const formContainer = document.getElementById('lucky-draw-form-container');
+    const idleContainer = document.getElementById('lucky-draw-idle-container');
+    const idleTitle = document.getElementById('ld-idle-title');
+    const idleMsg = document.getElementById('ld-idle-msg');
+    const idleIcon = document.getElementById('ld-idle-icon');
     const successContainer = document.getElementById('lucky-draw-success-container');
     const personalTimerText = document.getElementById('personal-lockout-timer');
     const form = document.getElementById('lucky-draw-form');
     const statusMsg = document.getElementById('ld-form-status');
     const submitBtn = document.getElementById('ld-submit-btn');
 
-    // Function to calculate and format remaining time
+    // Live State from GAS (defaults safely to IDLE)
+    let IS_REGISTRATION_OPEN = false;
+    let activeEditionId = 'special-occasion';
+    let storageKey = 'yatramore_luckydraw_entered_' + activeEditionId;
+    let timerInterval = null;
+
     function getRemainingTime(endTime) {
-        const total = Date.parse(endTime) - Date.parse(new Date());
+        if (!endTime) return { total: 0, days: 0, hours: 0, minutes: 0, seconds: 0 };
+        const total = Date.parse(endTime) - Date.now();
         if (total <= 0) return { total: 0, days: 0, hours: 0, minutes: 0, seconds: 0 };
 
         const seconds = Math.floor((total / 1000) % 60);
@@ -289,58 +247,125 @@ document.addEventListener('DOMContentLoaded', () => {
         return { total, days, hours, minutes, seconds };
     }
 
-    // Function to format time string
     function formatTimeString(t) {
         if (t.total <= 0) return "0d 0h 0m 0s";
         return `${t.days}d ${t.hours}h ${t.minutes}m ${t.seconds}s`;
     }
 
-    // Update global and personal timers
-    function updateTimers() {
-        const globalTimeRemaining = getRemainingTime(CONTEST_DRAW_DATE);
-        const globalTimeString = formatTimeString(globalTimeRemaining);
-
-        const personalTimeRemaining = getRemainingTime(NEXT_CYCLE_START_DATE);
-        const personalTimeString = formatTimeString(personalTimeRemaining);
-
-        if (globalTimerText) {
-            globalTimerText.textContent = IS_BREAK_PERIOD ? "Registration Opens In: " + globalTimeString : "Claim Your Chance Before: " + globalTimeString;
+    function applyState(state) {
+        if (timerInterval) {
+            clearInterval(timerInterval);
+            timerInterval = null;
         }
-        if (personalTimerText) {
-            personalTimerText.textContent = personalTimeString;
 
-            const breakdownText = document.getElementById('personal-lockout-breakdown');
-            if (breakdownText) {
-                if (!IS_BREAK_PERIOD) {
-                    breakdownText.innerHTML = `<i class="fas fa-clock"></i> ${globalTimeString} (until draw) + 7 days break = ${personalTimeString} total`;
-                } else {
-                    breakdownText.innerHTML = `<i class="fas fa-clock"></i> ${personalTimeString} total (break phase ends)`;
+        const phase = state.phase || 'IDLE';
+        activeEditionId = state.editionId || 'special-occasion';
+        storageKey = 'yatramore_luckydraw_entered_' + activeEditionId;
+        const occasionTitle = state.title || 'The Grand Lucky Draw';
+
+        if (phase === 'OPEN') {
+            IS_REGISTRATION_OPEN = true;
+            if (titleElement) {
+                titleElement.innerHTML = `<i class="fas fa-gift" style="color: #D4AF37;"></i> ${occasionTitle}`;
+            }
+            if (descElement) {
+                descElement.textContent = "7-Day Special Occasion Draw is LIVE! Register your name, email & country below before the countdown ends.";
+            }
+            if (countdownBox) countdownBox.style.display = 'inline-block';
+
+            const bottomLegalLinks = document.getElementById('ld-bottom-legal-links');
+            const isRegistered = localStorage.getItem(storageKey) === 'true';
+            if (isRegistered) {
+                if (formContainer) formContainer.style.display = 'none';
+                if (idleContainer) idleContainer.style.display = 'none';
+                if (successContainer) successContainer.style.display = 'block';
+                if (bottomLegalLinks) bottomLegalLinks.style.display = 'block';
+            } else {
+                if (formContainer) formContainer.style.display = 'block';
+                if (idleContainer) idleContainer.style.display = 'none';
+                if (successContainer) successContainer.style.display = 'none';
+                if (bottomLegalLinks) bottomLegalLinks.style.display = 'none';
+            }
+
+            const updateOpenTimers = () => {
+                const rem = getRemainingTime(state.closeAt);
+                const remStr = formatTimeString(rem);
+                if (globalTimerText) globalTimerText.textContent = "Claim Your Chance Before: " + remStr;
+                if (personalTimerText) {
+                    personalTimerText.textContent = remStr;
+                    const breakdownText = document.getElementById('personal-lockout-breakdown');
+                    if (breakdownText) {
+                        breakdownText.innerHTML = `<i class="fas fa-clock"></i> Draw happens on the 7th day when this countdown ends`;
+                    }
                 }
+                if (rem.total <= 0) {
+                    applyState({ ...state, phase: 'COOLDOWN' });
+                }
+            };
+            updateOpenTimers();
+            timerInterval = setInterval(updateOpenTimers, 1000);
+
+        } else if (phase === 'COOLDOWN') {
+            IS_REGISTRATION_OPEN = false;
+            if (titleElement) {
+                titleElement.innerHTML = `<i class="fas fa-gift" style="color: #D4AF37;"></i> ${occasionTitle}`;
+            }
+            if (descElement) {
+                descElement.textContent = "Registration for this 7-day Special Occasion draw has closed! We are now in the cooldown & winner selection window.";
+            }
+            if (countdownBox) countdownBox.style.display = 'inline-block';
+            if (formContainer) formContainer.style.display = 'none';
+            if (successContainer) successContainer.style.display = 'none';
+            if (idleContainer) idleContainer.style.display = 'block';
+            const bottomLegalLinks = document.getElementById('ld-bottom-legal-links');
+            if (bottomLegalLinks) bottomLegalLinks.style.display = 'block';
+            if (idleIcon) idleIcon.className = 'fas fa-hourglass-half';
+            if (idleTitle) idleTitle.textContent = 'Cooldown Window — Winner Selection in Progress';
+            if (idleMsg) {
+                idleMsg.textContent = 'Entries are locked for this edition. Visit our website or follow our social platforms for the winner announcement and future Special Occasion Lucky Draws!';
+            }
+
+            const updateCooldownTimer = () => {
+                const rem = getRemainingTime(state.cooldownEndAt);
+                if (globalTimerText) globalTimerText.textContent = "Cooldown Ends In: " + formatTimeString(rem);
+                if (rem.total <= 0) {
+                    applyState({ ...state, phase: 'IDLE' });
+                }
+            };
+            updateCooldownTimer();
+            timerInterval = setInterval(updateCooldownTimer, 1000);
+
+        } else {
+            // IDLE — Between Special Occasions
+            IS_REGISTRATION_OPEN = false;
+            if (titleElement) {
+                titleElement.innerHTML = `<i class="fas fa-gift" style="color: #D4AF37;"></i> The Grand Lucky Draw`;
+            }
+            if (descElement) {
+                descElement.textContent = "Our Lucky Draw now opens exclusively on special occasions, festivals, and community milestones.";
+            }
+            if (countdownBox) countdownBox.style.display = 'none';
+            if (formContainer) formContainer.style.display = 'none';
+            if (successContainer) successContainer.style.display = 'none';
+            if (idleContainer) idleContainer.style.display = 'block';
+            const bottomLegalLinks = document.getElementById('ld-bottom-legal-links');
+            if (bottomLegalLinks) bottomLegalLinks.style.display = 'block';
+            if (idleIcon) idleIcon.className = 'fas fa-crown';
+            if (idleTitle) idleTitle.textContent = 'Stay Updated for the Next Special Occasion!';
+            if (idleMsg) {
+                idleMsg.textContent = 'Each Special Occasion Lucky Draw runs for 7 days. Visit our website or follow our social platforms to stay updated when the next draw opens!';
             }
         }
     }
 
-    // Start timer loop
-    updateTimers();
-    setInterval(updateTimers, 1000);
-
-    // Check Local Storage for existing registration (tied to the current 37-day cycle)
-    const storageKey = 'yatramore_luckydraw_entered_cycle_' + currentCycleNumber;
-    const isRegistered = localStorage.getItem(storageKey);
-    if (isRegistered === 'true') {
-        formContainer.style.display = 'none';
-        successContainer.style.display = 'block';
-    } else if (!IS_REGISTRATION_OPEN) {
-        // Handle Closed Registration State
-        if (submitBtn) {
-            submitBtn.disabled = true;
-            submitBtn.innerHTML = '<i class="fas fa-lock"></i> Registration Closed';
-            submitBtn.style.cursor = 'not-allowed';
-        }
-        if (form) {
-            const inputs = form.querySelectorAll('input, select');
-            inputs.forEach(input => input.disabled = true);
-        }
+    // Fetch Live Lucky Draw State from Google Apps Script
+    try {
+        const res = await fetch(GOOGLE_SCRIPT_URL + '?t=' + Date.now());
+        const liveState = await res.json();
+        applyState(liveState);
+    } catch (err) {
+        console.warn('Could not load live Lucky Draw state from GAS, defaulting to IDLE:', err);
+        applyState({ phase: 'IDLE' });
     }
 
     // Basic Email Validation
@@ -447,6 +472,8 @@ document.addEventListener('DOMContentLoaded', () => {
                             formContainer.style.display = 'none';
                             successContainer.style.display = 'block';
                             successContainer.style.opacity = '0';
+                            const bottomLegalLinks = document.getElementById('ld-bottom-legal-links');
+                            if (bottomLegalLinks) bottomLegalLinks.style.display = 'block';
                             setTimeout(() => successContainer.style.opacity = '1', 50);
                         }, 500);
                     }, 1500);
@@ -464,13 +491,13 @@ document.addEventListener('DOMContentLoaded', () => {
                         const firstName = name.split(' ')[0] || 'there';
 
                         // Pop a native browser alert so mobile users definitely see it!
-                        if (window.showToast) window.showToast(`Hey ${firstName}, you have already entered the draw within this 37-day cycle!`, false);
+                        if (window.showToast) window.showToast(`Hey ${firstName}, you have already entered this Special Occasion draw!`, false);
 
                         // Change the success container text to reflect they are already registered
                         const successTitle = document.getElementById('ld-success-title');
                         const successMsg = document.getElementById('ld-success-msg');
                         if (successTitle) successTitle.textContent = "Already Registered!";
-                        if (successMsg) successMsg.textContent = `Hey ${firstName}, you have already entered the draw for this cycle. Your previous entry is safe and locked in!`;
+                        if (successMsg) successMsg.textContent = `Hey ${firstName}, you have already entered this Special Occasion draw. Your previous entry is safe and locked in!`;
 
                         // Fade directly to the success screen immediately (skip the fireworks)
                         formContainer.style.opacity = '0';
@@ -478,6 +505,8 @@ document.addEventListener('DOMContentLoaded', () => {
                             formContainer.style.display = 'none';
                             successContainer.style.display = 'block';
                             successContainer.style.opacity = '0';
+                            const bottomLegalLinks = document.getElementById('ld-bottom-legal-links');
+                            if (bottomLegalLinks) bottomLegalLinks.style.display = 'block';
                             setTimeout(() => successContainer.style.opacity = '1', 50);
                         }, 500);
                     }

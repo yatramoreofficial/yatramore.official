@@ -155,7 +155,7 @@
 
 .filter-btn.active {
     background: var(--brand-brown);
-    color: white;
+    color: var(--on-brand);
     border-color: var(--brand-brown);
     box-shadow: 0 6px 18px rgba(107, 66, 38, 0.3);
 }
@@ -311,7 +311,7 @@
     top: 1rem;
     right: 1rem;
     background: var(--brand-brown);
-    color: white;
+    color: var(--on-brand);
     font-size: 0.75rem;
     font-weight: 600;
     padding: 0.35rem 0.85rem;
@@ -501,14 +501,14 @@
 
 .btn-outline:hover {
     background: var(--brand-brown);
-    color: white !important;
+    color: var(--on-brand) !important;
     transform: translateY(-3px);
     box-shadow: 0 10px 25px rgba(107, 66, 38, 0.2);
 }
 
 .btn-outline:hover i {
-    color: white !important;
-    -webkit-text-fill-color: white !important;
+    color: var(--on-brand) !important;
+    -webkit-text-fill-color: var(--on-brand) !important;
     background: none !important;
 }
 
@@ -516,11 +516,19 @@
 .btn-outline:hover:has(.fa-youtube) {
     background: #FF0000 !important;
     border-color: #FF0000 !important;
+    color: #FFFFFF !important;
+}
+
+.btn-outline:hover:has(.fa-youtube) i,
+.btn-outline:hover:has(.fa-facebook) i {
+    color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
 }
 
 .btn-outline:hover:has(.fa-facebook) {
     background: #1877F2 !important;
     border-color: #1877F2 !important;
+    color: #FFFFFF !important;
 }
 
 .btn-outline:hover:has(.fa-instagram) {
@@ -645,7 +653,9 @@
 }
 
 [data-theme="dark"] .card-badge {
-    background: rgba(45, 45, 45, 0.95);
+    background: rgba(30, 26, 22, 0.92);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: var(--brand-brown);
 }
 
 [data-theme="dark"] .travel-card:hover {
@@ -656,6 +666,10 @@
 [data-theme="dark"] .card-image-placeholder {
     background: linear-gradient(135deg, #2D2D2D 0%, #1A1A1A 100%);
     color: rgba(212, 196, 176, 0.3);
+}
+
+[data-theme="dark"] .travel-card:hover .card-image-placeholder {
+    background: linear-gradient(135deg, #35302B 0%, #1F1C19 100%);
 }
 
 [data-theme="dark"] .coming-soon-notice {

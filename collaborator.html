@@ -655,7 +655,7 @@
     <section id="lucky-draw" class="lucky-draw-section glass"
         style="margin: 1.5rem auto; max-width: 900px; padding: 1.5rem; border-radius: 20px; text-align: center; border-top: 2px solid var(--brand-gold);">
         <div class="lucky-draw-header">
-            <h2 style="color: var(--brand-brown); font-size: 2rem; margin-bottom: 0.3rem;"><i class="fas fa-gift"
+            <h2 id="lucky-draw-title" style="color: var(--brand-brown); font-size: 2rem; margin-bottom: 0.3rem;"><i class="fas fa-gift"
                     style="color: #D4AF37;"></i> The Grand Lucky Draw</h2>
             <p style="margin-bottom: 0.5rem; font-size: 0.95rem;">
                 <a href="/lucky-draw-rules"
@@ -664,14 +664,12 @@
             </p>
             <p id="lucky-draw-description"
                 style="font-size: 1.05rem; color: var(--text-muted); max-width: 650px; margin: 0 auto 1rem;">
-                Enter our contest to win exclusive discount codes! Register
-                your name, email & country below. The big
-                draw happens when the countdown ends.
+                Checking live Special Occasion draw status...
             </p>
         </div>
 
         <div class="lucky-draw-countdown" id="global-contest-countdown"
-            style="font-size: 1.35rem; font-weight: bold; color: var(--brand-brown); background: var(--glass-bg); padding: 0.6rem 1.2rem; border-radius: 50px; display: inline-block; margin-bottom: 2rem; border: 1px solid var(--glass-border); box-shadow: 0 4px 15px rgba(0,0,0,0.05);">
+            style="font-size: 1.35rem; font-weight: bold; color: var(--brand-brown); background: var(--glass-bg); padding: 0.6rem 1.2rem; border-radius: 50px; display: none; margin-bottom: 2rem; border: 1px solid var(--glass-border); box-shadow: 0 4px 15px rgba(0,0,0,0.05);">
             <i class="fas fa-hourglass-half fa-spin-pulse" style="margin-right: 10px; --fa-animation-duration: 3s;"></i>
             <span id="contest-timer-text">Loading...</span>
         </div>
@@ -695,7 +693,7 @@
             </div>
 
             <!-- reg -->
-            <div id="lucky-draw-form-container" style="width: 100%; max-width: 800px; transition: all 0.5s ease;">
+            <div id="lucky-draw-form-container" style="display: none; width: 100%; max-width: 800px; transition: all 0.5s ease;">
                 <div class="lucky-draw-badge"
                     style="background: var(--glass-bg); border: 1px solid var(--glass-border); color: var(--brand-brown); font-weight: bold; padding: 0.4rem 1rem; border-radius: 20px; display: inline-block; margin-bottom: 1rem; box-shadow: 0 4px 15px rgba(0,0,0,0.05); font-size: 0.95rem;">
                     🎁 Free to enter/register
@@ -943,15 +941,34 @@
                             Rules</a>.
                     </div>
 
-                    <div style="text-align: center; margin-top: 2rem; margin-bottom: 1rem;">
-                        <a href="/lucky-hall" class="btn-main" style="background: linear-gradient(135deg, #D4AF37, #B8860B); color: #fff; border: none; padding: 0.8rem 1.8rem; font-size: 1.1rem; font-weight: bold; border-radius: 50px; box-shadow: 0 4px 15px rgba(212, 175, 55, 0.4); text-decoration: none; display: inline-flex; align-items: center; gap: 0.5rem;">
-                            🏆 Our Lucky Winner Hall
-                        </a>
-                    </div>
-
                     <div id="ld-form-status" style="font-weight: bold; font-size: 0.9rem; border-radius: 5px;">
                     </div>
                 </form>
+            </div>
+
+            <!-- Special Occasion Cooldown / Idle Container -->
+            <div id="lucky-draw-idle-container"
+                style="display: none; width: 100%; max-width: 680px; background: var(--glass-bg); border: 1px solid var(--glass-border); padding: 2rem 1.5rem; border-radius: 20px; margin-top: 0.5rem;">
+                <div style="font-size: 2.2rem; color: #D4AF37; margin-bottom: 0.75rem;">
+                    <i id="ld-idle-icon" class="fas fa-sparkles"></i>
+                </div>
+                <h3 id="ld-idle-title" style="color: var(--brand-brown); font-size: 1.5rem; margin-bottom: 0.75rem;">
+                    Special Occasion Lucky Draws
+                </h3>
+                <p id="ld-idle-msg" style="color: var(--text-muted); font-size: 1rem; line-height: 1.6; margin-bottom: 1.5rem;">
+                    Our Lucky Draw is now held exclusively on special occasions! Visit our website or follow our social platforms to stay updated for the next Lucky Draw.
+                </p>
+                <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 0.85rem;">
+                    <a href="https://www.instagram.com/yatramore" target="_blank" rel="noopener noreferrer" class="btn-outline" style="padding: 0.75rem 1.3rem; border-radius: 50px; text-decoration: none; display: inline-flex; align-items: center; gap: 0.45rem;">
+                        <i class="fab fa-instagram"></i> Instagram
+                    </a>
+                    <a href="https://www.tiktok.com/@yatramore" target="_blank" rel="noopener noreferrer" class="btn-outline" style="padding: 0.75rem 1.3rem; border-radius: 50px; text-decoration: none; display: inline-flex; align-items: center; gap: 0.45rem;">
+                        <i class="fab fa-tiktok"></i> TikTok
+                    </a>
+                    <a href="https://www.youtube.com/@YatrAmore.Official" target="_blank" rel="noopener noreferrer" class="btn-outline" style="padding: 0.75rem 1.3rem; border-radius: 50px; text-decoration: none; display: inline-flex; align-items: center; gap: 0.45rem;">
+                        <i class="fab fa-youtube"></i> YouTube
+                    </a>
+                </div>
             </div>
 
             <!-- alr -->
@@ -963,11 +980,25 @@
                 <p style="color: var(--text-muted); margin-bottom: 1rem;" id="ld-success-msg">You have successfully
                     registered. Your entry is locked until the countdown ends.</p>
                 <div style="font-size: 1.5rem; font-weight: bold; color: var(--brand-brown);">
-                    Lockout Time Remaining:<br>
+                    Draw Happens In:<br>
                     <div id="personal-lockout-timer" style="font-size: 1.8rem; margin-top: 0.5rem;">...</div>
                     <div id="personal-lockout-breakdown"
                         style="font-size: 0.9rem; color: var(--text-muted); font-weight: normal; margin-top: 0.5rem;">
                     </div>
+                </div>
+            </div>
+
+            <!-- Always-visible Lucky Winner Hall Button & Legal Links -->
+            <div style="text-align: center; margin-top: 1.25rem; margin-bottom: 0.5rem;">
+                <a href="/lucky-hall" class="btn-main" style="background: linear-gradient(135deg, #D4AF37, #B8860B); color: #fff; border: none; padding: 0.85rem 1.9rem; font-size: 1.08rem; font-weight: bold; border-radius: 50px; box-shadow: 0 4px 15px rgba(212, 175, 55, 0.4); text-decoration: none; display: inline-flex; align-items: center; gap: 0.5rem;">
+                    🏆 Our Lucky Winner Hall
+                </a>
+                <div id="ld-bottom-legal-links" style="display: none; font-size: 0.85rem; color: var(--text-muted); margin-top: 0.85rem;">
+                    <a href="/privacy-policy" style="color: var(--brand-brown); text-decoration: underline;">Privacy Policy</a>
+                    &bull;
+                    <a href="/terms-of-service" style="color: var(--brand-brown); text-decoration: underline;">Terms &amp; Conditions</a>
+                    &bull;
+                    <a href="/lucky-draw-rules" style="color: var(--brand-brown); text-decoration: underline;">Lucky Draw Rules</a>
                 </div>
             </div>
         </div>

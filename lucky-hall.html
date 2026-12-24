@@ -137,6 +137,96 @@
       ]
     }
     </script>
+    <style>
+        .winner-ribbon-card {
+            position: relative;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 22px;
+            padding: 2rem 1.5rem 1.8rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            box-shadow: 0 12px 32px rgba(107, 66, 38, 0.08);
+            transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease;
+            overflow: visible;
+        }
+
+        [data-theme="dark"] .winner-ribbon-card {
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+        }
+
+        .winner-ribbon-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 42px rgba(212, 175, 55, 0.18);
+            border-color: rgba(212, 175, 55, 0.45);
+        }
+
+        .winner-occasion-title {
+            color: var(--brand-brown);
+            font-size: 1.15rem;
+            font-weight: 700;
+            letter-spacing: 0.6px;
+            text-transform: uppercase;
+            margin: 0 0 1.25rem;
+        }
+
+        /* Classic Folded Gold Ribbon with Winner Name Inside */
+        .winner-ribbon-banner {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 210px;
+            max-width: 92%;
+            padding: 0.85rem 2.2rem;
+            background: linear-gradient(135deg, #E5C158 0%, #D4AF37 50%, #B8860B 100%);
+            color: #FFFFFF;
+            border-radius: 4px;
+            box-shadow: 0 8px 20px rgba(184, 134, 11, 0.32);
+            margin-bottom: 1.15rem;
+            z-index: 2;
+        }
+
+        .winner-ribbon-banner::before,
+        .winner-ribbon-banner::after {
+            content: '';
+            position: absolute;
+            top: 8px;
+            width: 26px;
+            height: 100%;
+            background: linear-gradient(180deg, #9E7208 0%, #B8860B 100%);
+            z-index: -1;
+        }
+
+        .winner-ribbon-banner::before {
+            left: -18px;
+            clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 35% 50%);
+        }
+
+        .winner-ribbon-banner::after {
+            right: -18px;
+            clip-path: polygon(0 0, 100% 0, 65% 50%, 100% 100%, 0 100%);
+        }
+
+        .winner-ribbon-name {
+            color: #FFFFFF;
+            font-size: 1.45rem;
+            font-weight: 700;
+            margin: 0;
+            line-height: 1.25;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.22);
+        }
+
+        .winner-ribbon-date {
+            margin-top: 0.25rem;
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            letter-spacing: 0.4px;
+        }
+    </style>
 </head>
 
 <body>
@@ -187,97 +277,11 @@
                         </h2>
                     </div>
 
-                    <div class="winners-grid"
+                    <div class="winners-grid" id="winners-grid"
                         style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 3rem;">
-
-                        <!-- cyc 1-->
-                        <div class="winner-item"
-                            style="display: flex; flex-direction: column; align-items: center; gap: 1.5rem;">
-                            <h3 style="color: var(--brand-brown); font-size: 1.6rem; margin: 0;">Lucky Draw Cycle 1</h3>
-                            <div class="lucky-draw-wheel-container winner-edition">
-                                <div class="lucky-draw-wheel">
-
-                                    <div class="wheel-text" style="--i: 0;"><i class="fas fa-crown"></i></div>
-                                    <div class="wheel-text" style="--i: 1;"><i class="fas fa-plane"></i></div>
-                                    <div class="wheel-text" style="--i: 2;"><i class="fas fa-gift"></i></div>
-                                    <div class="wheel-text" style="--i: 3;"><i class="fas fa-camera-retro"></i></div>
-                                    <div class="wheel-text" style="--i: 4;"><i class="fas fa-gem"></i></div>
-                                    <div class="wheel-text" style="--i: 5;"><i class="fas fa-ticket-alt"></i></div>
-
-                                    <!-- enl -->
-                                    <div class="wheel-center winner-center">
-                                        <h3 class="winner-name" style="margin: 0; font-size: 1.5rem;">Gurpreet Singh
-                                        </h3>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- cyc 2 -->
-                        <div class="winner-item"
-                            style="display: flex; flex-direction: column; align-items: center; gap: 1.5rem;">
-                            <h3 style="color: var(--brand-brown); font-size: 1.6rem; margin: 0;">Lucky Draw Cycle 2</h3>
-                            <div class="lucky-draw-wheel-container winner-edition">
-                                <div class="lucky-draw-wheel">
-
-                                    <div class="wheel-text" style="--i: 0;"><i class="fas fa-crown"></i></div>
-                                    <div class="wheel-text" style="--i: 1;"><i class="fas fa-plane"></i></div>
-                                    <div class="wheel-text" style="--i: 2;"><i class="fas fa-gift"></i></div>
-                                    <div class="wheel-text" style="--i: 3;"><i class="fas fa-camera-retro"></i></div>
-                                    <div class="wheel-text" style="--i: 4;"><i class="fas fa-gem"></i></div>
-                                    <div class="wheel-text" style="--i: 5;"><i class="fas fa-ticket-alt"></i></div>
-
-                                    <!-- enl 2 -->
-                                    <div class="wheel-center winner-center">
-                                        <h3 class="winner-name" style="margin: 0; font-size: 1.5rem;">Sukhpreet</h3>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- cyc 3 -->
-                        <div class="winner-item"
-                            style="display: flex; flex-direction: column; align-items: center; gap: 1.5rem;">
-                            <h3 style="color: var(--brand-brown); font-size: 1.6rem; margin: 0;">Lucky Draw Cycle 3</h3>
-                            <div class="lucky-draw-wheel-container winner-edition">
-                                <div class="lucky-draw-wheel">
-
-                                    <div class="wheel-text" style="--i: 0;"><i class="fas fa-crown"></i></div>
-                                    <div class="wheel-text" style="--i: 1;"><i class="fas fa-plane"></i></div>
-                                    <div class="wheel-text" style="--i: 2;"><i class="fas fa-gift"></i></div>
-                                    <div class="wheel-text" style="--i: 3;"><i class="fas fa-camera-retro"></i></div>
-                                    <div class="wheel-text" style="--i: 4;"><i class="fas fa-gem"></i></div>
-                                    <div class="wheel-text" style="--i: 5;"><i class="fas fa-ticket-alt"></i></div>
-
-                                    <!-- enl 3 -->
-                                    <div class="wheel-center winner-center">
-                                        <h3 class="winner-name" style="margin: 0; font-size: 1.5rem;">Neha</h3>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- cyc 4 -->
-                        <div class="winner-item"
-                            style="display: flex; flex-direction: column; align-items: center; gap: 1.5rem;">
-                            <h3 style="color: var(--brand-brown); font-size: 1.6rem; margin: 0;">Lucky Draw Cycle 4</h3>
-                            <div class="lucky-draw-wheel-container winner-edition">
-                                <div class="lucky-draw-wheel">
-
-                                    <div class="wheel-text" style="--i: 0;"><i class="fas fa-crown"></i></div>
-                                    <div class="wheel-text" style="--i: 1;"><i class="fas fa-plane"></i></div>
-                                    <div class="wheel-text" style="--i: 2;"><i class="fas fa-gift"></i></div>
-                                    <div class="wheel-text" style="--i: 3;"><i class="fas fa-camera-retro"></i></div>
-                                    <div class="wheel-text" style="--i: 4;"><i class="fas fa-gem"></i></div>
-                                    <div class="wheel-text" style="--i: 5;"><i class="fas fa-ticket-alt"></i></div>
-
-                                    <!-- enl 4 -->
-                                    <div class="wheel-center winner-center">
-                                        <h3 class="winner-name" style="margin: 0; font-size: 1.5rem;">Enroll to Win</h3>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
+                        <p id="winners-loading-msg" style="grid-column: 1 / -1; color: var(--text-muted); font-size: 1.05rem;">
+                            <i class="fas fa-spinner fa-spin"></i> Loading official winners...
+                        </p>
                     </div>
                 </div>
 
@@ -304,6 +308,64 @@
         YatrAmore.renderAccessibility();
         YatrAmore.renderGoogleTranslate();
         YatrAmore.loadCore();
+
+        // Load ALL Winners dynamically from GAS ("Lucky Draw Winners" sheet)
+        (async function loadGasWinners() {
+            const GAS_URL = 'https://script.google.com/macros/s/AKfycbz-uMWse2zwU5J5EXoJNXCtdmD-3rFBbEEnBj8Wi0EhFj_ElHpgcD7CBlDZEtcsAdCDGQ/exec';
+            const grid = document.getElementById('winners-grid');
+            if (!grid) return;
+
+            const FALLBACK_WINNERS = [
+                { title: 'Lucky Draw Cycle 1', winnerName: 'Gurpreet Singh' },
+                { title: 'Lucky Draw Cycle 2', winnerName: 'Sukhpreet' },
+                { title: 'Lucky Draw Cycle 3', winnerName: 'Neha' }
+            ];
+
+            function renderWinners(list) {
+                grid.innerHTML = '';
+                list.forEach(w => {
+                    const card = document.createElement('div');
+                    card.className = 'winner-ribbon-card';
+
+                    card.innerHTML = `
+                        <div class="winner-occasion-title"></div>
+                        <div class="winner-ribbon-banner">
+                            <h3 class="winner-ribbon-name"></h3>
+                        </div>
+                    `;
+
+                    card.querySelector('.winner-occasion-title').textContent = w.title || 'Special Occasion';
+                    card.querySelector('.winner-ribbon-name').textContent = w.winnerName;
+
+                    if (w.announcedDate) {
+                        const dateSpan = document.createElement('span');
+                        dateSpan.className = 'winner-ribbon-date';
+                        let formattedDate = w.announcedDate;
+                        const parsed = new Date(w.announcedDate);
+                        if (!isNaN(parsed.getTime())) {
+                            formattedDate = parsed.toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
+                        }
+                        dateSpan.textContent = formattedDate;
+                        card.appendChild(dateSpan);
+                    }
+
+                    grid.appendChild(card);
+                });
+            }
+
+            try {
+                const res = await fetch(GAS_URL + '?t=' + Date.now());
+                const data = await res.json();
+                if (data && Array.isArray(data.winners) && data.winners.length > 0) {
+                    renderWinners(data.winners);
+                } else {
+                    renderWinners(FALLBACK_WINNERS);
+                }
+            } catch (e) {
+                console.warn('Could not load GAS winners, using fallback:', e);
+                renderWinners(FALLBACK_WINNERS);
+            }
+        })();
     </script>
 </body>
 

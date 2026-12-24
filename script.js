@@ -368,7 +368,8 @@ function initializeYatrAmore() {
             isEmailVerified = true;
             verifiedForEmail = email || emailInput.value.toLowerCase().trim();
             verifyBtn.innerText = "Verified ✓";
-            verifyBtn.style.background = "#4CAF50";
+            verifyBtn.classList.remove("is-cooldown");
+            verifyBtn.classList.add("is-verified");
             verifyBtn.disabled = true;
             otpGroup.style.display = "none";
         };
@@ -378,7 +379,7 @@ function initializeYatrAmore() {
             verifiedForEmail = '';
             verifyBtn.disabled = false;
             verifyBtn.innerText = "Verify";
-            verifyBtn.style.background = "";
+            verifyBtn.classList.remove("is-verified", "is-cooldown");
         };
 
         const checkTrust = async () => {
@@ -435,7 +436,7 @@ function initializeYatrAmore() {
             isEmailVerified = false;
             verifyBtn.disabled = false;
             verifyBtn.innerText = "Verify";
-            verifyBtn.style.background = "";
+            verifyBtn.classList.remove("is-verified", "is-cooldown");
         };
 
         let trustTimeout;
@@ -466,7 +467,8 @@ function initializeYatrAmore() {
                     const minsLeft = Math.ceil((OTP_COOLDOWN_MS - elapsed) / 60000);
                     verifyBtn.innerText = `Wait ${minsLeft}m`;
                     verifyBtn.disabled = true;
-                    verifyBtn.style.background = "#999";
+                    verifyBtn.classList.remove("is-verified");
+                    verifyBtn.classList.add("is-cooldown");
                     otpGroup.style.display = "block";
                     return true;
                 }
@@ -500,7 +502,8 @@ function initializeYatrAmore() {
                         sessionStorage.setItem(OTP_COOLDOWN_KEY, Date.now().toString());
                         otpGroup.style.display = "block";
                         verifyBtn.innerText = "Sent ✓";
-                        verifyBtn.style.background = "#4CAF50";
+                        verifyBtn.classList.remove("is-cooldown");
+                        verifyBtn.classList.add("is-verified");
 
                         setTimeout(() => {
                             if (verifyBtn.innerText !== "Verified ✓") {

@@ -164,7 +164,7 @@
 .faq-item.active .faq-icon {
     transform: rotate(180deg);
     background: var(--brand-brown);
-    color: white;
+    color: var(--on-brand);
 }
 
 .faq-answer {

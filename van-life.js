@@ -20,7 +20,7 @@ document.addEventListener('DOMContentLoaded', () => {
             description: "Pasubio base camp - Snake discovery active.",
             image: "Images/logo.svg",
             instagram: "https://www.instagram.com/yatramore.official",
-            tiktok: "https://www.tiktok.com/@yatramore",
+            tiktok: "https://www.tiktok.com/@yatramore.official",
             youtube: "https://www.youtube.com/@yatramore"
         },
         {
@@ -31,7 +31,7 @@ document.addEventListener('DOMContentLoaded', () => {
             description: "Cortina expedition - Syncing Dolomite curves.",
             image: "Images/logo.svg",
             instagram: "https://www.instagram.com/yatramore.official",
-            tiktok: "https://www.tiktok.com/@yatramore",
+            tiktok: "https://www.tiktok.com/@yatramore.official",
             youtube: "https://www.youtube.com/@yatramore"
         },
         {
@@ -42,7 +42,7 @@ document.addEventListener('DOMContentLoaded', () => {
             description: "Stationed at San Giuliano, overlooking the Venice Lagoon. Discovery synced!",
             image: "Images/logo.svg",
             instagram: "https://www.instagram.com/yatramore.official",
-            tiktok: "https://www.tiktok.com/@yatramore",
+            tiktok: "https://www.tiktok.com/@yatramore.official",
             youtube: "https://www.youtube.com/@yatramore"
         },
         {
@@ -54,7 +54,7 @@ document.addEventListener('DOMContentLoaded', () => {
             description: "Hiking through the ancient giants of Recoaro Terme. Pure nature discovery.",
             image: "Images/logo.svg",
             instagram: "https://www.instagram.com/yatramore.official",
-            tiktok: "https://www.tiktok.com/@yatramore",
+            tiktok: "https://www.tiktok.com/@yatramore.official",
             youtube: "https://www.youtube.com/@yatramore",
         }
     ];

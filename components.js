@@ -247,7 +247,7 @@ const YatrAmore = {
                 <a href="/#contact">Contact Us</a>
             </div>
             <div class="footer-row footer-copyright">
-                <p>&copy; 2026 YatrAmore - All rights reserved.</p>
+                <p>&copy; ${Math.max(2026, new Date().getFullYear())} YatrAmore - All rights reserved.</p>
             </div>
 
             <div class="footer-row footer-visitor">
@@ -353,6 +353,603 @@ const YatrAmore = {
         const script = document.createElement('script');
         script.src = `/script.js?v=SECURITY_${CORE_VERSION}`;
         document.body.appendChild(script);
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', () => {
+                this.initLineBookmarks();
+                this.initReaderTools();
+                this.initUpNextStory();
+                this.initQuoteCardTool();
+            });
+        } else {
+            this.initLineBookmarks();
+            this.initReaderTools();
+            this.initUpNextStory();
+            this.initQuoteCardTool();
+        }
+    },
+
+    initQuoteCardTool() {
+        const postContainer = document.querySelector('.post-container');
+        const postBody = postContainer ? postContainer.querySelector('.post-body') : null;
+        if (!postContainer || !postBody) return;
+
+        const storyTitle = (postContainer.querySelector('h1')?.textContent || document.title).trim();
+        const modal = document.createElement('div');
+        modal.className = 'qm-backdrop';
+        modal.id = 'qm-backdrop';
+        modal.innerHTML = `
+            <div class="qm-modal" role="dialog" aria-modal="true" aria-label="Share Story Quote">
+                <div class="qm-header">
+                    <h3><i class="fas fa-quote-right"></i> Quote Card</h3>
+                    <div class="qm-style-pills">
+                        <button type="button" class="qm-style-btn active" data-qtheme="cream">Cream</button>
+                        <button type="button" class="qm-style-btn" data-qtheme="espresso">Espresso</button>
+                    </div>
+                    <button type="button" class="qm-close" aria-label="Close">&times;</button>
+                </div>
+                <canvas class="qm-canvas" id="qm-canvas" width="1080" height="1350"></canvas>
+                <textarea class="qm-edit" id="qm-edit" placeholder="Trim or edit your quote..."></textarea>
+                <div class="qm-actions">
+                    <button type="button" class="qm-dl-btn" id="qm-dl-btn"><i class="fas fa-download"></i> Download Card</button>
+                    <button type="button" class="qm-copy-btn" id="qm-copy-btn"><i class="fas fa-copy"></i> <span>Copy Quote</span></button>
+                </div>
+            </div>
+        `;
+        document.body.appendChild(modal);
+
+        const canvas = modal.querySelector('#qm-canvas');
+        const ctx = canvas.getContext('2d');
+        const editEl = modal.querySelector('#qm-edit');
+        const copyBtn = modal.querySelector('#qm-copy-btn');
+        let cardTheme = 'cream';
+        const brandLogo = new Image();
+        brandLogo.crossOrigin = 'anonymous';
+        brandLogo.src = '/Images/logo.png';
+        brandLogo.onload = () => {
+            if (modal.classList.contains('open')) drawQuoteCard(editEl.value);
+        };
+
+        function drawCircularLogo(cx, cy, size, alpha) {
+            if (!brandLogo.complete || !brandLogo.naturalWidth) return;
+            ctx.save();
+            ctx.globalAlpha = alpha;
+            ctx.beginPath();
+            ctx.arc(cx, cy, size / 2, 0, Math.PI * 2);
+            ctx.clip();
+            ctx.drawImage(brandLogo, cx - size / 2, cy - size / 2, size, size);
+            ctx.restore();
+        }
+
+        function drawQuoteCard(quoteText) {
+            const W = 1080, H = 1350;
+            const isDark = cardTheme === 'espresso';
+            const bgBase = isDark ? '#15120F' : '#FDFBF7';
+            const inkColor = isDark ? '#F5EFE6' : '#2D1A10';
+            const brandColor = isDark ? '#E4D3B8' : '#6B4226';
+            const mutedColor = isDark ? '#A69582' : '#8B6B4D';
+            const goldColor = '#C5B358';
+
+            ctx.fillStyle = bgBase;
+            ctx.fillRect(0, 0, W, H);
+
+            // Warm ambient radial glow
+            const grad = ctx.createRadialGradient(W / 2, H * 0.45, 60, W / 2, H * 0.45, 720);
+            grad.addColorStop(0, isDark ? 'rgba(197, 179, 88, 0.11)' : 'rgba(197, 179, 88, 0.08)');
+            grad.addColorStop(1, isDark ? 'rgba(0, 0, 0, 0.35)' : 'rgba(107, 66, 38, 0.05)');
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, W, H);
+
+            // Faint centered official logo watermark
+            drawCircularLogo(W / 2, H * 0.52, 420, isDark ? 0.05 : 0.055);
+
+            // Outer & inner stationery frame
+            ctx.strokeStyle = isDark ? 'rgba(197, 179, 88, 0.55)' : 'rgba(197, 179, 88, 0.78)';
+            ctx.lineWidth = 3;
+            ctx.strokeRect(48, 48, W - 96, H - 96);
+            ctx.strokeStyle = isDark ? 'rgba(197, 179, 88, 0.25)' : 'rgba(197, 179, 88, 0.35)';
+            ctx.lineWidth = 1.5;
+            ctx.strokeRect(66, 66, W - 132, H - 132);
+
+            // Corner diamond accents
+            [[66, 66], [W - 66, 66], [66, H - 66], [W - 66, H - 66]].forEach(([cx, cy]) => {
+                ctx.fillStyle = goldColor;
+                ctx.save();
+                ctx.translate(cx, cy);
+                ctx.rotate(Math.PI / 4);
+                ctx.fillRect(-5, -5, 10, 10);
+                ctx.restore();
+            });
+
+            // Top Official Circular Logo + Brand Header
+            drawCircularLogo(W / 2, 134, 86, 1);
+            ctx.textAlign = 'center';
+            ctx.fillStyle = brandColor;
+            ctx.font = 'bold 40px Georgia, serif';
+            ctx.fillText('YatrAmore', W / 2, 214);
+
+            ctx.fillStyle = mutedColor;
+            ctx.font = '600 17px Outfit, Arial, sans-serif';
+            ctx.fillText('O F F I C I A L   J O U R N A L', W / 2, 244);
+
+            // Gold rule
+            ctx.fillStyle = goldColor;
+            ctx.fillRect(W / 2 - 75, 260, 150, 2);
+
+            // Decorative quote mark
+            ctx.fillStyle = isDark ? 'rgba(197, 179, 88, 0.55)' : 'rgba(197, 179, 88, 0.65)';
+            ctx.font = 'bold 110px Georgia, serif';
+            ctx.fillText('“', W / 2, 375);
+
+            // Wrapped quote text
+            const clean = (quoteText || '').trim();
+            const fontSize = clean.length > 220 ? 35 : (clean.length > 140 ? 41 : 47);
+            const lineH = Math.round(fontSize * 1.52);
+            ctx.fillStyle = inkColor;
+            ctx.font = `${fontSize}px Georgia, serif`;
+
+            const maxW = W - 220;
+            const words = clean.split(/\s+/);
+            const lines = [];
+            let line = '';
+            for (const w of words) {
+                const test = line ? `${line} ${w}` : w;
+                if (ctx.measureText(test).width > maxW && line) {
+                    lines.push(line);
+                    line = w;
+                } else {
+                    line = test;
+                }
+            }
+            if (line) lines.push(line);
+
+            const maxLines = 10;
+            const shown = lines.slice(0, maxLines);
+            if (lines.length > maxLines) shown[maxLines - 1] += '...';
+
+            const blockH = shown.length * lineH;
+            let startY = Math.max(430, Math.round((H - blockH) / 2) + 28);
+            shown.forEach((l) => {
+                ctx.fillText(l, W / 2, startY);
+                startY += lineH;
+            });
+
+            // Ornamental divider above attribution
+            const divY = H - 255;
+            ctx.fillStyle = goldColor;
+            ctx.fillRect(W / 2 - 80, divY, 55, 1.5);
+            ctx.fillRect(W / 2 + 25, divY, 55, 1.5);
+            ctx.font = '18px Georgia, serif';
+            ctx.fillText('✦', W / 2, divY + 6);
+
+            // Attribution & URL footer
+            ctx.fillStyle = brandColor;
+            ctx.font = 'italic 30px Georgia, serif';
+            const attr = storyTitle.length > 50 ? storyTitle.slice(0, 47) + '...' : storyTitle;
+            ctx.fillText(`— ${attr}`, W / 2, H - 190);
+
+            ctx.fillStyle = mutedColor;
+            ctx.font = '600 20px Outfit, Arial, sans-serif';
+            ctx.fillText('Y A T R A M O R E . C O M', W / 2, H - 118);
+        }
+
+        function openQuoteModal(text) {
+            const trimmed = text.length > 280 ? text.slice(0, 277) + '...' : text;
+            editEl.value = trimmed;
+            drawQuoteCard(trimmed);
+            modal.classList.add('open');
+        }
+
+        function closeQuoteModal() {
+            modal.classList.remove('open');
+        }
+
+        postBody.querySelectorAll('.bm-line').forEach((lineEl) => {
+            const qBtn = document.createElement('button');
+            qBtn.type = 'button';
+            qBtn.className = 'qm-btn';
+            qBtn.setAttribute('aria-label', 'Create quote card');
+            qBtn.title = 'Share quote card';
+            qBtn.innerHTML = '<i class="fas fa-quote-right"></i>';
+            qBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                // Extract clean line text without button icons
+                const clone = lineEl.cloneNode(true);
+                clone.querySelectorAll('.bm-btn, .qm-btn').forEach(b => b.remove());
+                openQuoteModal(clone.textContent.trim());
+            });
+            lineEl.appendChild(qBtn);
+        });
+
+        editEl.addEventListener('input', () => drawQuoteCard(editEl.value));
+        modal.querySelectorAll('.qm-style-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                modal.querySelectorAll('.qm-style-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                cardTheme = btn.dataset.qtheme || 'cream';
+                drawQuoteCard(editEl.value);
+            });
+        });
+        modal.querySelector('.qm-close').addEventListener('click', closeQuoteModal);
+        modal.addEventListener('click', (e) => { if (e.target === modal) closeQuoteModal(); });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && modal.classList.contains('open')) closeQuoteModal();
+        });
+
+        modal.querySelector('#qm-dl-btn').addEventListener('click', () => {
+            const a = document.createElement('a');
+            a.download = 'YatrAmore_Quote_Card.png';
+            a.href = canvas.toDataURL('image/png');
+            a.click();
+        });
+
+        copyBtn.addEventListener('click', async () => {
+            const label = copyBtn.querySelector('span');
+            const payload = `"${editEl.value.trim()}"\n— ${storyTitle} (${location.href})`;
+            try {
+                await navigator.clipboard.writeText(payload);
+                if (label) {
+                    label.textContent = 'Copied!';
+                    setTimeout(() => { label.textContent = 'Copy Quote'; }, 1600);
+                }
+            } catch (e) {}
+        });
+    },
+
+    initUpNextStory() {
+        const postContainer = document.querySelector('.post-container');
+        const postFooter = postContainer ? postContainer.querySelector('.post-footer') : null;
+        if (!postContainer || !postFooter) return;
+
+        const currentSlug = postContainer.id || location.pathname.split('/').pop().replace(/\.html$/i, '');
+        const ext = location.pathname.endsWith('.html') ? '.html' : '';
+
+        const regularStories = [
+            { slug: 'gate-b12-delayed-until-further-notice', title: 'The Note in Seat 18C', category: 'Relationships', readTime: '3 min read' },
+            { slug: 'to-the-person-on-the-740-am-train', title: 'The 7:40 AM Stranger', category: 'Relationships', readTime: '2 min read' },
+            { slug: 'the-house-built-on-stubborn-ground', title: 'The House Built on Stubborn Ground', category: 'Relationships', readTime: '6 min read' },
+            { slug: 'kashmiri-rajma-chawal', title: 'Mountain Gold and Crimson Beans: Kashmiri Rajma Chawal', category: 'Food', readTime: '5 min read' },
+            { slug: 'liquid-gold-chai', title: 'Liquid Gold: The Soul of Indian Chai', category: 'Food', readTime: '3 min read' },
+            { slug: 'the-equalizing-floor', title: 'The Equalizing Floor: The Living Legacy of Langar', category: 'Culture', readTime: '4 min read' },
+            { slug: 'the-geometry-of-us', title: 'The Geometry of Us: Love on the Open Highway', category: 'Relationships', readTime: '4 min read' },
+            { slug: 'the-armor-of-the-soul', title: 'The Armor of the Soul: Exploring the Five Articles of Sikhi', category: 'Culture', readTime: '5 min read' },
+            { slug: 'the-ten-reflections-of-light', title: 'The Ten Reflections of Light: The Ten Gurus of Sikhi', category: 'Culture', readTime: '6 min read' },
+            { slug: 'why-i-love-her', title: 'Why I Love Her: The Magnetism of 2019', category: 'Relationships', readTime: '3 min read' },
+            { slug: 'promises-in-the-mountains', title: 'Promises in the Mountains', category: 'Relationships', readTime: '4 min read' },
+            { slug: 'the-silver-thread', title: 'The Silver Thread', category: 'Relationships', readTime: '4 min read' },
+            { slug: 'the-shadow-of-monte-grappa', title: 'The Shadow of Monte Grappa', category: 'Relationships', readTime: '4 min read' }
+        ];
+
+        const zodiacStories = [
+            { slug: 'the-boundless-ocean-cancer-pisces', title: 'The Boundless Ocean: Cancer & Pisces', category: 'Zodiac Bonds', readTime: '4 min read' },
+            { slug: 'the-nurturing-haven-cancer-taurus', title: 'The Nurturing Haven: Cancer & Taurus', category: 'Zodiac Bonds', readTime: '4 min read' },
+            { slug: 'the-cosmic-meeting-of-the-oceans', title: 'The Cosmic Meeting of the Oceans: Scorpio & Pisces', category: 'Zodiac Bonds', readTime: '4 min read' },
+            { slug: 'the-magnetic-axis-taurus-scorpio', title: 'The Magnetic Axis: Taurus & Scorpio', category: 'Zodiac Bonds', readTime: '4 min read' },
+            { slug: 'the-fortress-of-power-scorpio-capricorn', title: 'The Fortress of Power: Scorpio & Capricorn', category: 'Zodiac Bonds', readTime: '4 min read' },
+            { slug: 'the-architect-and-the-master-builder-capricorn-virgo', title: 'The Architect and the Master Builder: Capricorn & Virgo', category: 'Zodiac Bonds', readTime: '4 min read' },
+            { slug: 'the-unbreakable-sanctuary-taurus-virgo', title: 'The Unbreakable Sanctuary: Taurus & Virgo', category: 'Zodiac Bonds', readTime: '4 min read' },
+            { slug: 'the-visionary-rule-breakers-sagittarius-aquarius', title: 'The Visionary Rule-Breakers: Sagittarius & Aquarius', category: 'Zodiac Bonds', readTime: '4 min read' },
+            { slug: 'the-wildfire-sagittarius-aries', title: 'The Wildfire: Sagittarius & Aries', category: 'Zodiac Bonds', readTime: '4 min read' },
+            { slug: 'the-royal-bonfire-aries-leo', title: 'The Royal Bonfire: Aries & Leo', category: 'Zodiac Bonds', readTime: '4 min read' },
+            { slug: 'the-fast-paced-partners-in-crime-aries-gemini', title: 'The Fast-Paced Partners in Crime: Aries & Gemini', category: 'Zodiac Bonds', readTime: '4 min read' },
+            { slug: 'the-glamorous-showstoppers-leo-libra', title: 'The Glamorous Showstoppers: Leo & Libra', category: 'Zodiac Bonds', readTime: '4 min read' },
+            { slug: 'the-electric-brainstorm-aquarius-gemini', title: 'The Electric Brainstorm: Aquarius & Gemini', category: 'Zodiac Bonds', readTime: '4 min read' },
+            { slug: 'the-symphony-of-the-mind-gemini-libra', title: 'The Symphony of the Mind: Gemini & Libra', category: 'Zodiac Bonds', readTime: '4 min read' }
+        ];
+
+        const isZodiac = zodiacStories.some(s => s.slug === currentSlug);
+        const primaryPool = (isZodiac ? zodiacStories : regularStories).filter(s => s.slug !== currentSlug);
+        const fallbackPool = (isZodiac ? regularStories : zodiacStories).filter(s => s.slug !== currentSlug);
+
+        let readPosts = [];
+        try { readPosts = JSON.parse(localStorage.getItem('yatramore_read_posts') || '[]'); } catch (e) {}
+
+        function pickNext(excludeSlug) {
+            const unreadPrimary = primaryPool.filter(s => !readPosts.includes(s.slug) && s.slug !== excludeSlug);
+            let candidates = unreadPrimary;
+            if (!candidates.length) {
+                candidates = primaryPool.filter(s => s.slug !== excludeSlug);
+            }
+            if (!candidates.length) {
+                candidates = fallbackPool.filter(s => s.slug !== excludeSlug);
+            }
+            if (!candidates.length) candidates = primaryPool;
+            return candidates[Math.floor(Math.random() * candidates.length)];
+        }
+
+        const card = document.createElement('section');
+        card.className = 'ym-up-next-card';
+        card.innerHTML = `
+            <div class="ym-up-next-top">
+                <span class="ym-up-next-label"><i class="fas fa-compass"></i> Up Next</span>
+                <button type="button" class="ym-up-next-shuffle" title="Pick another story"><i class="fas fa-random"></i> Shuffle</button>
+            </div>
+            <a class="ym-up-next-title"></a>
+            <span class="ym-up-next-meta"></span>
+            <a class="ym-up-next-cta">Read Next Story <i class="fas fa-arrow-right"></i></a>
+        `;
+
+        let currentPick = null;
+        function renderPick(excludeSlug) {
+            currentPick = pickNext(excludeSlug);
+            if (!currentPick) return;
+            const href = `/stories/${currentPick.slug}${ext}`;
+            const titleEl = card.querySelector('.ym-up-next-title');
+            const metaEl = card.querySelector('.ym-up-next-meta');
+            const ctaEl = card.querySelector('.ym-up-next-cta');
+            titleEl.textContent = currentPick.title;
+            titleEl.href = href;
+            metaEl.textContent = `${currentPick.category} • ${currentPick.readTime}`;
+            ctaEl.href = href;
+        }
+
+        card.querySelector('.ym-up-next-shuffle').addEventListener('click', () => {
+            renderPick(currentPick ? currentPick.slug : null);
+        });
+
+        renderPick(null);
+        postContainer.insertBefore(card, postFooter);
+    },
+
+    initReaderTools() {
+        const postContainer = document.querySelector('.post-container');
+        const postBody = postContainer ? postContainer.querySelector('.post-body') : null;
+        const wrapper = document.querySelector('.post-layout-wrapper');
+        if (!postContainer || !postBody) return;
+
+        const PREF_KEY = 'yatramore_reader_prefs';
+        const loadPrefs = () => {
+            try { return JSON.parse(localStorage.getItem(PREF_KEY) || '{}'); }
+            catch (e) { return {}; }
+        };
+        const savePrefs = (p) => {
+            try { localStorage.setItem(PREF_KEY, JSON.stringify(p)); }
+            catch (e) {}
+        };
+
+        const prefs = loadPrefs();
+        let fontSize = Number(prefs.fontSize) || 19;
+        let isWide = Boolean(prefs.isWide);
+        let isSepia = Boolean(prefs.isSepia);
+        let isFocus = Boolean(prefs.isFocus);
+
+        // 1. Top Reading Progress Bar
+        const progressBar = document.createElement('div');
+        progressBar.className = 'ym-read-progress';
+        progressBar.id = 'ym-read-progress';
+        document.body.appendChild(progressBar);
+
+        // Total reading time estimate (~200 wpm)
+        const words = (postBody.textContent || '').trim().split(/\s+/).filter(Boolean).length;
+        const totalMins = Math.max(1, Math.round(words / 200));
+
+        // 2. Reader Toolbar above .post-body
+        const bar = document.createElement('div');
+        bar.className = 'ym-reader-bar';
+        bar.innerHTML = `
+            <div class="ym-reader-controls">
+                <button type="button" class="ym-reader-btn" id="ym-font-dec" title="Decrease text size">A&minus;</button>
+                <button type="button" class="ym-reader-btn" id="ym-font-inc" title="Increase text size">A+</button>
+                <button type="button" class="ym-reader-btn" id="ym-width-btn" title="Toggle reading width"><i class="fas fa-arrows-alt-h"></i> <span>Wide</span></button>
+                <button type="button" class="ym-reader-btn" id="ym-sepia-btn" title="Warm paper mode"><i class="fas fa-book-open"></i> Sepia</button>
+                <button type="button" class="ym-reader-btn" id="ym-focus-btn" title="Distraction-free reading"><i class="fas fa-eye"></i> Focus</button>
+                <button type="button" class="ym-reader-btn" id="ym-share-story" title="Share this story"><i class="fas fa-share-alt"></i> <span>Share</span></button>
+                <button type="button" class="ym-reader-btn" id="ym-print-story" title="Print or Save as PDF"><i class="fas fa-print"></i> Print</button>
+            </div>
+            <span class="ym-reader-meta" id="ym-time-left">${totalMins} min read</span>
+        `;
+        postContainer.insertBefore(bar, postBody);
+
+        const widthBtn = bar.querySelector('#ym-width-btn');
+        const sepiaBtn = bar.querySelector('#ym-sepia-btn');
+        const focusBtn = bar.querySelector('#ym-focus-btn');
+        const shareBtn = bar.querySelector('#ym-share-story');
+        const timeLeftEl = bar.querySelector('#ym-time-left');
+
+        function applyReaderState() {
+            postBody.style.fontSize = fontSize + 'px';
+            postContainer.style.maxWidth = isWide ? '900px' : '760px';
+            widthBtn.classList.toggle('active', isWide);
+            if (wrapper) wrapper.classList.toggle('ym-sepia-mode', isSepia);
+            sepiaBtn.classList.toggle('active', isSepia);
+            document.body.classList.toggle('ym-focus-mode', isFocus);
+            focusBtn.classList.toggle('active', isFocus);
+            savePrefs({ fontSize, isWide, isSepia, isFocus });
+        }
+
+        bar.querySelector('#ym-font-dec').addEventListener('click', () => {
+            fontSize = Math.max(15, fontSize - 1);
+            applyReaderState();
+        });
+        bar.querySelector('#ym-font-inc').addEventListener('click', () => {
+            fontSize = Math.min(24, fontSize + 1);
+            applyReaderState();
+        });
+        widthBtn.addEventListener('click', () => {
+            isWide = !isWide;
+            applyReaderState();
+        });
+        sepiaBtn.addEventListener('click', () => {
+            isSepia = !isSepia;
+            applyReaderState();
+        });
+        focusBtn.addEventListener('click', () => {
+            isFocus = !isFocus;
+            applyReaderState();
+        });
+        bar.querySelector('#ym-print-story').addEventListener('click', () => {
+            window.print();
+        });
+        shareBtn.addEventListener('click', async () => {
+            const label = shareBtn.querySelector('span');
+            const title = (postContainer.querySelector('h1')?.textContent || document.title).trim();
+            if (navigator.share) {
+                try {
+                    await navigator.share({ title, url: location.href });
+                    return;
+                } catch (e) {}
+            }
+            try {
+                await navigator.clipboard.writeText(location.href);
+                if (label) {
+                    label.textContent = 'Copied!';
+                    setTimeout(() => { label.textContent = 'Share'; }, 1600);
+                }
+            } catch (e) {}
+        });
+
+        function updateScrollProgress() {
+            const rect = postBody.getBoundingClientRect();
+            const total = Math.max(1, postBody.offsetHeight - window.innerHeight * 0.5);
+            const scrolled = Math.min(total, Math.max(0, -rect.top + window.innerHeight * 0.25));
+            const pct = Math.min(100, Math.max(0, (scrolled / total) * 100));
+            progressBar.style.width = pct.toFixed(1) + '%';
+            const rem = Math.max(0, Math.ceil(totalMins * (1 - pct / 100)));
+            timeLeftEl.textContent = pct >= 96 ? 'Finished' : `${rem} min left`;
+        }
+
+        document.addEventListener('scroll', updateScrollProgress, { passive: true, capture: true });
+        applyReaderState();
+        updateScrollProgress();
+    },
+
+    initLineBookmarks() {
+        const BM_KEY = 'yatramore_line_bookmarks';
+        const readAll = () => {
+            try { return JSON.parse(localStorage.getItem(BM_KEY) || '{}'); }
+            catch (e) { return {}; }
+        };
+        const writeAll = (data) => {
+            try { localStorage.setItem(BM_KEY, JSON.stringify(data)); }
+            catch (e) {}
+        };
+
+        // 1. Inside a Story Page (.post-container .post-body)
+        const postContainer = document.querySelector('.post-container');
+        const postBody = postContainer ? postContainer.querySelector('.post-body') : null;
+        if (postBody) {
+            const slug = postContainer.id || location.pathname.split('/').pop().replace(/\.html$/i, '');
+            const storyTitle = (postContainer.querySelector('h1')?.textContent || document.title).trim();
+            const lines = Array.from(postBody.querySelectorAll('p, blockquote'));
+            const bookmarks = readAll();
+            const saved = bookmarks[slug];
+
+            function jumpToLine(el) {
+                el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                el.classList.remove('bm-pulse');
+                void el.offsetWidth;
+                el.classList.add('bm-pulse');
+            }
+
+            lines.forEach((lineEl, idx) => {
+                const rawText = lineEl.textContent.trim();
+                if (!rawText) return;
+                lineEl.classList.add('bm-line');
+                lineEl.id = `bm-${idx}`;
+
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'bm-btn';
+                btn.setAttribute('aria-label', 'Bookmark this line');
+                btn.title = 'Bookmark this line to continue later';
+                const isBookmarked = saved && saved.index === idx;
+                if (isBookmarked) lineEl.classList.add('bm-bookmarked');
+                btn.innerHTML = `<i class="${isBookmarked ? 'fas' : 'far'} fa-bookmark"></i>`;
+
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const all = readAll();
+                    const already = all[slug] && all[slug].index === idx;
+                    lines.forEach((l) => {
+                        l.classList.remove('bm-bookmarked');
+                        const icon = l.querySelector('.bm-btn i');
+                        if (icon) icon.className = 'far fa-bookmark';
+                    });
+                    if (already) {
+                        delete all[slug];
+                    } else {
+                        lineEl.classList.add('bm-bookmarked');
+                        btn.querySelector('i').className = 'fas fa-bookmark';
+                        all[slug] = {
+                            slug,
+                            title: storyTitle,
+                            url: location.pathname,
+                            index: idx,
+                            snippet: rawText.slice(0, 95) + (rawText.length > 95 ? '...' : ''),
+                            savedAt: Date.now()
+                        };
+                    }
+                    writeAll(all);
+                });
+
+                lineEl.appendChild(btn);
+            });
+
+            const hashMatch = location.hash.match(/^#bm-(\d+)$/);
+            const targetIdx = hashMatch ? Number(hashMatch[1]) : (saved ? saved.index : null);
+            if (targetIdx !== null && lines[targetIdx]) {
+                if (hashMatch) {
+                    setTimeout(() => jumpToLine(lines[targetIdx]), 180);
+                } else {
+                    const pill = document.createElement('div');
+                    pill.className = 'bm-resume-pill';
+                    pill.innerHTML = `<button type="button" class="bm-resume-go"><i class="fas fa-bookmark"></i> Resume from Saved Line &darr;</button><button type="button" class="bm-resume-close" aria-label="Dismiss">&times;</button>`;
+                    document.body.appendChild(pill);
+                    pill.querySelector('.bm-resume-go').addEventListener('click', () => {
+                        jumpToLine(lines[targetIdx]);
+                        pill.remove();
+                    });
+                    pill.querySelector('.bm-resume-close').addEventListener('click', () => pill.remove());
+                }
+            }
+            return;
+        }
+
+        // 2. On Stories Index Page (blog.html) — skip Zodiac Bonds index page
+        const blogFeed = document.querySelector('.blog-feed');
+        if (blogFeed && !location.pathname.toLowerCase().includes('zodiac')) {
+            const renderStrip = () => {
+                const existing = document.getElementById('bm-continue-strip');
+                if (existing) existing.remove();
+                const all = readAll();
+                const entries = Object.values(all).sort((a, b) => (b.savedAt || 0) - (a.savedAt || 0));
+                if (!entries.length) return;
+
+                const strip = document.createElement('section');
+                strip.id = 'bm-continue-strip';
+                strip.className = 'bm-continue-strip';
+                strip.innerHTML = `<div class="bm-continue-header"><i class="fas fa-bookmark"></i> Continue Reading</div><div class="bm-continue-list"></div>`;
+                const list = strip.querySelector('.bm-continue-list');
+
+                entries.forEach((item) => {
+                    const row = document.createElement('div');
+                    row.className = 'bm-continue-item';
+                    row.innerHTML = `
+                        <div class="bm-continue-info">
+                            <span class="bm-continue-title"></span>
+                            <span class="bm-continue-snippet"></span>
+                        </div>
+                        <div class="bm-continue-actions">
+                            <a class="bm-continue-link">Resume &rarr;</a>
+                            <button type="button" class="bm-continue-remove" aria-label="Remove bookmark" title="Remove bookmark">&times;</button>
+                        </div>
+                    `;
+                    row.querySelector('.bm-continue-title').textContent = item.title;
+                    row.querySelector('.bm-continue-snippet').textContent = `"${item.snippet}"`;
+                    row.querySelector('.bm-continue-link').href = `${item.url}#bm-${item.index}`;
+                    row.querySelector('.bm-continue-remove').addEventListener('click', () => {
+                        const updated = readAll();
+                        delete updated[item.slug];
+                        writeAll(updated);
+                        renderStrip();
+                    });
+                    list.appendChild(row);
+                });
+
+                blogFeed.prepend(strip);
+            };
+            renderStrip();
+        }
     },
 
     renderAuthModal() {

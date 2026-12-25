@@ -56,6 +56,27 @@
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
+  <!-- Story: The Note in Seat 18C -->
+  <url>
+    <loc>https://yatramore.com/stories/gate-b12-delayed-until-further-notice</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <!-- Story: The 7:40 AM Stranger -->
+  <url>
+    <loc>https://yatramore.com/stories/to-the-person-on-the-740-am-train</loc>
+    <lastmod>2026-11-18</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <!-- Story: The House Built on Stubborn Ground -->
+  <url>
+    <loc>https://yatramore.com/stories/the-house-built-on-stubborn-ground</loc>
+    <lastmod>2026-10-14</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.80</priority>
+  </url>
   <!-- Story: Part 1 -->
   <url>
     <loc>https://yatramore.com/stories/the-shadow-of-monte-grappa</loc>

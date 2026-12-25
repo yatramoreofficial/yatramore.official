@@ -652,6 +652,13 @@
     background: rgba(212, 196, 176, 0.1);
 }
 
+[data-theme="dark"] .filter-btn.active {
+    background: var(--brand-brown);
+    color: var(--on-brand);
+    border-color: var(--brand-brown);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+}
+
 [data-theme="dark"] .card-badge {
     background: rgba(30, 26, 22, 0.92);
     border: 1px solid rgba(255, 255, 255, 0.12);

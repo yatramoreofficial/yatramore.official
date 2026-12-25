@@ -131,4 +131,109 @@ document.addEventListener('DOMContentLoaded', () => {
         const regex = new RegExp(`(${escaped})(?![^<]*>)`, 'gi');
         return htmlString.replace(regex, '<mark class="faq-highlight">$1</mark>');
     }
+
+    // --- 3. Quick-Preview Popup for Internal FAQ Links ---
+    const FAQ_LINK_PREVIEWS = {
+        '/#about': {
+            badge: 'Our Story',
+            title: 'About Laura & Yazavinder',
+            body: 'Yazavinder (Yaza), originally from Jammu & Kashmir, India, and Laura, from Veneto, Italy, are the Indo-Italian couple behind YatrAmore. Together we share our journey across cultures, travel, van life, and everyday moments.',
+            cta: 'Visit About Section'
+        },
+        '/our-journey': {
+            badge: 'Travel Journal',
+            title: 'Our Journey Around the World',
+            body: 'Explore our living travel record across Italy, India, Europe, Asia, and Oceania—complete with itineraries, local food highlights, and unforgettable stays.',
+            cta: 'Explore Our Journey'
+        },
+        '/collaborator': {
+            badge: 'Partnerships',
+            title: 'Collaborate With YatrAmore',
+            body: 'We partner with brands, tourism boards, stays, and creators on authentic storytelling across couple content, travel, food, wellness, and lifestyle. Reach us anytime at collab@yatramore.com.',
+            cta: 'Open Collaborator Page'
+        },
+        '/family-tree': {
+            badge: 'Community',
+            title: 'The YatrAmore Family Tree',
+            body: 'Our living YA-Family Tree celebrates the people who genuinely support our journey. Every member becomes a leaf on a growing tree that reflects our community.',
+            cta: 'View YA-Family Tree'
+        },
+        '/#contact': {
+            badge: 'Get in Touch',
+            title: 'Contact YatrAmore',
+            body: 'Have a question or want to say hello? Use our contact form on the homepage or email us directly at contact@yatramore.com (general) or collab@yatramore.com (collaborations).',
+            cta: 'Go to Contact Form'
+        },
+        '/privacy-policy': {
+            badge: 'Privacy & Trust',
+            title: 'Privacy Policy Summary',
+            body: 'We treat your personal data with strict care and use it solely to respond to your messages, registrations, or inquiries. We never sell your information or use it for unrelated purposes.',
+            cta: 'Read Full Privacy Policy'
+        }
+    };
+
+    const modalBackdrop = document.createElement('div');
+    modalBackdrop.className = 'faq-preview-backdrop';
+    modalBackdrop.setAttribute('role', 'dialog');
+    modalBackdrop.setAttribute('aria-modal', 'true');
+    modalBackdrop.setAttribute('aria-hidden', 'true');
+    modalBackdrop.innerHTML = `
+        <div class="faq-preview-modal">
+            <button type="button" class="faq-preview-close" aria-label="Close preview">&times;</button>
+            <span class="faq-preview-badge"></span>
+            <h3 class="faq-preview-title"></h3>
+            <p class="faq-preview-body"></p>
+            <div class="faq-preview-actions">
+                <a class="faq-preview-open" target="_blank" rel="noopener noreferrer"></a>
+                <button type="button" class="faq-preview-dismiss">Close</button>
+            </div>
+        </div>
+    `;
+    document.body.appendChild(modalBackdrop);
+
+    const badgeEl = modalBackdrop.querySelector('.faq-preview-badge');
+    const titleEl = modalBackdrop.querySelector('.faq-preview-title');
+    const bodyEl = modalBackdrop.querySelector('.faq-preview-body');
+    const openEl = modalBackdrop.querySelector('.faq-preview-open');
+
+    function closeFaqModal() {
+        modalBackdrop.classList.remove('open');
+        modalBackdrop.setAttribute('aria-hidden', 'true');
+    }
+
+    function openFaqModal(href, linkText) {
+        const key = href.replace(/\.html$/i, '');
+        const info = FAQ_LINK_PREVIEWS[key] || {
+            badge: 'YatrAmore',
+            title: linkText || 'Page Preview',
+            body: 'Open this page in a new tab to explore full details while keeping your place here in the FAQ.',
+            cta: 'Open Page'
+        };
+        badgeEl.textContent = info.badge;
+        titleEl.textContent = info.title;
+        bodyEl.textContent = info.body;
+        openEl.href = href;
+        openEl.textContent = info.cta + ' ↗';
+        modalBackdrop.classList.add('open');
+        modalBackdrop.setAttribute('aria-hidden', 'false');
+    }
+
+    const faqContainer = document.querySelector('.faq-container');
+    if (faqContainer) {
+        faqContainer.addEventListener('click', (e) => {
+            const link = e.target.closest('.answer-content a[href^="/"]');
+            if (!link) return;
+            e.preventDefault();
+            openFaqModal(link.getAttribute('href'), link.textContent.trim());
+        });
+    }
+
+    modalBackdrop.querySelector('.faq-preview-close').addEventListener('click', closeFaqModal);
+    modalBackdrop.querySelector('.faq-preview-dismiss').addEventListener('click', closeFaqModal);
+    modalBackdrop.addEventListener('click', (e) => {
+        if (e.target === modalBackdrop) closeFaqModal();
+    });
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modalBackdrop.classList.contains('open')) closeFaqModal();
+    });
 });

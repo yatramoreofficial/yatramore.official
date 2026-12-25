@@ -4064,7 +4064,7 @@ select.filter-input {
     [data-theme="dark"] .filter-sidebar.mobile-open {
         box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.7), 0 0 0 100vmax rgba(0, 0, 0, 0.75);
     }
-    
+
     [data-theme="dark"] .filter-sidebar {
         background: rgba(45, 45, 45, 0.85);
         border-top: 1px solid rgba(255, 255, 255, 0.15);

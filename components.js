@@ -762,7 +762,7 @@ const YatrAmore = {
             <div class="ym-submit-story-head">
                 <span class="ym-submit-story-badge"><i class="fas fa-feather-alt"></i> Community Journal</span>
                 <h3>Have a Story to Tell?</h3>
-                <p>Share your travel, culture, or relationship story at <strong>contact@yatramore.com</strong>. Our team reviews every submission before publishing (credited or anonymous, your choice).</p>
+                <p>Share your travel, culture, or relationship story at <a href="mailto:contact@yatramore.com?subject=Story%20Submission%20-%20YatrAmore" style="color: inherit; font-weight: 700; text-decoration: underline;">contact@yatramore.com</a> — our team reviews every submission before publishing (credited or anonymous, your choice).</p>
             </div>
             <div class="ym-submit-story-actions">
                 <a class="ym-submit-btn-primary" href="mailto:contact@yatramore.com?subject=Story%20Submission%20-%20YatrAmore">

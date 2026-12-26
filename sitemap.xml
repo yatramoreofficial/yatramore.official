@@ -35,6 +35,13 @@
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
+  <!-- Media Kit -->
+  <url>
+    <loc>https://yatramore.com/media-kit</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
   <!-- Story / Journal -->
   <url>
     <loc>https://yatramore.com/blog</loc>

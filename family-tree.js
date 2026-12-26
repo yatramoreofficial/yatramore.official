@@ -488,7 +488,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 // Spawn in the center of the viewport and immediately glow
                 leafGroup.setAttribute("transform", `translate(${TreeRootX}, ${TreeRootY - 500}) scale(4.5)`);
                 leafGroup.style.willChange = "transform";
-                leafGroup.classList.add("glow-leaf"); 
+                leafGroup.classList.add("glow-leaf");
 
                 // Let the leaf sit and pulse in the center for 2 seconds
                 setTimeout(() => {
@@ -499,12 +499,12 @@ document.addEventListener("DOMContentLoaded", () => {
                     // After 4.0 seconds, it lands. 
                     setTimeout(() => {
                         leafGroup.style.willChange = "auto";
-                        
+
                         // Keep glowing for 1.5 seconds post-attachment, then revert normal.
                         setTimeout(() => {
                             leafGroup.classList.remove("glow-leaf");
                         }, 1500);
-                    }, 4000); 
+                    }, 4000);
 
                 }, 2000);
             } else {

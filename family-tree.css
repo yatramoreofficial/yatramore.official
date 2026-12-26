@@ -146,29 +146,52 @@
     position: relative;
     display: flex;
     align-items: center;
+    gap: 12px;
+    padding: 0 1.15rem;
+    border-radius: 12px;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    background: rgba(255, 255, 255, 0.7);
+    transition: var(--transition-fast);
 }
 
 .search-icon {
-    position: absolute;
-    left: 1.2rem;
+    position: static !important;
+    top: auto !important;
+    left: auto !important;
+    transform: none !important;
+    margin: 0 !important;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    flex-shrink: 0;
     color: var(--brand-brown);
     opacity: 0.8;
+    pointer-events: none;
 }
 
 .search-bar input {
     width: 100%;
-    padding: 1rem 1rem 1rem 3.5rem;
-    border-radius: 12px;
-    border: 1px solid rgba(0, 0, 0, 0.1);
-    background: rgba(255, 255, 255, 0.7);
+    flex: 1;
+    min-width: 0;
+    margin: 0 !important;
+    padding: 0.95rem 0 !important;
+    line-height: 1.4 !important;
+    border: none !important;
+    background: transparent !important;
     color: var(--text-main);
     font-family: inherit;
-    transition: var(--transition-fast);
+    box-shadow: none !important;
+    outline: none !important;
+}
+
+[data-theme="dark"] .search-bar {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: rgba(255, 255, 255, 0.1);
 }
 
 [data-theme="dark"] .search-bar input {
-    background: rgba(255, 255, 255, 0.05);
-    border-color: rgba(255, 255, 255, 0.1);
+    background: transparent !important;
     color: var(--text-main);
 }
 
@@ -696,6 +719,25 @@
     .tree-visualization-container {
         margin-top: 2rem !important;
         margin-bottom: 2rem !important;
+        padding-top: 1.5rem !important;
+    }
+
+    .tree-stats-row {
+        margin-bottom: 0.75rem !important;
+    }
+
+    .tree-search-container {
+        margin-bottom: 0.5rem !important;
+    }
+
+    .tree-canvas-container {
+        margin-top: 0.5rem !important;
+    }
+
+    input,
+    textarea,
+    select {
+        font-size: 16px !important;
     }
 
     .star-rating i {

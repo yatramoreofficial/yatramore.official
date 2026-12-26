@@ -361,6 +361,7 @@ const YatrAmore = {
                 this.initUpNextStory();
                 this.initQuoteCardTool();
                 this.initSubmitStoryCopy();
+                this.initMediaKitPrefetch();
             });
         } else {
             this.initLineBookmarks();
@@ -368,7 +369,36 @@ const YatrAmore = {
             this.initUpNextStory();
             this.initQuoteCardTool();
             this.initSubmitStoryCopy();
+            this.initMediaKitPrefetch();
         }
+    },
+
+    // Paste your deployed Google Apps Script Web App URL here to auto-sync Media Kit numbers
+    MEDIA_KIT_GAS_URL: 'https://script.google.com/macros/s/AKfycbzyfMLdnxeMtCOvZ0RftZmclsKiO9de1XHOPK4uhK1kbL8UALFWsnWz-3s7VYl0tAMp/exec',
+
+    initMediaKitPrefetch() {
+        const url = this.MEDIA_KIT_GAS_URL;
+        if (!url) return;
+        const CACHE_KEY = 'ym_media_kit_stats_v1';
+        const isMediaKitPage = location.pathname.includes('media-kit');
+        try {
+            const cached = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null');
+            if (cached && cached.ts && (Date.now() - cached.ts) < 15 * 60 * 1000 && !isMediaKitPage) {
+                return;
+            }
+        } catch (e) {}
+
+        fetch(url + (url.includes('?') ? '&' : '?') + 'action=getMediaKitStats')
+            .then(r => r.ok ? r.json() : null)
+            .then(data => {
+                if (!data || data.success === false) return;
+                const payload = data.stats || data;
+                try {
+                    localStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), data: payload }));
+                } catch (e) {}
+                window.dispatchEvent(new CustomEvent('ym:mediakit-updated', { detail: payload }));
+            })
+            .catch(() => {});
     },
 
     initSubmitStoryCopy() {

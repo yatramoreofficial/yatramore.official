@@ -89,6 +89,9 @@
             margin: 4rem auto;
             padding: 0 1.5rem;
         }
+        .category-section .blog-feed {
+            padding: 0;
+        }
         .category-header {
             margin-bottom: 2.5rem;
             border-bottom: 2px solid var(--glass-border);
@@ -165,6 +168,50 @@
     </section>
 
     <main>
+
+        <section class="ym-vibe-card" id="ym-vibe-meter" aria-label="Zodiac Vibe & Compatibility Meter">
+            <div class="ym-vibe-head">
+                <span class="ym-vibe-badge"><i class="fas fa-sparkles"></i> Interactive Meter</span>
+                <h2>Zodiac Vibe &amp; Compatibility Check</h2>
+                <p>Pick any two signs to check your chemistry, travel energy, and matching YatrAmore story.</p>
+            </div>
+            <div class="ym-vibe-controls">
+                <div class="ym-vibe-select-wrap" id="vibe-wrap-1">
+                    <input type="hidden" id="vibe-sign-1" value="scorpio">
+                    <button type="button" id="vibe-btn-1" class="ym-vibe-select-btn" aria-haspopup="listbox" aria-expanded="false" aria-label="First Zodiac Sign">
+                        <span class="ym-vibe-sign-icon" id="vibe-icon-1" aria-hidden="true"></span>
+                        <span class="ym-vibe-sign-label" id="vibe-label-1">Scorpio</span>
+                        <svg class="ym-vibe-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    </button>
+                    <div class="ym-vibe-menu" id="vibe-menu-1" role="listbox" aria-label="First Zodiac Sign"></div>
+                </div>
+                <span class="ym-vibe-plus">&times;</span>
+                <div class="ym-vibe-select-wrap" id="vibe-wrap-2">
+                    <input type="hidden" id="vibe-sign-2" value="pisces">
+                    <button type="button" id="vibe-btn-2" class="ym-vibe-select-btn" aria-haspopup="listbox" aria-expanded="false" aria-label="Second Zodiac Sign">
+                        <span class="ym-vibe-sign-icon" id="vibe-icon-2" aria-hidden="true"></span>
+                        <span class="ym-vibe-sign-label" id="vibe-label-2">Pisces</span>
+                        <svg class="ym-vibe-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    </button>
+                    <div class="ym-vibe-menu" id="vibe-menu-2" role="listbox" aria-label="Second Zodiac Sign"></div>
+                </div>
+                <button type="button" id="vibe-check-btn" class="ym-vibe-btn">Check Vibe</button>
+            </div>
+            <div class="ym-vibe-result" id="vibe-result">
+                <div class="ym-vibe-score-row">
+                    <span class="ym-vibe-pair" id="vibe-pair-label"></span>
+                    <span class="ym-vibe-pct" id="vibe-pct-label">0%</span>
+                </div>
+                <div class="ym-vibe-bar-track"><div class="ym-vibe-bar-fill" id="vibe-bar-fill"></div></div>
+                <div class="ym-vibe-metrics">
+                    <div class="ym-vibe-metric"><span>Chemistry</span><strong id="vibe-m-chem">—</strong></div>
+                    <div class="ym-vibe-metric"><span>Travel Energy</span><strong id="vibe-m-travel">—</strong></div>
+                    <div class="ym-vibe-metric"><span>Communication</span><strong id="vibe-m-comm">—</strong></div>
+                </div>
+                <p class="ym-vibe-insight" id="vibe-insight"></p>
+                <a class="ym-vibe-story-link" id="vibe-story-link" href="/blog">Read Matching Story <i class="fas fa-arrow-right"></i></a>
+            </div>
+        </section>
 
         <section class="category-section">
             <div class="category-header">
@@ -604,7 +651,328 @@
                 console.warn("Could not load read state", e);
             }
 
+            // ── Interactive Zodiac Vibe & Compatibility Meter ───────────────
+            const ZODIAC_ORDER = [
+                'aries', 'taurus', 'gemini', 'cancer', 'leo', 'virgo',
+                'libra', 'scorpio', 'sagittarius', 'capricorn', 'aquarius', 'pisces'
+            ];
+
+            const ZODIAC_ELEMENTS = {
+                aries: 'Fire', leo: 'Fire', sagittarius: 'Fire',
+                taurus: 'Earth', virgo: 'Earth', capricorn: 'Earth',
+                gemini: 'Air', libra: 'Air', aquarius: 'Air',
+                cancer: 'Water', scorpio: 'Water', pisces: 'Water'
+            };
+
+            const ZODIAC_MODALITY = {
+                aries: 'Cardinal', cancer: 'Cardinal', libra: 'Cardinal', capricorn: 'Cardinal',
+                taurus: 'Fixed', leo: 'Fixed', scorpio: 'Fixed', aquarius: 'Fixed',
+                gemini: 'Mutable', virgo: 'Mutable', sagittarius: 'Mutable', pisces: 'Mutable'
+            };
+
+            const EXACT_PAIR_STORIES = {
+                'cancer|pisces': { chem: 98, travel: 93, comm: 96, slug: 'the-boundless-ocean-cancer-pisces', title: 'The Boundless Ocean: Cancer & Pisces', insight: 'Unspoken empathy and soulful devotion—your bond feels like coming home wherever you travel.' },
+                'cancer|taurus': { chem: 95, travel: 91, comm: 95, slug: 'the-nurturing-haven-cancer-taurus', title: 'The Nurturing Haven: Cancer & Taurus', insight: 'Warmth, loyalty, and cozy rituals—together you turn every stop into a peaceful sanctuary.' },
+                'pisces|scorpio': { chem: 99, travel: 94, comm: 97, slug: 'the-cosmic-meeting-of-the-oceans', title: 'The Cosmic Meeting of the Oceans: Scorpio & Pisces', insight: 'Deeply magnetic and intuitive—you read each other’s silences before a single word is spoken.' },
+                'scorpio|taurus': { chem: 97, travel: 90, comm: 91, slug: 'the-magnetic-axis-taurus-scorpio', title: 'The Magnetic Axis: Taurus & Scorpio', insight: 'Opposite signs with an undeniable pull—fierce loyalty meets grounded, unshakable devotion.' },
+                'capricorn|scorpio': { chem: 93, travel: 91, comm: 92, slug: 'the-fortress-of-power-scorpio-capricorn', title: 'The Fortress of Power: Scorpio & Capricorn', insight: 'An unbreakable pact of ambition, trust, and quiet strength—built to weather any storm.' },
+                'capricorn|virgo': { chem: 93, travel: 96, comm: 97, slug: 'the-architect-and-the-master-builder-capricorn-virgo', title: 'The Architect and the Master Builder: Capricorn & Virgo', insight: 'Shared vision and steady precision—you build dreams into reality step by thoughtful step.' },
+                'taurus|virgo': { chem: 93, travel: 94, comm: 95, slug: 'the-unbreakable-sanctuary-taurus-virgo', title: 'The Unbreakable Sanctuary: Taurus & Virgo', insight: 'Calm, dependable, and deeply affectionate—a love rooted in everyday care and patience.' },
+                'aquarius|sagittarius': { chem: 90, travel: 98, comm: 92, slug: 'the-visionary-rule-breakers-sagittarius-aquarius', title: 'The Visionary Rule-Breakers: Sagittarius & Aquarius', insight: 'Curiosity without borders—together you chase big ideas, open roads, and spontaneous detours.' },
+                'aries|sagittarius': { chem: 96, travel: 99, comm: 91, slug: 'the-wildfire-sagittarius-aries', title: 'The Wildfire: Sagittarius & Aries', insight: 'Pure adventure and unstoppable optimism—every trip feels like the start of an epic story.' },
+                'aries|leo': { chem: 98, travel: 95, comm: 94, slug: 'the-royal-bonfire-aries-leo', title: 'The Royal Bonfire: Aries & Leo', insight: 'Bold hearts and infectious warmth—a high-energy duo that lights up every room you enter.' },
+                'aries|gemini': { chem: 90, travel: 94, comm: 95, slug: 'the-fast-paced-partners-in-crime-aries-gemini', title: 'The Fast-Paced Partners in Crime: Aries & Gemini', insight: 'Playful, quick-witted, and always ready for a last-minute plan—boredom never stands a chance.' },
+                'leo|libra': { chem: 95, travel: 92, comm: 94, slug: 'the-glamorous-showstoppers-leo-libra', title: 'The Glamorous Showstoppers: Leo & Libra', insight: 'Effortless charm, romance, and appreciation for beauty—you bring out each other’s brightest glow.' },
+                'aquarius|gemini': { chem: 90, travel: 93, comm: 98, slug: 'the-electric-brainstorm-aquarius-gemini', title: 'The Electric Brainstorm: Aquarius & Gemini', insight: 'Endless late-night conversations and shared curiosity—your minds spark off one another effortlessly.' },
+                'gemini|libra': { chem: 93, travel: 94, comm: 98, slug: 'the-symphony-of-the-mind-gemini-libra', title: 'The Symphony of the Mind: Gemini & Libra', insight: 'Graceful, articulate, and endlessly engaging—connection flows naturally between you two.' }
+            };
+
+            const ELEMENT_FALLBACK = {
+                'Fire|Fire': { slug: 'the-royal-bonfire-aries-leo', title: 'The Royal Bonfire: Aries & Leo', insight: 'Double fire brings bold passion, laughter, and fearless adventure—keep space for patience too.' },
+                'Earth|Earth': { slug: 'the-unbreakable-sanctuary-taurus-virgo', title: 'The Unbreakable Sanctuary: Taurus & Virgo', insight: 'Grounded, loyal, and steady—you value real actions, cozy routines, and long-term trust.' },
+                'Air|Air': { slug: 'the-symphony-of-the-mind-gemini-libra', title: 'The Symphony of the Mind: Gemini & Libra', insight: 'Lighthearted curiosity and nonstop conversation—you thrive on exploring new places and ideas.' },
+                'Water|Water': { slug: 'the-boundless-ocean-cancer-pisces', title: 'The Boundless Ocean: Cancer & Pisces', insight: 'Deeply empathetic and tender—emotional safety is the quiet superpower of your connection.' },
+                'Air|Fire': { slug: 'the-fast-paced-partners-in-crime-aries-gemini', title: 'The Fast-Paced Partners in Crime: Aries & Gemini', insight: 'Air fuels Fire—expect lively banter, creative energy, and spontaneous weekend trips.' },
+                'Earth|Water': { slug: 'the-nurturing-haven-cancer-taurus', title: 'The Nurturing Haven: Cancer & Taurus', insight: 'Water nourishes Earth—a balancing match of emotional warmth and dependable strength.' },
+                'Earth|Fire': { slug: 'the-magnetic-axis-taurus-scorpio', title: 'The Magnetic Axis: Taurus & Scorpio', insight: 'A study in contrasts—Fire brings spontaneity while Earth builds lasting stability.' },
+                'Air|Water': { slug: 'the-cosmic-meeting-of-the-oceans', title: 'The Cosmic Meeting of the Oceans: Scorpio & Pisces', insight: 'Head meets heart—when you listen closely, logic and intuition blend beautifully.' },
+                'Fire|Water': { slug: 'the-wildfire-sagittarius-aries', title: 'The Wildfire: Sagittarius & Aries', insight: 'Steam and sparkle—intense chemistry that shines brightest when paired with gentle communication.' },
+                'Air|Earth': { slug: 'the-architect-and-the-master-builder-capricorn-virgo', title: 'The Architect and the Master Builder: Capricorn & Virgo', insight: 'Practicality meets fresh perspective—you balance big-picture thinking with real-world follow-through.' }
+            };
+
+            function computeAspectMetrics(s1, s2) {
+                const i1 = ZODIAC_ORDER.indexOf(s1);
+                const i2 = ZODIAC_ORDER.indexOf(s2);
+                const dist = Math.min((i1 - i2 + 12) % 12, (i2 - i1 + 12) % 12); // 0..6
+                const e1 = ZODIAC_ELEMENTS[s1];
+                const e2 = ZODIAC_ELEMENTS[s2];
+                const m1 = ZODIAC_MODALITY[s1];
+                const m2 = ZODIAC_MODALITY[s2];
+                const sameEl = e1 === e2;
+                const elPair = [e1, e2].sort().join('|');
+                const complementary = elPair === 'Air|Fire' || elPair === 'Earth|Water';
+
+                let chem = 78, travel = 78, comm = 78;
+                if (dist === 0) {
+                    chem = 87; travel = 86; comm = 88;
+                    if (m1 === 'Mutable') { travel += 3; comm += 2; }
+                    if (m1 === 'Fixed') { chem += 2; }
+                } else if (dist === 4 && sameEl) {
+                    chem = 94; travel = 92; comm = 93;
+                } else if (dist === 2 && complementary) {
+                    chem = 89; travel = 90; comm = 91;
+                } else if (dist === 6) {
+                    chem = 94; travel = 86; comm = 85;
+                } else if (dist === 3) {
+                    chem = 82; travel = 77; comm = 74;
+                    if (m1 === m2 && m1 === 'Cardinal') travel += 3;
+                } else if (dist === 5) {
+                    chem = 79; travel = 80; comm = 76;
+                    if (complementary) { chem += 3; comm += 2; }
+                } else {
+                    chem = 78; travel = 79; comm = 77;
+                }
+
+                if (e1 === 'Fire' || e2 === 'Fire') travel += 2;
+                if (e1 === 'Air' || e2 === 'Air') comm += 2;
+                if (e1 === 'Water' || e2 === 'Water') chem += 1;
+
+                return {
+                    chem: Math.min(99, chem),
+                    travel: Math.min(99, travel),
+                    comm: Math.min(99, comm)
+                };
+            }
+
+            const ZODIAC_SVGS = {
+                aries: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V8"/><path d="M12 8c0-3.5-2.5-5-5-5s-4 2-4 4.5"/><path d="M12 8c0-3.5 2.5-5 5-5s4 2 4 4.5"/></svg>',
+                taurus: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="14" r="6"/><path d="M5 4c1 3 3.5 4.5 7 4.5S18 7 19 4"/></svg>',
+                gemini: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5c4.5 1.8 9.5 1.8 14 0"/><path d="M5 19c4.5-1.8 9.5-1.8 14 0"/><line x1="9" y1="6.3" x2="9" y2="17.7"/><line x1="15" y1="6.3" x2="15" y2="17.7"/></svg>',
+                cancer: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="9" r="3"/><circle cx="17" cy="15" r="3"/><path d="M7 6c5-1.5 10 .5 13 4"/><path d="M17 18c-5 1.5-10-.5-13-4"/></svg>',
+                leo: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="14.5" r="3"/><path d="M10 12.5c0-4.5 2-7.5 5-7.5 2.5 0 4 2 4 4.5 0 3.5-3 6-3 9 0 1.2 1 2 2.2 2"/></svg>',
+                virgo: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6v11"/><path d="M5 9c0-2.5 2-3.5 3.5-3.5S11 6.5 11 9v8"/><path d="M11 9c0-2.5 2-3.5 3.5-3.5S17 6.5 17 9v9c0 2-1.5 3-3 3"/><path d="M17 12c2.5 0 4 1.5 4 4s-2 4-5 4"/></svg>',
+                libra: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="19" x2="20" y2="19"/><path d="M4 15h4.5a4 4 0 1 1 7 0H20"/></svg>',
+                scorpio: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6v11"/><path d="M4 9c0-2.5 2-3.5 3.5-3.5S10 6.5 10 9v8"/><path d="M10 9c0-2.5 2-3.5 3.5-3.5S16 6.5 16 9v7c0 2 1.2 3 3 3h1.5"/><polyline points="18 16.5 20.5 19 18 21.5"/></svg>',
+                sagittarius: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="19" x2="19" y2="5"/><polyline points="11 5 19 5 19 13"/><line x1="7" y1="11" x2="13" y2="17"/></svg>',
+                capricorn: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6l4 11 4-9c1.5 0 3 1.5 3 4v4"/><circle cx="17.5" cy="17.5" r="2.5"/></svg>',
+                aquarius: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 10 6 7 9 10 12 7 15 10 18 7 21 10"/><polyline points="3 16 6 13 9 16 12 13 15 16 18 13 21 16"/></svg>',
+                pisces: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 5c3.5 4 3.5 10 0 14"/><path d="M18 5c-3.5 4-3.5 10 0 14"/><line x1="4" y1="12" x2="20" y2="12"/></svg>'
+            };
+
+            const ZODIAC_LABELS = {
+                aries: 'Aries', taurus: 'Taurus', gemini: 'Gemini', cancer: 'Cancer',
+                leo: 'Leo', virgo: 'Virgo', libra: 'Libra', scorpio: 'Scorpio',
+                sagittarius: 'Sagittarius', capricorn: 'Capricorn', aquarius: 'Aquarius', pisces: 'Pisces'
+            };
+
+            const s1El = document.getElementById('vibe-sign-1');
+            const s2El = document.getElementById('vibe-sign-2');
+            const btn1El = document.getElementById('vibe-btn-1');
+            const btn2El = document.getElementById('vibe-btn-2');
+            const wrap1El = document.getElementById('vibe-wrap-1');
+            const wrap2El = document.getElementById('vibe-wrap-2');
+            const menu1El = document.getElementById('vibe-menu-1');
+            const menu2El = document.getElementById('vibe-menu-2');
+            const icon1El = document.getElementById('vibe-icon-1');
+            const icon2El = document.getElementById('vibe-icon-2');
+            const label1El = document.getElementById('vibe-label-1');
+            const label2El = document.getElementById('vibe-label-2');
+            const sheetEl = document.getElementById('ym-vibe-sheet');
+            const sheetTitleEl = document.getElementById('ym-vibe-sheet-title');
+            const sheetGridEl = document.getElementById('ym-vibe-sheet-grid');
+            const sheetCloseEl = document.getElementById('ym-vibe-sheet-close');
+            const checkBtn = document.getElementById('vibe-check-btn');
+            const resultBox = document.getElementById('vibe-result');
+            let activeSheetSlot = 1;
+
+            function syncSignUI() {
+                if (!s1El || !s2El) return;
+                const v1 = s1El.value;
+                const v2 = s2El.value;
+                if (icon1El) icon1El.innerHTML = ZODIAC_SVGS[v1] || '';
+                if (icon2El) icon2El.innerHTML = ZODIAC_SVGS[v2] || '';
+                if (label1El) label1El.textContent = ZODIAC_LABELS[v1] || v1;
+                if (label2El) label2El.textContent = ZODIAC_LABELS[v2] || v2;
+                [menu1El, menu2El].forEach((menu, idx) => {
+                    if (!menu) return;
+                    const current = idx === 0 ? v1 : v2;
+                    menu.querySelectorAll('.ym-vibe-option').forEach(opt => {
+                        const isSel = opt.dataset.sign === current;
+                        opt.classList.toggle('active', isSel);
+                        opt.setAttribute('aria-selected', isSel ? 'true' : 'false');
+                    });
+                });
+            }
+
+            function closeDesktopMenus() {
+                [wrap1El, wrap2El].forEach((w, idx) => {
+                    if (w) w.classList.remove('open');
+                    const b = idx === 0 ? btn1El : btn2El;
+                    if (b) b.setAttribute('aria-expanded', 'false');
+                });
+            }
+
+            function closeMobileSheet() {
+                if (!sheetEl) return;
+                sheetEl.classList.remove('open');
+                sheetEl.setAttribute('aria-hidden', 'true');
+                document.body.style.overflow = '';
+            }
+
+            function selectSign(slot, sign) {
+                const target = slot === 1 ? s1El : s2El;
+                if (!target) return;
+                target.value = sign;
+                syncSignUI();
+                closeDesktopMenus();
+                closeMobileSheet();
+                runVibeCheck();
+            }
+
+            function buildMenuOptions(menu, slot) {
+                if (!menu) return;
+                menu.innerHTML = ZODIAC_ORDER.map(sign => `
+                    <button type="button" class="ym-vibe-option" role="option" data-sign="${sign}">
+                        <span class="ym-vibe-option-icon">${ZODIAC_SVGS[sign] || ''}</span>
+                        <span class="ym-vibe-option-name">${ZODIAC_LABELS[sign]}</span>
+                        <span class="ym-vibe-option-el">${ZODIAC_ELEMENTS[sign]}</span>
+                    </button>
+                `).join('');
+                menu.querySelectorAll('.ym-vibe-option').forEach(opt => {
+                    opt.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        selectSign(slot, opt.dataset.sign);
+                    });
+                });
+            }
+
+            function openMobileSheet(slot) {
+                if (!sheetEl || !sheetGridEl) return;
+                activeSheetSlot = slot;
+                const current = (slot === 1 ? s1El : s2El).value;
+                if (sheetTitleEl) {
+                    sheetTitleEl.textContent = slot === 1 ? 'Choose First Sign' : 'Choose Second Sign';
+                }
+                sheetGridEl.innerHTML = ZODIAC_ORDER.map(sign => `
+                    <button type="button" class="ym-vibe-sheet-item ${sign === current ? 'active' : ''}" data-sign="${sign}">
+                        <span class="ym-vibe-option-icon">${ZODIAC_SVGS[sign] || ''}</span>
+                        <span class="ym-vibe-sheet-meta">
+                            <strong>${ZODIAC_LABELS[sign]}</strong>
+                            <small>${ZODIAC_ELEMENTS[sign]}</small>
+                        </span>
+                    </button>
+                `).join('');
+                sheetGridEl.querySelectorAll('.ym-vibe-sheet-item').forEach(item => {
+                    item.addEventListener('click', () => {
+                        selectSign(activeSheetSlot, item.dataset.sign);
+                    });
+                });
+                sheetEl.classList.add('open');
+                sheetEl.setAttribute('aria-hidden', 'false');
+                document.body.style.overflow = 'hidden';
+                const activeItem = sheetGridEl.querySelector('.ym-vibe-sheet-item.active');
+                if (activeItem) {
+                    requestAnimationFrame(() => activeItem.scrollIntoView({ block: 'nearest' }));
+                }
+            }
+
+            function handleTriggerClick(slot, e) {
+                e.stopPropagation();
+                if (window.innerWidth <= 720) {
+                    closeDesktopMenus();
+                    openMobileSheet(slot);
+                    return;
+                }
+                const wrap = slot === 1 ? wrap1El : wrap2El;
+                const btn = slot === 1 ? btn1El : btn2El;
+                const wasOpen = wrap && wrap.classList.contains('open');
+                closeDesktopMenus();
+                if (wrap && !wasOpen) {
+                    wrap.classList.add('open');
+                    if (btn) btn.setAttribute('aria-expanded', 'true');
+                }
+            }
+
+            function runVibeCheck() {
+                if (!s1El || !s2El || !resultBox) return;
+                const s1 = s1El.value;
+                const s2 = s2El.value;
+                syncSignUI();
+                const pairKey = [s1, s2].sort().join('|');
+                const ext = location.pathname.endsWith('.html') ? '.html' : '';
+
+                let data = EXACT_PAIR_STORIES[pairKey];
+                let isExact = Boolean(data);
+                if (!data) {
+                    const elKey = [ZODIAC_ELEMENTS[s1], ZODIAC_ELEMENTS[s2]].sort().join('|');
+                    const base = ELEMENT_FALLBACK[elKey] || ELEMENT_FALLBACK['Air|Fire'];
+                    const metrics = computeAspectMetrics(s1, s2);
+                    data = {
+                        chem: metrics.chem,
+                        travel: metrics.travel,
+                        comm: metrics.comm,
+                        slug: base.slug,
+                        title: base.title,
+                        insight: base.insight
+                    };
+                }
+
+                const overallScore = Math.round((data.chem + data.travel + data.comm) / 3);
+                const n1 = ZODIAC_LABELS[s1] || s1;
+                const n2 = ZODIAC_LABELS[s2] || s2;
+                document.getElementById('vibe-pair-label').innerHTML = `${ZODIAC_SVGS[s1] || ''}<span>${n1}</span><span style="color:#C5B358;">&times;</span>${ZODIAC_SVGS[s2] || ''}<span>${n2}</span>`;
+                document.getElementById('vibe-pct-label').textContent = `${overallScore}%`;
+                document.getElementById('vibe-m-chem').textContent = `${data.chem}%`;
+                document.getElementById('vibe-m-travel').textContent = `${data.travel}%`;
+                document.getElementById('vibe-m-comm').textContent = `${data.comm}%`;
+                document.getElementById('vibe-insight').textContent = data.insight;
+
+                const linkEl = document.getElementById('vibe-story-link');
+                linkEl.href = `/stories/${data.slug}${ext}`;
+                linkEl.innerHTML = `${isExact ? 'Read Your Story' : 'Suggested Story'}: ${data.title} <i class="fas fa-arrow-right"></i>`;
+
+                resultBox.classList.add('open');
+                const fill = document.getElementById('vibe-bar-fill');
+                fill.style.width = '0%';
+                requestAnimationFrame(() => {
+                    fill.style.width = overallScore + '%';
+                });
+            }
+
+            if (checkBtn) {
+                buildMenuOptions(menu1El, 1);
+                buildMenuOptions(menu2El, 2);
+                if (btn1El) btn1El.addEventListener('click', (e) => handleTriggerClick(1, e));
+                if (btn2El) btn2El.addEventListener('click', (e) => handleTriggerClick(2, e));
+                if (sheetCloseEl) sheetCloseEl.addEventListener('click', closeMobileSheet);
+                if (sheetEl) {
+                    sheetEl.addEventListener('click', (e) => {
+                        if (e.target === sheetEl) closeMobileSheet();
+                    });
+                }
+                document.addEventListener('click', closeDesktopMenus);
+                document.addEventListener('keydown', (e) => {
+                    if (e.key === 'Escape') {
+                        closeDesktopMenus();
+                        closeMobileSheet();
+                    }
+                });
+                checkBtn.addEventListener('click', runVibeCheck);
+                s1El.addEventListener('change', runVibeCheck);
+                s2El.addEventListener('change', runVibeCheck);
+                runVibeCheck();
+            }
+
         });
     </script>
+    <div class="ym-vibe-sheet-backdrop" id="ym-vibe-sheet" aria-hidden="true">
+        <div class="ym-vibe-sheet-panel" role="dialog" aria-modal="true" aria-labelledby="ym-vibe-sheet-title">
+            <div class="ym-vibe-sheet-head">
+                <h3 id="ym-vibe-sheet-title">Choose Zodiac Sign</h3>
+                <button type="button" class="ym-vibe-sheet-close" id="ym-vibe-sheet-close" aria-label="Close sign picker">&times;</button>
+            </div>
+            <div class="ym-vibe-sheet-grid" id="ym-vibe-sheet-grid"></div>
+        </div>
+    </div>
 </body>
 </html>

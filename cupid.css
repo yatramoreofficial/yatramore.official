@@ -20,8 +20,8 @@ body.cupid-page.match-grid-active {
         flex-direction: column;
         gap: 1rem;
     }
-    
-    .profile-form-row > div {
+
+    .profile-form-row>div {
         flex: none !important;
         width: 100%;
     }
@@ -379,17 +379,18 @@ body.cupid-page.match-grid-active {
     .mobile-nav-wrapper {
         display: flex !important;
         position: fixed !important;
-        top: 82px !important;
+        top: 85px !important;
         left: 0 !important;
         width: 100% !important;
         justify-content: center !important;
         align-items: center !important;
         gap: 5px !important;
         z-index: 150 !important;
-        pointer-events: none; /* Let clicks pass through empty areas */
+        pointer-events: none;
+        /* Let clicks pass through empty areas */
     }
 
-    .mobile-nav-wrapper > * {
+    .mobile-nav-wrapper>* {
         pointer-events: auto;
     }
 
@@ -2127,7 +2128,7 @@ body.show-footer-override .chat-panel {
     transition: opacity 0.2s;
 }
 
-.aviary-modal-overlay > .glass-card {
+.aviary-modal-overlay>.glass-card {
     margin: auto;
 }
 

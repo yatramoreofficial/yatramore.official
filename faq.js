@@ -213,7 +213,7 @@ document.addEventListener('DOMContentLoaded', () => {
         titleEl.textContent = info.title;
         bodyEl.textContent = info.body;
         openEl.href = href;
-        openEl.textContent = info.cta + ' ↗';
+        openEl.innerHTML = `${info.cta} <svg class="faq-preview-arrow" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="8 7 17 7 17 16"></polyline></svg>`;
         modalBackdrop.classList.add('open');
         modalBackdrop.setAttribute('aria-hidden', 'false');
     }

@@ -527,6 +527,7 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    gap: 7px;
     padding: 0.65rem 1.25rem;
     border-radius: 999px;
     background: var(--brand-brown);
@@ -535,6 +536,14 @@
     font-size: 0.9rem;
     text-decoration: none;
     transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.faq-preview-open .faq-preview-arrow {
+    transition: transform 0.2s ease;
+}
+
+.faq-preview-open:hover .faq-preview-arrow {
+    transform: translate(2px, -2px);
 }
 
 .faq-preview-open:hover {

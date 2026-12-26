@@ -360,13 +360,48 @@ const YatrAmore = {
                 this.initReaderTools();
                 this.initUpNextStory();
                 this.initQuoteCardTool();
+                this.initSubmitStoryCopy();
             });
         } else {
             this.initLineBookmarks();
             this.initReaderTools();
             this.initUpNextStory();
             this.initQuoteCardTool();
+            this.initSubmitStoryCopy();
         }
+    },
+
+    initSubmitStoryCopy() {
+        document.addEventListener('click', (e) => {
+            const btn = e.target.closest('.ym-submit-copy-btn');
+            if (!btn) return;
+            const email = btn.getAttribute('data-copy-email') || 'contact@yatramore.com';
+            const label = btn.querySelector('span');
+            const done = () => {
+                btn.classList.add('copied');
+                if (label) label.textContent = 'Copied!';
+                if (typeof window.showToast === 'function') {
+                    window.showToast('Email copied: contact@yatramore.com', true);
+                }
+                setTimeout(() => {
+                    btn.classList.remove('copied');
+                    if (label) label.textContent = 'Copy Email';
+                }, 2200);
+            };
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(email).then(done).catch(() => {
+                    const ta = document.createElement('textarea');
+                    ta.value = email;
+                    document.body.appendChild(ta);
+                    ta.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(ta);
+                    done();
+                });
+            } else {
+                done();
+            }
+        });
     },
 
     initQuoteCardTool() {
@@ -689,6 +724,29 @@ const YatrAmore = {
 
         renderPick(null);
         postContainer.insertBefore(card, postFooter);
+
+        const submitCard = document.createElement('section');
+        submitCard.className = 'ym-submit-story-card ym-submit-story-card--in-post';
+        submitCard.setAttribute('aria-label', 'Submit Your Story');
+        submitCard.innerHTML = `
+            <div class="ym-submit-story-head">
+                <span class="ym-submit-story-badge"><i class="fas fa-feather-alt"></i> Community Journal</span>
+                <h3>Have a Story to Tell?</h3>
+                <p>Share your travel, culture, or relationship story at <strong>contact@yatramore.com</strong>. Our team reviews every submission before publishing (credited or anonymous, your choice).</p>
+            </div>
+            <div class="ym-submit-story-actions">
+                <a class="ym-submit-btn-primary" href="mailto:contact@yatramore.com?subject=Story%20Submission%20-%20YatrAmore">
+                    <i class="fas fa-paper-plane"></i> Email Your Story
+                </a>
+                <button type="button" class="ym-submit-btn-secondary ym-submit-copy-btn" data-copy-email="contact@yatramore.com">
+                    <i class="fas fa-copy"></i> <span>Copy Email</span>
+                </button>
+                <a class="ym-submit-btn-link" href="/#contact">
+                    Use Contact Form <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        `;
+        postContainer.insertBefore(submitCard, postFooter);
     },
 
     initReaderTools() {
@@ -748,7 +806,15 @@ const YatrAmore = {
 
         function applyReaderState() {
             postBody.style.fontSize = fontSize + 'px';
-            postContainer.style.maxWidth = isWide ? '900px' : '760px';
+            if (window.innerWidth < 768) {
+                postContainer.style.maxWidth = '100%';
+                postContainer.style.paddingLeft = isWide ? '0.6rem' : '';
+                postContainer.style.paddingRight = isWide ? '0.6rem' : '';
+            } else {
+                postContainer.style.maxWidth = isWide ? '900px' : '760px';
+                postContainer.style.paddingLeft = '';
+                postContainer.style.paddingRight = '';
+            }
             widthBtn.classList.toggle('active', isWide);
             if (wrapper) wrapper.classList.toggle('ym-sepia-mode', isSepia);
             sepiaBtn.classList.toggle('active', isSepia);

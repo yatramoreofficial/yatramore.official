@@ -42,6 +42,13 @@
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
+  <!-- Intercultural Couple Game -->
+  <url>
+    <loc>https://yatramore.com/intercultural-couple-game/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
   <!-- Story / Journal -->
   <url>
     <loc>https://yatramore.com/blog</loc>

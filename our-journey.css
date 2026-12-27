@@ -593,14 +593,15 @@
 
     .filter-bar-section {
         top: 65px;
-        padding: 0.85rem 1rem;
+        padding: 0.65rem 0.9rem;
     }
 
     .filter-bar {
-        gap: 0.75rem;
+        flex-wrap: nowrap;
+        gap: 0.55rem;
         justify-content: flex-start;
         overflow-x: auto;
-        padding-bottom: 5px;
+        padding-bottom: 2px;
         -webkit-overflow-scrolling: touch;
         scrollbar-width: none;
         /* hid */
@@ -611,8 +612,8 @@
     }
 
     .filter-btn {
-        font-size: 0.85rem;
-        padding: 0.5rem 1.25rem;
+        font-size: 0.82rem;
+        padding: 0.45rem 0.95rem;
         white-space: nowrap;
         flex-shrink: 0;
     }

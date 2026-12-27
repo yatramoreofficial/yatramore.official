@@ -660,6 +660,7 @@ body:has(.post-layout-wrapper) .post-breadcrumb {
     .blog-search-pill {
         padding: 0.46rem 1rem;
     }
+
     .blog-search-pill input {
         font-size: 0.85rem;
         width: 130px;
@@ -761,14 +762,15 @@ body:has(.post-layout-wrapper) .post-breadcrumb {
 @media (max-width: 480px) {
     .filter-bar-section {
         top: 65px;
-        padding: 0.85rem 1rem;
+        padding: 0.65rem 0.9rem;
     }
 
     .filter-bar {
-        gap: 0.75rem;
+        flex-wrap: nowrap;
+        gap: 0.55rem;
         justify-content: flex-start;
         overflow-x: auto;
-        padding: 0.5rem 0;
+        padding: 0.25rem 0;
         -webkit-overflow-scrolling: touch;
         scrollbar-width: none;
     }
@@ -778,8 +780,8 @@ body:has(.post-layout-wrapper) .post-breadcrumb {
     }
 
     .filter-btn {
-        font-size: 0.85rem;
-        padding: 0.5rem 1.25rem;
+        font-size: 0.82rem;
+        padding: 0.45rem 0.95rem;
         white-space: nowrap;
         flex-shrink: 0;
     }
@@ -957,8 +959,13 @@ body:has(.post-layout-wrapper) .post-breadcrumb {
 }
 
 @keyframes bmPulse {
-    0% { background: rgba(197, 179, 88, 0.28); }
-    100% { background: rgba(197, 179, 88, 0.08); }
+    0% {
+        background: rgba(197, 179, 88, 0.28);
+    }
+
+    100% {
+        background: rgba(197, 179, 88, 0.08);
+    }
 }
 
 .bm-resume-pill {
@@ -1214,14 +1221,16 @@ body.ym-focus-mode .accessibility-container:hover {
     opacity: 1;
 }
 
-body.ym-focus-mode .post-breadcrumb,
+body.ym-focus-mode .post-breadcrumb {
+    opacity: 1;
+}
+
 body.ym-focus-mode .post-byline,
 body.ym-focus-mode .post-footer {
     opacity: 0.25;
     transition: opacity 0.25s ease;
 }
 
-body.ym-focus-mode .post-breadcrumb:hover,
 body.ym-focus-mode .post-byline:hover,
 body.ym-focus-mode .post-footer:hover {
     opacity: 1;
@@ -1238,14 +1247,14 @@ body.ym-focus-mode .post-layout-wrapper {
 }
 
 body.ym-focus-mode .post-container {
-    background: var(--bg-main);
-    padding: 2.5rem 2.25rem;
-    border-radius: 20px;
-    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.22);
+    background: transparent;
+    padding: 0;
+    border-radius: 0;
+    box-shadow: none;
 }
 
 body.ym-focus-mode .post-layout-wrapper.ym-sepia-mode .post-container {
-    background: #FAF3E3;
+    background: transparent;
 }
 
 /* Smart Random "Up Next" Story Card */
@@ -1473,6 +1482,7 @@ body.ym-focus-mode .post-layout-wrapper.ym-sepia-mode .post-container {
 }
 
 @media print {
+
     #navbar,
     footer,
     .post-footer,
@@ -1963,12 +1973,15 @@ body.ym-focus-mode .post-layout-wrapper.ym-sepia-mode .post-container {
         margin: 1.5rem 1.5rem 2.5rem;
         padding: 1.35rem 1.1rem;
     }
+
     .ym-vibe-controls {
         grid-template-columns: 1fr;
     }
+
     .ym-vibe-plus {
         display: none;
     }
+
     .ym-vibe-metrics {
         grid-template-columns: 1fr;
     }
@@ -2087,13 +2100,76 @@ body.ym-focus-mode .post-layout-wrapper.ym-sepia-mode .post-container {
     .ym-submit-story-card {
         padding: 1.35rem 1.15rem;
     }
+
     .ym-submit-story-actions {
         flex-direction: column;
         align-items: stretch;
     }
+
     .ym-submit-btn-primary,
     .ym-submit-btn-secondary,
     .ym-submit-btn-link {
         justify-content: center;
+    }
+}
+
+/* Uniform Small-Screen Scale for Stories / Blog (<= 480px) */
+@media (max-width: 480px) {
+    .blog-hero {
+        padding: 88px 1rem 1.5rem !important;
+    }
+
+    .blog-hero h1 {
+        font-size: 1.75rem !important;
+        line-height: 1.18 !important;
+    }
+
+    .blog-hero p {
+        font-size: 0.92rem !important;
+        line-height: 1.5 !important;
+    }
+
+    .blog-feed {
+        padding-left: 1rem;
+        padding-right: 1rem;
+        gap: 1.25rem;
+        margin-bottom: 3rem;
+    }
+
+    .blog-card {
+        padding: 1.2rem 1.05rem;
+        border-radius: 14px;
+        gap: 0.55rem;
+    }
+
+    .blog-card h2 {
+        font-size: 1.22rem !important;
+        line-height: 1.28 !important;
+    }
+
+    .post-excerpt {
+        font-size: 0.9rem !important;
+        line-height: 1.5 !important;
+    }
+
+    .post-header h1 {
+        font-size: 1.6rem !important;
+        line-height: 1.2 !important;
+    }
+
+    .post-subtitle {
+        font-size: 0.96rem !important;
+        line-height: 1.48 !important;
+    }
+
+    .ym-submit-story-wrap {
+        padding-left: 1rem;
+        padding-right: 1rem;
+        margin-bottom: 2.75rem;
+    }
+
+    .ym-vibe-card {
+        margin-left: 1rem;
+        margin-right: 1rem;
     }
 }

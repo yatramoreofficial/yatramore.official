@@ -4283,14 +4283,15 @@ select.filter-input {
     }
 
     #navbar .nav-right-controls {
-        gap: 6px !important;
+        gap: 8px !important;
         margin-left: auto !important;
         flex-shrink: 0 !important;
         align-items: center !important;
     }
 
     #navbar .nav-icon-link {
-        width: 30px !important;
+        width: auto !important;
+        min-width: 22px !important;
         height: 30px !important;
         margin: 0 !important;
         padding: 0 !important;
@@ -4301,13 +4302,13 @@ select.filter-input {
     }
 
     #navbar .nav-icon-link > div {
-        width: 28px !important;
-        height: 28px !important;
+        width: 26px !important;
+        height: 26px !important;
     }
 
     #navbar .nav-icon-link svg {
-        width: 26px !important;
-        height: 26px !important;
+        width: 24px !important;
+        height: 24px !important;
     }
 
     #navbar .nav-icon-link i {

@@ -32,6 +32,8 @@ Disallow: /package.json
 Disallow: /package-lock.json
 Disallow: /Document/
 Disallow: /document/
+Disallow: /intercultural-couple-game/New/
+Disallow: /intercultural-couple-game/tools/
 Disallow: /*.md
 
 # Block hidden, trial, and security pages

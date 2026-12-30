@@ -3944,3 +3944,8 @@ body {
 :is(.translated-ltr, .translated-rtl) :is(.tt-page, .tt-modal) :is(.tt-btn, .tt-btn-primary, .tt-badge-ribbon, .tt-menu-row-label, .tt-word-chip, .tt-tone-tag, .tt-mind-reader-pill, .tt-streak-pill, .tt-room-line > *, .tt-sheet-item small, .tt-chapter-pill, .tt-sync-pill, .tt-live-pill) { white-space: normal !important; overflow-wrap: break-word; line-height: 1.12; }
 :is(.translated-ltr, .translated-rtl) .tt-page :is(.tt-btn, .tt-badge-ribbon) { text-wrap: balance; padding-left: 0.6rem; padding-right: 0.6rem; }
 :is(.translated-ltr, .translated-rtl) .tt-page :is(.tt-fit-bar, .tt-step-actions, .tt-actions-secondary, .tt-result-cta) .tt-btn { font-size: 1.0625rem; }
+
+/* "We talked" and "Save for later": after the tap it is clear that it worked */
+.tt-page .tt-talk-btn.selected { background: var(--tt-gold-soft); color: var(--tt-espresso); box-shadow: 0 0 0 3px #FFC83D; }
+:root:not([data-theme="dark"]) .tt-page .tt-talk-btn.selected { box-shadow: 0 0 0 3px #1D2140; }
+.tt-page .tt-talk-btn.selected::before { content: "\2713"; font-weight: 800; }

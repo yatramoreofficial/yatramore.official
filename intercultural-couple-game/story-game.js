@@ -2140,12 +2140,19 @@
         syncTalkBtns();
 
         talkedBtn.addEventListener('click', () => {
-            state.talks[node.id] = 'talked';
+            // A second tap takes it back
+            if (state.talks[node.id] === 'talked') delete state.talks[node.id];
+            else state.talks[node.id] = 'talked';
             persist();
             syncTalkBtns();
         });
         laterBtn.addEventListener('click', () => {
-            state.talks[node.id] = 'later';
+            if (state.talks[node.id] === 'later') {
+                delete state.talks[node.id];
+            } else {
+                state.talks[node.id] = 'later';
+                showToast('Saved! You will see it at the end.');
+            }
             persist();
             syncTalkBtns();
         });

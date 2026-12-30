@@ -20,6 +20,7 @@
     const MIN_ART = [150, 124, 100, 82, 62, 0];
     let current = null; // { card, kind, at, count }
     let queued = 0;
+    let lastFit = '';
 
     const shown = (e) => Boolean(e && !e.hidden && e.getClientRects().length);
     const outer = (e) => {
@@ -45,12 +46,14 @@
         return 'other';
     }
 
+    // Our own buttons are written once and then only shown or hidden. Writing them again after every change
+    // would start an endless race with Google Translate (English, Italian, English, ...)
     function clean(card) {
-        card.querySelectorAll('.tt-fit-bar').forEach((b) => b.remove());
-        card.querySelectorAll('.tt-off, .tt-page-first').forEach((e) => e.classList.remove('tt-off', 'tt-page-first'));
+        card.querySelectorAll('.tt-off, .tt-page-first').forEach((e) => {
+            if (!e.closest('.tt-fit-bar')) e.classList.remove('tt-off', 'tt-page-first');
+        });
+        card.querySelectorAll('.tt-fit-bar, .tt-fit-alt').forEach((e) => e.classList.add('tt-off'));
         card.style.minHeight = '';
-        const next = card.querySelector('[data-fit-label]');
-        if (next) { next.textContent = next.dataset.fitLabel; delete next.dataset.fitLabel; }
         delete card.dataset.pages;
     }
 
@@ -112,53 +115,73 @@
         if (target) { target.tabIndex = -1; target.focus({ preventScroll: true }); }
     }
 
+    function makeBar(card) {
+        const bar = make('div', 'tt-fit-bar tt-off');
+        const button = (name, text, cls, onClick) => {
+            const b = make('button', `tt-btn ${cls} tt-off`, text);
+            b.type = 'button';
+            b.dataset.bar = name;
+            b.addEventListener('click', onClick);
+            bar.appendChild(b);
+        };
+        const go = (step) => () => goTo(current.at + step);
+        button('back', 'Back', 'tt-btn-outline tt-fit-back', go(-1));
+        const dots = make('span', 'tt-fit-dots tt-off');
+        dots.dataset.bar = 'dots';
+        dots.setAttribute('role', 'img');
+        bar.appendChild(dots);
+        button('next', 'Next', 'tt-btn-primary', go(1));
+        button('choose', 'Choose your answer', 'tt-btn-primary', go(1));
+        button('again', 'Read the story again', 'tt-btn-outline tt-fit-small', () => goTo(0));
+        const details = () => {
+            const toggle = card.querySelector('.tt-details-toggle');
+            if (toggle) toggle.click();
+            requestAnimationFrame(() => {
+                const again = card.querySelector('.tt-fit-details:not(.tt-off)');
+                if (again) again.focus({ preventScroll: true });
+            });
+        };
+        button('open', 'See the details', 'tt-btn-outline tt-fit-details', details);
+        button('close', 'Close the details', 'tt-btn-outline tt-fit-details', details);
+        card.appendChild(bar);
+        return bar;
+    }
+
     function addBar(card, kind, at, count) {
         if (kind === 'form') {
             const next = card.querySelector('#tt-step-next-btn');
-            if (next && at < count - 1) {
-                next.dataset.fitLabel = next.textContent;
-                next.textContent = 'Next: Your partner';
+            if (!next) return;
+            let alt = next.querySelector('.tt-fit-alt');
+            if (!alt) {
+                const main = make('span', 'tt-fit-main');
+                main.append(...next.childNodes);
+                alt = make('span', 'tt-fit-alt', 'Next: Your partner');
+                next.append(main, alt);
             }
+            alt.classList.toggle('tt-off', at >= count - 1);
+            next.querySelector('.tt-fit-main').classList.toggle('tt-off', at < count - 1);
             return;
         }
-        const bar = make('div', 'tt-fit-bar');
-        const button = (text, cls, to) => {
-            const b = make('button', `tt-btn ${cls}`, text);
-            b.type = 'button';
-            b.addEventListener('click', () => goTo(to));
-            bar.appendChild(b);
-        };
+        const bar = card.querySelector(':scope > .tt-fit-bar') || makeBar(card);
+        if (card.lastElementChild !== bar) card.appendChild(bar);
+        const show = [];
         if (kind === 'play') {
-            if (at < count - 2) button('Next', 'tt-btn-primary', at + 1);
-            else if (at === count - 2) button('Choose your answer', 'tt-btn-primary', at + 1);
-            else button('Read the story again', 'tt-btn-outline tt-fit-small', 0);
+            show.push(at < count - 2 ? 'next' : (at === count - 2 ? 'choose' : 'again'));
         } else {
-            if (at > 0) button('Back', 'tt-btn-outline', at - 1);
-            const dots = make('span', 'tt-fit-dots');
-            dots.setAttribute('role', 'img');
-            dots.setAttribute('aria-label', `Page ${at + 1} of ${count}`);
-            const last = card.querySelector('.tt-thumb-footer:not(.tt-off)');
-            if (last) bar.classList.add('tt-fit-after');
-            for (let i = 0; i < count; i++) dots.appendChild(make('i', i === at ? 'on' : ''));
-            bar.appendChild(dots);
-            if (at < count - 1) button('Next', 'tt-btn-primary', at + 1);
+            if (at > 0) show.push('back');
+            show.push('dots');
+            if (at < count - 1) show.push('next');
             const details = kind === 'ending' && at === count - 1 && card.querySelector('.tt-details-toggle');
-            if (details) {
-                const open = details.getAttribute('aria-expanded') === 'true';
-                const b = make('button', 'tt-btn tt-btn-outline tt-fit-details', open ? 'Close the details' : 'See the details');
-                b.type = 'button';
-                b.setAttribute('aria-expanded', String(open));
-                b.addEventListener('click', () => {
-                    details.click();
-                    requestAnimationFrame(() => {
-                        const again = card.querySelector('.tt-fit-details');
-                        if (again) again.focus({ preventScroll: true });
-                    });
-                });
-                bar.appendChild(b);
-            }
+            if (details) show.push(details.getAttribute('aria-expanded') === 'true' ? 'close' : 'open');
+            const dots = bar.querySelector('.tt-fit-dots');
+            dots.setAttribute('aria-label', `Page ${at + 1} of ${count}`);
+            while (dots.children.length > count) dots.lastElementChild.remove();
+            while (dots.children.length < count) dots.appendChild(make('i'));
+            Array.from(dots.children).forEach((d, i) => d.classList.toggle('on', i === at));
         }
-        card.appendChild(bar);
+        bar.classList.toggle('tt-fit-after', kind !== 'play' && Boolean(card.querySelector('.tt-thumb-footer:not(.tt-off)')));
+        Array.from(bar.children).forEach((e) => e.classList.toggle('tt-off', !show.includes(e.dataset.bar)));
+        bar.classList.remove('tt-off');
     }
 
     function fit() {
@@ -166,8 +189,21 @@
         const card = stage.querySelector('.tt-card');
         if (!card) return;
         watch.disconnect();
+        const moving = movements(card);
         try { arrange(card); } catch (e) { clean(card); page.removeAttribute('data-fit'); page.style.removeProperty('--tt-art-h'); }
+        // Measuring hides parts for a moment, which would start their animation again: go on where it was
+        movements(card).forEach((now) => {
+            const was = moving.find((m) => m.target === now.target && m.name === now.name);
+            if (was && was.time !== null) now.animation.currentTime = was.time;
+        });
+        lastFit = `${window.innerWidth}x${window.innerHeight}`;
         observe();
+    }
+
+    function movements(card) {
+        if (!card.getAnimations) return [];
+        return card.getAnimations({ subtree: true }).filter((a) => a.animationName && a.effect).map((a) => (
+            { animation: a, target: a.effect.target, name: `${a.animationName}${a.effect.pseudoElement || ''}`, time: a.currentTime }));
     }
 
     function arrange(card) {
@@ -338,7 +374,11 @@
         clearTimeout(timer);
         timer = setTimeout(ask, 120);
     });
-    document.addEventListener('focusout', () => { clearTimeout(timer); timer = setTimeout(ask, 350); });
+    // The keyboard closed: only measure again when the screen really has another size
+    document.addEventListener('focusout', () => {
+        clearTimeout(timer);
+        timer = setTimeout(() => { if (lastFit !== `${window.innerWidth}x${window.innerHeight}`) ask(); }, 350);
+    });
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(ask);
     window.addEventListener('load', ask);
     page.classList.add('tt-fit');

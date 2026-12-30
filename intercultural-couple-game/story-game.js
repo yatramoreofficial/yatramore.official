@@ -1389,7 +1389,7 @@
 
             const card = el('article', 'tt-card tt-setup-card');
             card.appendChild(el('span', 'tt-eyebrow', 'Interactive Couple Story • YatrAmore'));
-            card.appendChild(el('h1', 'tt-title', 'Two Tables, One Home'));
+            card.appendChild(el('h1', 'tt-title notranslate', 'Two Tables, One Home'));
             card.appendChild(el('p', 'tt-subtitle', 'Funny and honest questions for couples from two cultures.'));
 
             const stepHead = el('div', 'tt-step-head');
@@ -2400,11 +2400,11 @@
                 const rev = el('div', 'tt-reveal-grid');
                 const cA = el('div', `tt-reveal-card ${rn.aligned ? 'match' : ''}`);
                 cA.appendChild(faceEl('a', rn.aligned ? 'happy' : 'wow'));
-        cA.appendChild(el('small', '', state.cast.a.name));
+        cA.appendChild(el('small', 'notranslate', state.cast.a.name));
                 cA.appendChild(richEl('div', '', interpolate(choiceTextFor(node, rn.pickA), 'a')));
                 const cB = el('div', `tt-reveal-card ${rn.aligned ? 'match' : ''}`);
                 cB.appendChild(faceEl('b', rn.aligned ? 'happy' : 'wow'));
-        cB.appendChild(el('small', '', state.cast.b.name));
+        cB.appendChild(el('small', 'notranslate', state.cast.b.name));
                 cB.appendChild(richEl('div', '', interpolate(choiceTextFor(node, rn.pickB), 'b')));
                 rev.appendChild(cA);
                 rev.appendChild(cB);
@@ -3669,11 +3669,11 @@
         const rev = el('div', 'tt-reveal-grid');
         const cA = el('div', `tt-reveal-card ${aligned ? 'match' : ''}`);
         cA.appendChild(faceEl('a', aligned ? 'happy' : 'wow'));
-        cA.appendChild(el('small', '', state.cast.a.name));
+        cA.appendChild(el('small', 'notranslate', state.cast.a.name));
         cA.appendChild(richEl('div', '', interpolate(choiceTextFor(node, pickA), 'a')));
         const cB = el('div', `tt-reveal-card ${aligned ? 'match' : ''}`);
         cB.appendChild(faceEl('b', aligned ? 'happy' : 'wow'));
-        cB.appendChild(el('small', '', state.cast.b.name));
+        cB.appendChild(el('small', 'notranslate', state.cast.b.name));
         cB.appendChild(richEl('div', '', interpolate(choiceTextFor(node, pickB), 'b')));
         rev.appendChild(cA);
         rev.appendChild(cB);
@@ -3911,11 +3911,11 @@
             const rev = el('div', 'tt-reveal-grid');
             const cA = el('div', `tt-reveal-card ${aligned ? 'match' : ''}`);
             cA.appendChild(faceEl('a', aligned ? 'happy' : 'wow'));
-        cA.appendChild(el('small', '', state.cast.a.name));
+        cA.appendChild(el('small', 'notranslate', state.cast.a.name));
             cA.appendChild(richEl('div', '', interpolate(choiceTextFor(node, state.couch.pickA), 'a')));
             const cB = el('div', `tt-reveal-card ${aligned ? 'match' : ''}`);
             cB.appendChild(faceEl('b', aligned ? 'happy' : 'wow'));
-        cB.appendChild(el('small', '', state.cast.b.name));
+        cB.appendChild(el('small', 'notranslate', state.cast.b.name));
             cB.appendChild(richEl('div', '', interpolate(choiceTextFor(node, state.couch.pickB), 'b')));
             rev.appendChild(cA);
             rev.appendChild(cB);
@@ -5368,7 +5368,7 @@
         if (b.matches('.tt-choice-btn, .tt-chat-draft-btn, .tt-predict-btn')) {
             if (!justHandedOver()) sound('choose');
         } else if (b.matches('.tt-look-arrow, .tt-look-thumb, .tt-look-dot')) sound('face');
-        else if (b.matches('.tt-step-back, .tt-modal-close, .tt-insta-back') || b.textContent.trim() === 'Back') sound('back');
+        else if (b.matches('.tt-step-back, .tt-modal-close, .tt-insta-back, .tt-fit-back') || b.textContent.trim() === 'Back') sound('back');
         else sound('tap');
     }, true);
     // The line between two answers: a small tick for every new area
@@ -5511,7 +5511,7 @@
             if (btns[idx]) btns[idx].click();
         } else if (e.key === 'Enter') {
             const cont = Array.from(stage.querySelectorAll('button.tt-btn-primary:not(:disabled)'))
-                .find(b => /Continue/i.test(b.textContent || ''));
+                .find(b => /Continue/i.test(b.textContent || '') || b.closest('.tt-thumb-footer'));
             if (cont) {
                 e.preventDefault();
                 cont.click();
@@ -5677,13 +5677,13 @@
                 const rev = el('div', 'tt-reveal-grid');
                 const cA = el('div', `tt-reveal-card ${same ? 'match' : ''}`);
                 cA.appendChild(faceEl('a', same ? 'happy' : 'wow'));
-                cA.appendChild(el('small', '', daily.nameA));
+                cA.appendChild(el('small', 'notranslate', daily.nameA));
                 withDailyState(daily.nameA, daily.nameB, () => {
                     cA.appendChild(richEl('div', '', interpolate(choiceTextFor(node, daily.a), 'a')));
                 });
                 const cB = el('div', `tt-reveal-card ${same ? 'match' : ''}`);
                 cB.appendChild(faceEl('b', same ? 'happy' : 'wow'));
-                cB.appendChild(el('small', '', daily.nameB));
+                cB.appendChild(el('small', 'notranslate', daily.nameB));
                 withDailyState(daily.nameA, daily.nameB, () => {
                     cB.appendChild(richEl('div', '', interpolate(choiceTextFor(node, daily.b), 'b')));
                 });

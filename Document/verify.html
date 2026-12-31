@@ -280,20 +280,100 @@
             margin-top: 10px;
             display: none;
         }
+
+        /* ===== Finishing: the answer first, then the details, readable colours ===== */
+        .brand { margin-bottom: 2px; }
+        .subtitle { font-size: 14px; text-transform: none; letter-spacing: 0; color: var(--text-muted); font-weight: 400; margin-bottom: 20px; }
+        .result-card { margin-top: 0; }
+        .result-card h2 { display: flex; margin-bottom: 0; font-size: 22px; line-height: 1.2; }
+        .status-icon-svg { width: 34px; height: 34px; filter: none; }
+        .result-card.invalid .status-icon-svg { filter: none; }
+        .result-text { font-size: 15px; line-height: 1.55; color: var(--text-main); margin-top: 12px; }
+        .result-text a, .no-id a, .error-text a { color: var(--brand); font-weight: 600; }
+        .details { margin-top: 16px; border-top: 1px solid var(--divider); }
+        .detail {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 16px;
+            margin: 0;
+            padding: 12px 0;
+            border-radius: 0;
+            background: none;
+            border-bottom: 1px solid var(--divider);
+            text-align: right;
+            font-size: 15px;
+        }
+        .detail b { font-size: 14px; text-transform: none; letter-spacing: 0; font-weight: 400; color: var(--text-muted); margin: 0; flex-shrink: 0; }
+        .detail span, .detail code { font-weight: 600; overflow-wrap: anywhere; }
+        .detail code { font-family: inherit; font-size: 14px; letter-spacing: 0.2px; }
+        .status-badge { font-size: 13px; text-transform: none; letter-spacing: 0; margin: 0; padding: 3px 13px; }
+        .check-tip { font-size: 14px; line-height: 1.5; color: var(--text-main); margin-top: 14px; }
+        .no-id, .error-text { font-size: 15px; line-height: 1.55; margin: 0 0 16px; color: var(--text-main); }
+
+        .id-form { display: flex; gap: 8px; margin-top: 16px; text-align: left; flex-wrap: wrap; }
+        .id-form label { width: 100%; font-size: 14px; color: var(--text-muted); }
+        .id-form input {
+            flex: 1 1 190px;
+            min-width: 0;
+            padding: 12px 14px;
+            font: inherit;
+            font-size: 16px;
+            color: var(--text-main);
+            background: var(--detail-bg);
+            border: 1px solid var(--text-muted);
+            border-radius: 12px;
+        }
+        .id-form input::placeholder { color: var(--text-muted); opacity: 0.75; }
+        .btn {
+            padding: 12px 22px;
+            min-height: 46px;
+            font: inherit;
+            font-weight: 600;
+            color: #ffffff;
+            background: #6B4226;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+        }
+        .btn:hover { background: #7d4f2f; }
+        .id-form .btn { flex: 1 0 auto; }
+        a:focus-visible, .btn:focus-visible, .id-form input:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+
+        .file-check { margin-top: 16px; padding: 18px; border: 1px solid var(--divider); border-radius: 16px; }
+        .file-check h3 { font-size: 17px; line-height: 1.3; }
+        .file-check p { font-size: 14px; line-height: 1.5; color: var(--text-muted); margin: 6px 0 14px; }
+        .file-check.over { border-color: var(--gold); background: var(--detail-bg); }
+        .file-input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+        .file-btn { display: inline-flex; align-items: center; justify-content: center; }
+        .file-input:focus-visible + .file-btn { outline: 3px solid var(--gold); outline-offset: 2px; }
+        .file-result { margin-top: 14px; padding: 13px 15px; border-radius: 12px; text-align: left; font-size: 14px; line-height: 1.5; border: 1px solid; }
+        .file-result strong { display: block; font-size: 16px; margin-bottom: 2px; }
+        .file-result.ok { background: var(--verified-bg); border-color: var(--verified-border); }
+        .file-result.ok strong { color: var(--verified-title); }
+        .file-result.bad { background: var(--invalid-bg); border-color: var(--invalid-border); }
+        .file-result.bad strong { color: var(--invalid-title); }
+        .file-result.info { background: var(--detail-bg); border-color: var(--divider); }
+
+        .footer { font-size: 13px; text-transform: none; letter-spacing: 0; color: var(--text-muted); gap: 6px; margin-top: 22px; }
+        .footer a { font-size: 14px; }
+        @media (prefers-reduced-motion: reduce) {
+            .container, .tick-path { animation: none; stroke-dashoffset: 0; }
+        }
     </style>
 
     <meta name="google-adsense-account" content="ca-pub-6715930730875600">
 </head>
 <body>
-    <div class="container">
+    <main class="container" aria-live="polite">
         <img src="./yatramore_logo_circular.png" alt="YatrAmore" class="brand-logo">
         <div class="brand">YatrAmore</div>
-        <div class="subtitle">Document Authentication Portal</div>
+        <div class="subtitle">Letter verification</div>
 
         <!-- loa -->
         <div id="loading">
             <div class="loader"></div>
-            <p class="loading-text">Verifying document authenticity...</p>
+            <p class="loading-text">Checking this letter...</p>
         </div>
 
         <!-- ver -->
@@ -310,17 +390,30 @@
                     <circle cx="18" cy="18" r="15" stroke="rgba(255,255,255,0.28)" stroke-width="1.5"/>
                     <path class="tick-path" d="M11 18.5L15.8 23.2L25.5 13.2" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
                 </svg>
-                <span id="v-heading-text">Document Authentic</span>
+                <span id="v-heading-text">This letter is registered</span>
             </h2>
-            <hr class="divider">
-            <div class="detail"><b>Document ID</b><code id="v-id"></code></div>
-            <div class="detail"><b>Issued To</b><span id="v-recipient"></span></div>
-            <div class="detail"><b>Issue Date</b><span id="v-date"></span></div>
-            <div class="detail"><b>Status</b><span id="v-status" class="status-badge active">Active</span></div>
-            <p id="v-revoked-help" style="display: none; font-size: 13px; color: var(--invalid-title); margin-top: 12px; line-height: 1.5;">
-                This document is no longer active. Questions? Contact <a href="mailto:contact@yatramore.com" style="color: inherit; font-weight: 700; text-decoration: underline;">contact@yatramore.com</a>
+            <div class="details">
+                <div class="detail"><b>Issued to</b><span id="v-recipient"></span></div>
+                <div class="detail"><b>Date</b><span id="v-date"></span></div>
+                <div class="detail" id="row-subject" style="display: none;"><b>Subject</b><span id="v-subject"></span></div>
+                <div class="detail" id="row-pages" style="display: none;"><b>Pages</b><span id="v-pages"></span></div>
+                <div class="detail"><b>ID</b><code id="v-id"></code></div>
+                <div class="detail"><b>Status</b><span id="v-status" class="status-badge active">Active</span></div>
+            </div>
+            <p id="v-tip" class="check-tip">Check that the name, date and ID are the same as on your letter.</p>
+            <p id="v-revoked-help" class="result-text" style="display: none;">
+                YatrAmore has cancelled this letter, so it is no longer valid. Questions? Write to <a href="mailto:contact@yatramore.com">contact@yatramore.com</a>
             </p>
         </div>
+
+        <!-- Fingerprint: is this PDF file the original one? -->
+        <section id="file-check" class="file-check" style="display: none;">
+            <h3>Did you get it as a PDF file?</h3>
+            <p>Check that nobody changed the file. It stays on your device and is not uploaded.</p>
+            <input type="file" id="pdf-file" accept="application/pdf,.pdf" class="file-input">
+            <label for="pdf-file" class="btn file-btn" id="file-btn">Choose the PDF</label>
+            <div id="file-result" class="file-result" role="status" style="display: none;"></div>
+        </section>
 
         <!-- inv -->
         <div id="invalid" class="result-card invalid">
@@ -330,39 +423,119 @@
                     <circle cx="18" cy="18" r="15" stroke="rgba(255,255,255,0.25)" stroke-width="1.5"/>
                     <path d="M13 13L23 23M23 13L13 23" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round"/>
                 </svg>
-                <span>Invalid Document</span>
+                <span>Letter not found</span>
             </h2>
-            <hr class="divider">
-            <p style="font-size: 14px; color: var(--invalid-title); line-height: 1.6;">
-                This Document ID is not recognized in our official registry or has been revoked.<br><br>
-                Questions? Contact <a href="mailto:contact@yatramore.com" style="color: inherit; font-weight: 700; text-decoration: underline;">contact@yatramore.com</a>
+            <p class="result-text">
+                <strong id="i-id"></strong> is not in the YatrAmore registry. If you typed the ID, check it and try again. If you scanned a QR code, the letter may be false or not registered yet.
             </p>
+            <p class="result-text">Questions? Write to <a href="mailto:contact@yatramore.com">contact@yatramore.com</a></p>
         </div>
 
         <!-- no- -->
         <div id="no-id" style="display: none;">
-            <p class="no-id">⚠️ No Document ID provided.<br><br>Please scan an original YatrAmore document QR code to verify its authenticity.</p>
+            <p class="no-id">Scan the QR code on your YatrAmore letter, or type the ID printed next to it.</p>
         </div>
 
         <!-- err -->
-        <p id="error" class="error-text">Unable to connect to registry. Please try again or contact <a href="mailto:contact@yatramore.com" style="color: inherit; font-weight: 700; text-decoration: underline;">contact@yatramore.com</a>.</p>
+        <div id="error" style="display: none;">
+            <p class="error-text" style="display: block;">We could not check the letter now. This does not mean it is false. Please check your internet and try again.</p>
+            <button type="button" class="btn" onclick="location.reload()">Try again</button>
+        </div>
+
+        <!-- Type an ID by hand -->
+        <div id="type-id" style="display: none;">
+            <form class="id-form" method="get" action="">
+                <label for="typed-id">Document ID</label>
+                <input id="typed-id" name="id" placeholder="YA-20261231-..." autocomplete="off" autocapitalize="characters" spellcheck="false" required>
+                <button type="submit" class="btn">Verify</button>
+            </form>
+        </div>
 
         <div class="footer">
-            <span>&copy; YatrAmore Official Registry</span>
-            <a href="https://www.yatramore.com" target="_blank" rel="noopener noreferrer">Visit yatramore.com &rarr;</a>
+            <span>&copy; YatrAmore official registry</span>
+            <a href="https://www.yatramore.com" target="_blank" rel="noopener noreferrer">Visit yatramore.com</a>
         </div>
-    </div>
+    </main>
 
     <script>
         // This function is called automatically when Google returns the data.
         // The phone NEVER navigates to script.google.com — data arrives silently.
+        // Subject, number of pages and the PDF check (only for letters that have them)
+        function showExtras(data) {
+            var same = ['name', 'date'];
+            if (data.subject) {
+                document.getElementById('v-subject').textContent = data.subject;
+                document.getElementById('row-subject').style.display = '';
+                same.push('subject');
+            }
+            if (data.pages) {
+                document.getElementById('v-pages').textContent = data.pages;
+                document.getElementById('row-pages').style.display = '';
+                same.push('number of pages');
+            }
+            same.push('ID');
+            document.getElementById('v-tip').textContent = 'Check that the ' + same.slice(0, -1).join(', ') + ' and ' + same[same.length - 1] + ' are the same as on your letter.';
+
+            var codes = data.fingerprints || [];
+            if (!codes.length || !window.crypto || !crypto.subtle) return;
+            var box = document.getElementById('file-check');
+            var input = document.getElementById('pdf-file');
+            box.style.display = 'block';
+            input.addEventListener('change', function() {
+                if (input.files[0]) checkFile(input.files[0], codes);
+                input.value = '';
+            });
+            // On a computer the PDF can also be dropped here
+            ['dragover', 'dragleave', 'drop'].forEach(function(type) {
+                document.addEventListener(type, function(e) {
+                    e.preventDefault();
+                    box.classList.toggle('over', type === 'dragover');
+                    if (type === 'drop' && e.dataTransfer.files[0]) checkFile(e.dataTransfer.files[0], codes);
+                });
+            });
+        }
+
+        function showFileResult(kind, title, text) {
+            var el = document.getElementById('file-result');
+            el.className = 'file-result ' + kind;
+            el.textContent = '';
+            el.appendChild(document.createElement('strong')).textContent = title;
+            el.appendChild(document.createTextNode(text));
+            el.style.display = 'block';
+            document.getElementById('file-btn').textContent = 'Choose another PDF';
+        }
+
+        async function checkFile(file, codes) {
+            try {
+                var bytes = await file.arrayBuffer();
+                var start = String.fromCharCode.apply(null, new Uint8Array(bytes.slice(0, 1024)));
+                if (start.indexOf('%PDF') === -1) {
+                    showFileResult('info', 'This is not a PDF', 'Please choose the PDF file you received. A photo or a screenshot cannot be checked.');
+                    return;
+                }
+                var hash = new Uint8Array(await crypto.subtle.digest('SHA-256', bytes));
+                var code = Array.from(hash).map(function(b) { return b.toString(16).padStart(2, '0'); }).join('');
+                if (codes.indexOf(code) !== -1) {
+                    showFileResult('ok', 'Original file', 'This is exactly the PDF that YatrAmore made. Nothing was changed.');
+                } else {
+                    showFileResult('bad', 'Not the original file', 'This PDF is different from the one YatrAmore made. Someone may have changed it, or an app saved it again. Ask contact@yatramore.com for the original.');
+                }
+            } catch (e) {
+                showFileResult('info', 'We could not open this file', 'Please try again.');
+            }
+        }
+
+        var answered = false;
         function handleResponse(data) {
+            answered = true;
+            document.getElementById('error').style.display = 'none';
             document.getElementById('loading').style.display = 'none';
 
             if (data.status === "VERIFIED" && data.docStatus === "Active") {
                 document.getElementById('v-id').textContent = data.docId;
                 document.getElementById('v-recipient').textContent = data.recipient || "—";
                 document.getElementById('v-date').textContent = data.date || "—";
+                showExtras(data);
                 document.getElementById('verified').style.display = 'block';
             } else if (data.status === "VERIFIED" && data.docStatus !== "Active") {
                 document.getElementById('v-id').textContent = data.docId;
@@ -371,21 +544,27 @@
                 document.getElementById('v-status').textContent = data.docStatus;
                 document.getElementById('v-status').className = 'status-badge revoked';
                 document.getElementById('v-icon-ok').innerHTML = '<circle cx="18" cy="18" r="16" fill="#DC2626"/><circle cx="18" cy="18" r="15" stroke="rgba(255,255,255,0.25)" stroke-width="1.5"/><path d="M18 11V19.5M18 24.5H18.01" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>';
-                document.getElementById('v-heading-text').textContent = 'Document ' + data.docStatus;
+                document.getElementById('v-heading-text').textContent = 'This letter was ' + String(data.docStatus).toLowerCase();
+                document.getElementById('v-tip').style.display = 'none';
                 document.getElementById('v-revoked-help').style.display = 'block';
                 document.getElementById('verified').className = 'result-card invalid';
                 document.getElementById('verified').style.display = 'block';
             } else {
+                document.getElementById('i-id').textContent = data.docId || 'This ID';
+                document.getElementById('type-id').style.display = 'block';
                 document.getElementById('invalid').style.display = 'block';
             }
         }
 
         (function() {
             var id = new URLSearchParams(window.location.search).get('id');
+            // Typed by hand: small letters and spaces are fine
+            id = (id || '').trim().toUpperCase();
 
             if (!id) {
                 document.getElementById('loading').style.display = 'none';
                 document.getElementById('no-id').style.display = 'block';
+                document.getElementById('type-id').style.display = 'block';
                 return;
             }
 
@@ -396,18 +575,16 @@
             var script = document.createElement('script');
             script.src = gasUrl + "?id=" + encodeURIComponent(id) + "&callback=handleResponse";
 
-            // If the script fails to load after 8 seconds, show error
-            var timeout = setTimeout(function() {
+            function showError() {
+                if (answered) return;
                 document.getElementById('loading').style.display = 'none';
                 document.getElementById('error').style.display = 'block';
-            }, 8000);
+            }
 
-            script.onload = function() { clearTimeout(timeout); };
-            script.onerror = function() {
-                clearTimeout(timeout);
-                document.getElementById('loading').style.display = 'none';
-                document.getElementById('error').style.display = 'block';
-            };
+            // Google can be slow on the first scan. A late answer still replaces the error.
+            var timeout = setTimeout(showError, 15000);
+            script.onload = function() { clearTimeout(timeout); showError(); };
+            script.onerror = function() { clearTimeout(timeout); showError(); };
 
             document.body.appendChild(script);
         })();

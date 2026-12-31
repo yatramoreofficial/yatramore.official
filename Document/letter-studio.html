@@ -875,8 +875,8 @@
         }
 
         .lh-qr-img {
-            width: 78px;
-            height: 78px;
+            width: 100px;
+            height: 100px;
             flex-shrink: 0;
         }
 
@@ -939,6 +939,211 @@
 
         .badge-active { color: #58d68d; font-weight: 600; }
         .badge-revoked { color: #ff7b88; font-weight: 600; }
+
+        /* ===== Editor comfort: the writing area looks like the real letter ===== */
+        .rte-editor.input {
+            background: #FDFBF7;
+            color: #2D1A10;
+            caret-color: #6B4226;
+            font-family: Georgia, 'Times New Roman', serif;
+            padding: 16px 18px;
+        }
+        .rte-editor:empty::before { content: none; }
+        .rte-editor.is-empty::before {
+            content: attr(data-placeholder);
+            position: absolute;
+            left: 19px;
+            right: 19px;
+            color: #8d7f73;
+            pointer-events: none;
+        }
+        .rte-editor blockquote { margin: 6px 0 10px 24px; }
+        .rte-editor li { margin-bottom: 3px; }
+        .rte-editor th, .rte-editor td { border-color: rgba(158, 134, 40, 0.55); vertical-align: top; }
+        .rte-editor th { background: #F6EFE3; color: #6B4226; }
+
+        .rte-btn { min-width: 30px; min-height: 30px; }
+        .rte-btn.active { background: rgba(197, 179, 88, 0.3); border-color: var(--gold); color: #fff; }
+        .rte-btn:disabled { opacity: 0.35; cursor: default; }
+        .rte-btn:focus-visible, .rte-menu button:focus-visible, .rte-table-actions button:focus-visible, .btn:focus-visible {
+            outline: 2px solid var(--gold);
+            outline-offset: 1px;
+        }
+        .rte-menu-title {
+            padding: 4px 10px;
+            font-size: 11px;
+            color: var(--gold);
+            font-weight: 600;
+        }
+        .rte-table-actions { gap: 6px; padding: 6px 8px; font-size: 12px; }
+        .rte-table-actions .tbl-grp { gap: 4px; }
+        .rte-table-actions button { min-width: 28px; min-height: 28px; font-size: 13px; }
+        .field-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+        .id-row { grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); }
+        #doc-id, #doc-date { font-size: 13px; padding-left: 10px; padding-right: 6px; }
+        .editor-card, .preview-pane { min-width: 0; }
+
+        @media (max-width: 1080px) {
+            .workspace { grid-template-columns: minmax(0, 1fr); }
+        }
+        @media (max-width: 600px) {
+            .workspace { padding: 12px; }
+            .editor-card { padding: 16px 14px; }
+            .registry-card { width: calc(100% - 24px); padding: 16px 14px; }
+            .topbar { padding: 10px 14px; position: static; }
+            .id-row, .field-row { grid-template-columns: minmax(0, 1fr); }
+            /* 16px stops the iPhone from zooming in when you tap a field */
+            .input, #doc-id, #doc-date, .rte-table-popover input { font-size: 16px !important; }
+            .rte-editor.input { font-size: 16px !important; }
+            .rte-btn { min-width: 40px; min-height: 40px; font-size: 14px; }
+            .rte-sep { display: none; }
+            .rte-menu { max-height: 320px; overflow-y: auto; }
+            .rte-menu button { min-height: 40px; font-size: 14px; flex-shrink: 0; }
+            .rte-color-ball { width: 32px !important; height: 32px !important; min-height: 0 !important; }
+            .rte-table-actions button { min-width: 38px; min-height: 38px; }
+            .rte-table-actions .tbl-grp { border-right: none; }
+        }
+
+        .rte-menu button[aria-checked="true"] { color: var(--gold); font-weight: 700; }
+        .rte-menu button[aria-checked="true"]::after { content: "\2713"; float: right; margin-left: 14px; }
+        .rte-menu .rte-color-ball[aria-checked="true"]::after { content: none; }
+        .rte-menu .rte-color-ball[aria-checked="true"] { box-shadow: 0 0 0 2px var(--gold); }
+        .rte-editor.col-resize, .rte-editor.col-resize * { cursor: col-resize !important; }
+
+        /* ===== Finishing: one font, calm labels, nothing hidden, nothing jumping ===== */
+        button, select, input { font-family: inherit; }
+        .field label { font-size: 13px; text-transform: none; letter-spacing: 0; color: #d3c274; font-weight: 600; }
+        .input::placeholder { color: #8f8479; opacity: 1; }
+        .input:hover:not(:focus) { border-color: rgba(197, 179, 88, 0.45); }
+        .input:focus { box-shadow: 0 0 0 3px rgba(197, 179, 88, 0.16); }
+        .input.missing { border-color: #ff7b88; box-shadow: 0 0 0 3px rgba(255, 123, 136, 0.18); }
+        select.input {
+            appearance: none;
+            -webkit-appearance: none;
+            padding-right: 34px;
+            text-overflow: ellipsis;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23C5B358' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.5 1.5 6 6l4.5-4.5'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 13px center;
+        }
+        select.input option { background: #1d1a17; color: var(--text); }
+
+        .field label.check-line { display: flex; align-items: flex-start; gap: 9px; margin: 9px 0 0; font-weight: 400; color: #c9bdb1; line-height: 1.4; cursor: pointer; }
+        .check-line input { width: 18px; height: 18px; flex-shrink: 0; margin: 0; accent-color: #C5B358; cursor: pointer; }
+
+        /* Toolbar: groups stay together when they go on a new line */
+        .rte-toolbar { gap: 4px 12px; padding: 7px 8px; }
+        html { scroll-padding: 90px 0 110px; }
+        .rte-group { display: inline-flex; flex-wrap: wrap; gap: 2px; }
+        .rte-btn { font-size: 13px; }
+
+        /* The table tools are under the text, so the text does not jump when you click a table */
+        .rte-table-actions {
+            margin-top: 8px;
+            padding: 8px 10px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            color: #c9bdb1;
+        }
+        .rte-table-actions .tbl-grp { padding-right: 9px; }
+        .rte-table-actions .tbl-grp:nth-last-child(2) { border-right: none; }
+        .rte-table-drag-handle { left: 1px; width: 17px; height: 26px; padding: 0; justify-content: center; letter-spacing: -2px; }
+
+        /* Generate is always visible while you write */
+        .action-bar {
+            position: sticky;
+            bottom: 0;
+            z-index: 20;
+            margin: 0 -22px -22px;
+            padding: 14px 22px 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            background: var(--panel);
+            border-top: 1px solid var(--border);
+            border-radius: 0 0 15px 15px;
+        }
+        .status-bar { line-height: 1.5; color: var(--text); overflow-wrap: anywhere; }
+        .status-bar[data-kind="ok"] { background: rgba(46, 204, 113, 0.12); border-color: rgba(46, 204, 113, 0.4); }
+        .status-bar[data-kind="warn"] { background: rgba(243, 156, 18, 0.13); border-color: rgba(243, 156, 18, 0.45); }
+        .status-bar[data-kind="error"] { background: rgba(220, 53, 69, 0.14); border-color: rgba(220, 53, 69, 0.5); }
+
+        /* Registry */
+        .registry-table th { font-size: 13px; text-transform: none; letter-spacing: 0; }
+        .registry-table td { font-variant-numeric: tabular-nums; }
+        .registry-table tbody tr:hover { background: rgba(255, 255, 255, 0.025); }
+        .badge-active, .badge-revoked {
+            display: inline-block;
+            padding: 3px 11px;
+            border-radius: 999px;
+            font-size: 12.5px;
+            white-space: nowrap;
+            background: rgba(46, 204, 113, 0.14);
+        }
+        .badge-revoked { background: rgba(220, 53, 69, 0.16); }
+        .registry-table .btn { padding: 6px 12px; font-size: 12.5px; white-space: nowrap; }
+
+        /* Letter: thin table lines in the PDF too, watermark not cut by tables */
+        .lh-body table { border-collapse: separate; border-spacing: 0; border-top: 1px solid #d9cd94; border-left: 1px solid #d9cd94; }
+        .lh-body th, .lh-body td { border: 0; border-right: 1px solid #d9cd94; border-bottom: 1px solid #d9cd94; }
+        .lh-watermark { z-index: 3; }
+        .lh-recipient { font-weight: 400; }
+        .lh-recipient strong { font-weight: 700; }
+
+        @media (max-width: 600px) {
+            .topbar { flex-wrap: nowrap; }
+            .topbar-left { min-width: 0; }
+            .topbar-title { font-size: 16px; line-height: 1.2; }
+            .topbar-title + div { display: none; }
+            .topbar-actions { flex-wrap: nowrap; flex-shrink: 0; gap: 8px; }
+            .topbar-actions .btn { padding: 9px 12px; font-size: 13px; }
+            .topbar-left img { width: 32px; height: 32px; }
+            .action-bar { margin: 0 -14px -16px; padding: 12px 14px 14px; }
+            .lock-card { padding: 30px 22px; }
+            .lock-card h1 { font-size: 22px; }
+
+            /* Registry: one card for each letter, nothing cut off */
+            #registry-search { width: 100% !important; }
+            .registry-tools { width: 100%; }
+            .registry-table, .registry-table tbody { display: block; }
+            .registry-table thead { display: none; }
+            .registry-table tr { display: block; padding: 14px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
+            .registry-table tr:last-child { border-bottom: none; }
+            .registry-table td { display: flex; justify-content: space-between; align-items: center; gap: 14px; padding: 5px 0; border: none; text-align: right; }
+            .registry-table td[data-label]::before { content: attr(data-label); color: var(--muted); font-size: 13px; }
+            .registry-table code { font-size: 12.5px; }
+            .registry-table .btn { padding: 10px 16px; }
+        }
+        /* Popups */
+        .popup {
+            margin: auto;
+            width: min(420px, calc(100vw - 32px));
+            max-height: calc(100dvh - 32px);
+            overflow-y: auto;
+            padding: 26px 24px 22px;
+            color: var(--text);
+            background: #1d1a17;
+            border: 1px solid rgba(197, 179, 88, 0.5);
+            border-radius: 18px;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.7);
+        }
+        .popup::backdrop { background: rgba(8, 6, 5, 0.72); }
+        .popup[open] { animation: popupIn 0.16s ease-out; }
+        @keyframes popupIn { from { opacity: 0; transform: scale(0.97); } }
+        .popup h2 { font-family: Georgia, serif; font-size: 21px; line-height: 1.25; color: #dccb7c; }
+        .popup p { margin-top: 10px; font-size: 15px; line-height: 1.55; color: #d9cfc5; white-space: pre-line; overflow-wrap: anywhere; }
+        .popup-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 22px; }
+        .popup-actions .btn { min-height: 44px; }
+        .btn-danger-solid { background: #b3303e; color: #ffffff; }
+        .btn-danger-solid:hover { background: #c43a49; }
+
+        @media (max-width: 600px) {
+            .popup-actions { flex-direction: column-reverse; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .popup[open] { animation: none; }
+            * { transition: none !important; }
+        }
     </style>
 </head>
 <body>
@@ -985,8 +1190,8 @@
             <div class="topbar-left">
                 <img src="./yatramore_logo_circular.png" alt="YatrAmore" />
                 <div>
-                    <div class="topbar-title">YatrAmore Letterhead Studio</div>
-                    <div style="font-size: 12px; color: var(--muted);">Official Correspondence &bull; Cloud Archive &amp; QR Verification</div>
+                    <div class="topbar-title">YatrAmore Letter Studio</div>
+                    <div style="font-size: 12px; color: var(--muted);">Official Correspondence &bull; Cloud Archive &amp; QR Verification &bull; <strong style="color: var(--gold);">Version 7</strong></div>
                 </div>
             </div>
             <div class="topbar-actions">
@@ -999,9 +1204,9 @@
         <main class="workspace">
             <!-- LEFT: EDITABLE FORM -->
             <section class="editor-card">
-                <div class="field-row">
+                <div class="field-row id-row">
                     <div class="field">
-                        <label for="doc-id">Document ID (QR)</label>
+                        <label for="doc-id">Document ID</label>
                         <div style="display: flex; gap: 6px;">
                             <input type="text" id="doc-id" class="input" />
                             <button type="button" id="regen-id-btn" class="btn btn-outline" title="Generate new complex ID" style="padding: 0 12px;">↻</button>
@@ -1014,24 +1219,24 @@
                 </div>
 
                 <div class="field">
-                    <label for="rec-name">Recipient Name *</label>
+                    <label for="rec-name">Recipient name</label>
                     <input type="text" id="rec-name" class="input" placeholder="e.g. Marco Rossi" />
                 </div>
 
                 <div class="field-row">
                     <div class="field">
-                        <label for="rec-title">Recipient Title</label>
+                        <label for="rec-title">Title (optional)</label>
                         <input type="text" id="rec-title" class="input" placeholder="e.g. Creative Collaborator" />
                     </div>
                     <div class="field">
-                        <label for="rec-company">Company / Channel</label>
+                        <label for="rec-company">Company or channel (optional)</label>
                         <input type="text" id="rec-company" class="input" placeholder="e.g. Studio Italia" />
                     </div>
                 </div>
 
                 <div class="field-row">
                     <div class="field">
-                        <label for="salutation-preset">Greeting / Salutation</label>
+                        <label for="salutation-preset">Greeting</label>
                         <select id="salutation-preset" class="input">
                             <option value="Dear">Dear [First Name],</option>
                             <option value="Warm Greetings">Warm Greetings [First Name],</option>
@@ -1040,36 +1245,47 @@
                         </select>
                     </div>
                     <div class="field">
-                        <label for="salutation-custom">Salutation Line</label>
+                        <label for="salutation-custom">Greeting in the letter</label>
                         <input type="text" id="salutation-custom" class="input" placeholder="Dear Marco," />
                     </div>
                 </div>
 
                 <div class="field">
-                    <label for="doc-subject">Subject (Optional)</label>
+                    <label for="doc-subject">Subject (optional)</label>
                     <input type="text" id="doc-subject" class="input" placeholder="e.g. Official YatrAmore Collaboration" />
+                    <label class="check-line"><input type="checkbox" id="show-subject" checked /> <span>Show the subject on the verify page. Turn it off for private letters.</span></label>
                 </div>
 
                 <div class="field">
-                    <label for="doc-body">Body Text (Rich formatting, Tab indent, Alignment &amp; Tables)</label>
+                    <label id="doc-body-label">Letter text</label>
                     <div class="rte-toolbar" id="rte-toolbar" role="toolbar" aria-label="Body formatting">
-                        <button type="button" class="rte-btn" data-cmd="undo" title="Undo (⌘Z / Ctrl+Z)">&#8630;</button>
-                        <button type="button" class="rte-btn" data-cmd="redo" title="Redo (⌘⇧Z / Ctrl+Y)">&#8631;</button>
-                        <span class="rte-sep"></span>
-                        <button type="button" class="rte-btn" data-cmd="bold" title="Bold (⌘B / Ctrl+B)"><strong>B</strong></button>
-                        <button type="button" class="rte-btn" data-cmd="italic" title="Italic (⌘I / Ctrl+I)"><em>I</em></button>
-                        <button type="button" class="rte-btn" data-cmd="underline" title="Underline (⌘U / Ctrl+U)"><u>U</u></button>
+                        <div class="rte-group">
+                        <button type="button" class="rte-btn" data-cmd="undo" aria-label="Undo" title="Undo (⌘Z / Ctrl+Z)">&#8630;</button>
+                        <button type="button" class="rte-btn" data-cmd="redo" aria-label="Redo" title="Redo (⌘⇧Z / Ctrl+Y)">&#8631;</button>
+                        </div>
+                        <div class="rte-group">
+                        <button type="button" class="rte-btn" data-cmd="bold" aria-label="Bold" title="Bold (⌘B / Ctrl+B)"><strong>B</strong></button>
+                        <button type="button" class="rte-btn" data-cmd="italic" aria-label="Italic" title="Italic (⌘I / Ctrl+I)"><em>I</em></button>
+                        <button type="button" class="rte-btn" data-cmd="underline" aria-label="Underline" title="Underline (⌘U / Ctrl+U)"><u>U</u></button>
+                        <button type="button" class="rte-btn" data-cmd="removeFormat" title="Clear formatting of the selected text" aria-label="Clear formatting">T<span style="font-size: 10px;">&#10005;</span></button>
                         <div class="rte-dropdown">
-                            <button type="button" class="rte-btn" id="rte-size-btn" title="Font Size" aria-label="Font Size">
-                                <span id="rte-size-label" style="font-size: 11.5px;">14.5</span>
+                            <button type="button" class="rte-btn" id="rte-size-btn" title="Text size" aria-label="Text size">
+                                <span id="rte-size-label" style="font-size: 12px; min-width: 16px;">11</span>
                                 <span style="font-size: 9px; opacity: 0.8;">&#9662;</span>
                             </button>
-                            <div class="rte-menu" id="rte-size-menu" style="min-width: 140px;">
-                                <button type="button" data-fs="12px">12px &mdash; Small</button>
-                                <button type="button" data-fs="13px">13px &mdash; Compact</button>
-                                <button type="button" data-fs="14.5px">14.5px &mdash; Standard</button>
-                                <button type="button" data-fs="16px">16px &mdash; Large</button>
-                                <button type="button" data-fs="18px">18px &mdash; Display</button>
+                            <div class="rte-menu" id="rte-size-menu" style="min-width: 130px;">
+                                <button type="button" data-pt="8">8</button>
+                                <button type="button" data-pt="9">9</button>
+                                <button type="button" data-pt="10">10</button>
+                                <button type="button" data-pt="11">11 &mdash; Standard</button>
+                                <button type="button" data-pt="12">12</button>
+                                <button type="button" data-pt="14">14</button>
+                                <button type="button" data-pt="16">16</button>
+                                <button type="button" data-pt="18">18</button>
+                                <button type="button" data-pt="20">20</button>
+                                <button type="button" data-pt="24">24</button>
+                                <button type="button" data-pt="28">28</button>
+                                <button type="button" data-pt="36">36</button>
                             </div>
                         </div>
                         <div class="rte-dropdown">
@@ -1091,7 +1307,8 @@
                                 </div>
                             </div>
                         </div>
-                        <span class="rte-sep"></span>
+                        </div>
+                        <div class="rte-group">
                         <button type="button" class="rte-btn" data-cmd="justifyLeft" title="Align Left" aria-label="Align Left">
                             <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><line x1="2" y1="3.5" x2="14" y2="3.5"/><line x1="2" y1="6.5" x2="10" y2="6.5"/><line x1="2" y1="9.5" x2="14" y2="9.5"/><line x1="2" y1="12.5" x2="9" y2="12.5"/></svg>
                         </button>
@@ -1104,7 +1321,8 @@
                         <button type="button" class="rte-btn" data-cmd="justifyFull" title="Justify" aria-label="Justify">
                             <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><line x1="2" y1="3.5" x2="14" y2="3.5"/><line x1="2" y1="6.5" x2="14" y2="6.5"/><line x1="2" y1="9.5" x2="14" y2="9.5"/><line x1="2" y1="12.5" x2="14" y2="12.5"/></svg>
                         </button>
-                        <span class="rte-sep"></span>
+                        </div>
+                        <div class="rte-group">
                         <div class="rte-dropdown">
                             <button type="button" class="rte-btn" id="rte-list-btn" title="List Options" aria-label="List Options">
                                 <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="2.8" cy="4" r="0.8" fill="currentColor"/><line x1="5.5" y1="4" x2="14" y2="4"/><circle cx="2.8" cy="8" r="0.8" fill="currentColor"/><line x1="5.5" y1="8" x2="14" y2="8"/><circle cx="2.8" cy="12" r="0.8" fill="currentColor"/><line x1="5.5" y1="12" x2="14" y2="12"/></svg>
@@ -1119,23 +1337,24 @@
                                 <button type="button" data-list-cmd="insertOrderedList" data-list-style="lower-roman">i. Roman (i, ii, iii)</button>
                             </div>
                         </div>
-                        <button type="button" class="rte-btn" data-cmd="indent" title="Indent (Tab)">&#8677;</button>
-                        <button type="button" class="rte-btn" data-cmd="outdent" title="Outdent (Shift+Tab)">&#8676;</button>
+                        <button type="button" class="rte-btn" data-cmd="indent" aria-label="Indent" title="Indent (Tab)">&#8677;</button>
+                        <button type="button" class="rte-btn" data-cmd="outdent" aria-label="Outdent" title="Outdent (Shift+Tab)">&#8676;</button>
                         <div class="rte-dropdown">
-                            <button type="button" class="rte-btn" id="rte-spacing-btn" title="Line Spacing" aria-label="Line Spacing">
+                            <button type="button" class="rte-btn" id="rte-spacing-btn" title="Line and paragraph spacing" aria-label="Line and paragraph spacing">
                                 <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 2.5v11M2 4l1.5-1.5L5 4M2 12l1.5 1.5L5 12"/><line x1="7.5" y1="4" x2="14.5" y2="4"/><line x1="7.5" y1="8" x2="14.5" y2="8"/><line x1="7.5" y1="12" x2="14.5" y2="12"/></svg>
                                 <span style="font-size: 9px; opacity: 0.8;">&#9662;</span>
                             </button>
-                            <div class="rte-menu" id="rte-spacing-menu" style="min-width: 185px;">
-                                <div style="padding: 4px 10px; font-size: 10px; text-transform: uppercase; letter-spacing: 0.7px; color: var(--gold); font-weight: 700;">Line Spacing</div>
+                            <div class="rte-menu" id="rte-spacing-menu" style="min-width: 200px;">
+                                <div class="rte-menu-title">Line spacing</div>
+                                <button type="button" data-lh="1">1.00 &mdash; Single</button>
                                 <button type="button" data-lh="1.15">1.15 &mdash; Compact</button>
                                 <button type="button" data-lh="1.35">1.35 &mdash; Tight</button>
                                 <button type="button" data-lh="1.5">1.50 &mdash; Cozy</button>
                                 <button type="button" data-lh="1.65">1.65 &mdash; Standard</button>
                                 <button type="button" data-lh="1.85">1.85 &mdash; Relaxed</button>
-                                <button type="button" data-lh="2.0">2.00 &mdash; Double</button>
+                                <button type="button" data-lh="2">2.00 &mdash; Double</button>
                                 <div style="height: 1px; background: var(--border); margin: 4px 6px;"></div>
-                                <div style="padding: 4px 10px; font-size: 10px; text-transform: uppercase; letter-spacing: 0.7px; color: var(--gold); font-weight: 700;">Paragraph Space</div>
+                                <div class="rte-menu-title">Space after paragraph</div>
                                 <button type="button" data-pg="0px">0px &mdash; None</button>
                                 <button type="button" data-pg="4px">4px &mdash; Tight</button>
                                 <button type="button" data-pg="8px">8px &mdash; Standard</button>
@@ -1144,7 +1363,8 @@
                                 <button type="button" data-pg="22px">22px &mdash; Extra</button>
                             </div>
                         </div>
-                        <span class="rte-sep"></span>
+                        </div>
+                        <div class="rte-group">
                         <button type="button" class="rte-btn" id="rte-table-btn" title="Insert Table">+ Table</button>
                         <div class="rte-table-popover" id="rte-table-popover">
                             <span>Rows</span>
@@ -1153,19 +1373,20 @@
                             <input type="number" id="rte-table-cols" min="1" max="8" value="2" />
                             <button type="button" class="btn btn-gold" id="rte-table-insert" style="padding: 4px 10px; font-size: 12px;">Insert</button>
                         </div>
+                        </div>
+                    </div>
+                    <div class="rte-editor-wrap" id="rte-editor-wrap">
+                        <div class="rte-table-drag-handle" id="rte-table-drag-handle" title="Hold &amp; drag to move table">&#8942;&#8942;</div>
+                        <div class="rte-drop-line" id="rte-drop-line"></div>
+                        <div id="doc-body" class="input rte-editor" contenteditable="true" spellcheck="true" role="textbox" aria-labelledby="doc-body-label" aria-multiline="true" data-placeholder="Write your letter here..."></div>
                     </div>
                     <div class="rte-table-actions" id="rte-table-actions">
                         <span class="tbl-grp"><span>Move</span><button type="button" id="tbl-move-up" title="Move table up one line">&uarr;</button><button type="button" id="tbl-move-down" title="Move table down one line">&darr;</button></span>
                         <span class="tbl-grp"><span>Row</span><button type="button" id="tbl-add-row" title="Add row">+</button><button type="button" id="tbl-del-row" class="danger" title="Delete row">&minus;</button></span>
                         <span class="tbl-grp"><span>Col</span><button type="button" id="tbl-add-col" title="Add column">+</button><button type="button" id="tbl-del-col" class="danger" title="Delete column">&minus;</button></span>
-                        <span class="tbl-grp"><span>W</span><button type="button" id="tbl-col-narrow" title="Reduce column width">&minus;</button><button type="button" id="tbl-col-wide" title="Increase column width">+</button></span>
-                        <span class="tbl-grp"><span>H</span><button type="button" id="tbl-row-compact" title="Reduce row height">&minus;</button><button type="button" id="tbl-row-tall" title="Increase row height">+</button></span>
-                        <button type="button" id="tbl-del-all" class="danger" title="Delete entire table">Delete</button>
-                    </div>
-                    <div class="rte-editor-wrap" id="rte-editor-wrap">
-                        <div class="rte-table-drag-handle" id="rte-table-drag-handle" title="Hold &amp; drag to move table">&#8942;&#8942;</div>
-                        <div class="rte-drop-line" id="rte-drop-line"></div>
-                        <div id="doc-body" class="input rte-editor" contenteditable="true" role="textbox" aria-multiline="true" data-placeholder="Write your letter body here... Use toolbar or Tab to indent, or insert a table."></div>
+                        <span class="tbl-grp"><span>Width</span><button type="button" id="tbl-col-narrow" title="Reduce column width">&minus;</button><button type="button" id="tbl-col-wide" title="Increase column width">+</button></span>
+                        <span class="tbl-grp"><span>Height</span><button type="button" id="tbl-row-compact" title="Reduce row height">&minus;</button><button type="button" id="tbl-row-tall" title="Increase row height">+</button></span>
+                        <button type="button" id="tbl-del-all" class="danger" title="Delete entire table">Delete table</button>
                     </div>
                 </div>
 
@@ -1180,15 +1401,17 @@
                     </div>
                 </div>
 
+                <div class="action-bar">
                 <div style="display: flex; gap: 10px;">
                     <button type="button" id="generate-btn" class="btn btn-gold" title="Generate PDF, Archive to Drive &amp; Verify QR" style="flex: 1; padding: 14px; font-size: 15px;">
-                        Generate
+                        Generate PDF
                     </button>
                     <button type="button" id="clear-draft-btn" class="btn btn-outline" title="Clear draft &amp; start a fresh letter" style="padding: 14px 16px;">
-                        New
+                        New letter
                     </button>
                 </div>
-                <div id="studio-status" class="status-bar"></div>
+                <div id="studio-status" class="status-bar" role="status"></div>
+                </div>
             </section>
 
             <div id="panel-resizer" class="panel-resizer" title="Drag to resize editor &amp; preview panels"></div>
@@ -1200,10 +1423,10 @@
         <!-- ISSUED LETTERS REGISTRY -->
         <section class="registry-card">
             <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;">
-                <h2 style="font-size: 18px; color: var(--gold);">Issued Letters &amp; QR Verification Status</h2>
-                <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
-                    <input type="text" id="registry-search" class="input" placeholder="Search Doc ID, Recipient, Status..." style="width: 240px; padding: 8px 12px; font-size: 13px;" />
-                    <button type="button" id="refresh-docs-btn" class="btn btn-outline" style="padding: 8px 14px;">Refresh List</button>
+                <h2 style="font-size: 18px; color: var(--gold);">Issued letters</h2>
+                <div class="registry-tools" style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+                    <input type="text" id="registry-search" class="input" placeholder="Search name, ID or status" style="width: 240px; padding: 8px 12px; font-size: 13px;" />
+                    <button type="button" id="refresh-docs-btn" class="btn btn-outline" style="padding: 8px 14px;">Refresh</button>
                 </div>
             </div>
             <div style="overflow-x: auto;">
@@ -1214,7 +1437,7 @@
                             <th>Recipient</th>
                             <th>Date</th>
                             <th>Status</th>
-                            <th>Drive PDF</th>
+                            <th>PDF in Drive</th>
                             <th>Action</th>
                         </tr>
                     </thead>
@@ -1230,6 +1453,16 @@
         </section>
     </div>
 
+    <!-- One popup for every question and message -->
+    <dialog id="popup" class="popup" aria-labelledby="popup-title" aria-describedby="popup-text">
+        <h2 id="popup-title"></h2>
+        <p id="popup-text"></p>
+        <div class="popup-actions">
+            <button type="button" id="popup-cancel" class="btn btn-outline">Cancel</button>
+            <button type="button" id="popup-ok" class="btn">OK</button>
+        </div>
+    </dialog>
+
     <!-- Hidden background canvas for custom artistic QR -->
     <canvas id="qr-canvas" style="display: none;"></canvas>
 
@@ -1242,6 +1475,7 @@
 
         let cachedLogoImg = null;
         let currentQrDataUrl = "";
+        let lastQrDocId = "";
 
         // Register Offline Service Worker
         if ("serviceWorker" in navigator) {
@@ -1293,9 +1527,44 @@
             });
         }
 
+        // Popup in the YatrAmore style. Answers true (OK) or false (Cancel, Esc or a click outside)
+        function askPopup({ title, text, ok = "OK", cancel = "Cancel", danger = false }) {
+            const box = document.getElementById("popup");
+            if (!box.showModal) return Promise.resolve(cancel ? confirm(title + "\n\n" + text) : (alert(title + "\n\n" + text), true));
+            if (box.open) box.close();
+            const okBtn = document.getElementById("popup-ok");
+            const cancelBtn = document.getElementById("popup-cancel");
+            document.getElementById("popup-title").textContent = title;
+            document.getElementById("popup-text").textContent = text;
+            okBtn.textContent = ok;
+            okBtn.className = "btn " + (danger ? "btn-danger-solid" : "btn-gold");
+            cancelBtn.textContent = cancel || "";
+            cancelBtn.style.display = cancel ? "" : "none";
+            return new Promise((resolve) => {
+                let answer = false;
+                okBtn.onclick = () => { answer = true; box.close(); };
+                cancelBtn.onclick = () => box.close();
+                box.onmousedown = (e) => {
+                    const r = box.getBoundingClientRect();
+                    const outside = e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+                    if (e.target === box && outside) box.close();
+                };
+                box.onclose = () => resolve(answer);
+                box.showModal();
+                // For risky actions Enter must not confirm by accident
+                (danger && cancel ? cancelBtn : okBtn).focus();
+            });
+        }
+
         // Crypto Helpers
         async function sha256(str) {
             const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
+            return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, "0")).join("");
+        }
+
+        // The fingerprint of a file: if one letter in the PDF changes, the fingerprint is completely different
+        async function fingerprintOf(blob) {
+            const buf = await crypto.subtle.digest("SHA-256", await blob.arrayBuffer());
             return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, "0")).join("");
         }
 
@@ -1310,6 +1579,15 @@
             const d = new Date();
             const ymd = d.getFullYear() + String(d.getMonth() + 1).padStart(2, "0") + String(d.getDate()).padStart(2, "0");
             return `YA-${ymd}-${suffix}`;
+        }
+
+        // Every PDF gets its own ID: remember the IDs already printed on a letter
+        const USED_IDS_KEY = "ym_studio_used_ids";
+        function getUsedIds() {
+            try { return JSON.parse(localStorage.getItem(USED_IDS_KEY)) || []; } catch (e) { return []; }
+        }
+        function markIdUsed(docId) {
+            localStorage.setItem(USED_IDS_KEY, JSON.stringify([docId, ...getUsedIds()].slice(0, 300)));
         }
 
         function getClientFp() {
@@ -1347,11 +1625,18 @@
 
         // Unlock Flow (Online via GAS + Offline Trusted Device fallback)
         async function callGas(payload) {
-            const res = await fetch(GAS_URL, {
-                method: "POST",
-                body: JSON.stringify({ ...payload, clientFp: getClientFp() })
-            });
-            return res.json();
+            const ctrl = new AbortController();
+            const timer = setTimeout(() => ctrl.abort(), 90000);
+            try {
+                const res = await fetch(GAS_URL, {
+                    method: "POST",
+                    body: JSON.stringify({ ...payload, clientFp: getClientFp() }),
+                    signal: ctrl.signal
+                });
+                return await res.json();
+            } finally {
+                clearTimeout(timer);
+            }
         }
 
         function enterStudio() {
@@ -1459,13 +1744,14 @@
         }
 
         async function generateArtisticQR(docId) {
+            if (docId === lastQrDocId) return currentQrDataUrl;
             const verifyUrl = `${VERIFY_BASE}?id=${encodeURIComponent(docId)}`;
             const qr = qrcode(0, "H");
             qr.addData(verifyUrl);
             qr.make();
 
             const moduleCount = qr.getModuleCount();
-            const border = 6;
+            const border = 4;
             const box = 14;
             const totalModules = moduleCount + border * 2;
             const imgSize = totalModules * box;
@@ -1538,6 +1824,7 @@
             }
 
             currentQrDataUrl = canvas.toDataURL("image/png");
+            lastQrDocId = logo ? docId : "";
             return currentQrDataUrl;
         }
 
@@ -1593,7 +1880,9 @@
                 if (recipientLines.trim()) {
                     const recip = document.createElement("div");
                     recip.className = "lh-recipient";
-                    recip.textContent = recipientLines;
+                    const [firstLine, ...otherLines] = recipientLines.split("\n");
+                    recip.appendChild(document.createElement("strong")).textContent = firstLine;
+                    recip.append(otherLines.map((l) => "\n" + l).join(""));
                     content.appendChild(recip);
                 }
 
@@ -1640,16 +1929,30 @@
             return page;
         }
 
-        function sanitizeBodyHtml(rawHtml) {
+        function sanitizeBodyHtml(rawHtml, fromClipboard = false) {
             const tpl = document.createElement("template");
             tpl.innerHTML = rawHtml || "";
             const allowedTags = new Set(["P", "DIV", "BR", "B", "STRONG", "I", "EM", "U", "S", "UL", "OL", "LI", "BLOCKQUOTE", "SPAN", "FONT", "TABLE", "THEAD", "TBODY", "TR", "TH", "TD"]);
-            const allowedStyles = new Set(["text-align", "margin-left", "padding-left", "padding-top", "padding-right", "padding-bottom", "padding", "width", "font-weight", "font-style", "text-decoration", "list-style-type", "color"]);
+            const allowedStyles = new Set(["text-align", "margin-left", "padding-left", "padding-top", "padding-right", "padding-bottom", "padding", "width", "font-weight", "font-style", "text-decoration", "text-decoration-line", "list-style-type", "color", "font-size", "line-height", "margin-bottom"]);
+            // Never letter text: hidden code that Word, Excel and web pages put in the clipboard
+            const droppedTags = new Set(["STYLE", "SCRIPT", "TITLE", "META", "LINK", "XML", "NOSCRIPT", "TEMPLATE", "SVG", "IFRAME", "OBJECT"]);
 
             function cleanNode(node) {
                 if (node.nodeType === Node.TEXT_NODE) return;
                 if (node.nodeType !== Node.ELEMENT_NODE) {
                     node.remove();
+                    return;
+                }
+                if (droppedTags.has(node.tagName.toUpperCase())) {
+                    node.remove();
+                    return;
+                }
+                if (/^H[1-6]$/.test(node.tagName)) {
+                    const p = document.createElement("p");
+                    const strong = p.appendChild(document.createElement("strong"));
+                    while (node.firstChild) strong.appendChild(node.firstChild);
+                    node.replaceWith(p);
+                    cleanNode(p);
                     return;
                 }
                 if (node.tagName === "FONT") {
@@ -1675,6 +1978,8 @@
                 if (node.hasAttribute("style")) {
                     for (let i = 0; i < node.style.length; i++) {
                         const prop = node.style[i];
+                        // Pasted text takes the letter's own colour and widths (white text would be invisible)
+                        if (fromClipboard && !/^(font-weight|font-style|text-decoration|text-align|list-style-type)/.test(prop)) continue;
                         if (allowedStyles.has(prop)) {
                             keptStyle.push(prop + ": " + node.style.getPropertyValue(prop));
                         }
@@ -1696,6 +2001,73 @@
             const hasTable = Boolean(el.querySelector("table"));
             if (!text && !hasTable) return "";
             return sanitizeBodyHtml(el.innerHTML);
+        }
+
+        // Keeps as much of a long block as fits on the page and returns the rest (null if nothing fits)
+        function splitBlock(block, fits) {
+            if (block.nodeType === Node.TEXT_NODE) {
+                const p = document.createElement("div");
+                p.style.whiteSpace = "pre-line";
+                block.replaceWith(p);
+                p.appendChild(block);
+                block = p;
+            }
+
+            // Tables and lists: divide between rows or points
+            const isTable = block.tagName === "TABLE";
+            if (isTable || block.tagName === "UL" || block.tagName === "OL") {
+                const head = isTable ? block.querySelector("thead") : null;
+                const items = isTable
+                    ? Array.from(block.querySelectorAll("tr")).filter((tr) => !head || !head.contains(tr))
+                    : Array.from(block.children);
+                const tail = block.cloneNode(false);
+                if (head) tail.appendChild(head.cloneNode(true));
+                const target = isTable ? tail.appendChild(document.createElement("tbody")) : tail;
+                let kept = items.length;
+                while (kept > 1 && !fits()) target.prepend(items[--kept]);
+                if (fits() && kept < items.length) {
+                    if (block.tagName === "OL") tail.start = (block.start || 1) + kept;
+                    return tail;
+                }
+                while (kept < items.length) items[kept - 1].after(items[kept++]);
+                if (isTable || items.length !== 1) return null;
+            }
+
+            // Paragraphs: divide between words
+            const walker = document.createTreeWalker(block, NodeFilter.SHOW_TEXT);
+            const spots = [];
+            for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+                for (const m of n.data.matchAll(/\s+/g)) spots.push([n, m.index + m[0].length]);
+            }
+            const original = block.cloneNode(true);
+            const cut = (i) => {
+                const range = document.createRange();
+                range.setStart(spots[i][0], spots[i][1]);
+                range.setEnd(block, block.childNodes.length);
+                return range;
+            };
+            // Find the last word that still fits, by the position of each word on the page
+            const page = block.closest(".a4-page");
+            const over = page.scrollHeight - 1123;
+            const lastY = block.getBoundingClientRect().bottom - over;
+            let lo = 0, hi = spots.length - 1, best = -1;
+            while (lo <= hi) {
+                const mid = (lo + hi) >> 1;
+                const r = document.createRange();
+                r.selectNodeContents(block);
+                r.setEnd(spots[mid][0], spots[mid][1]);
+                if (r.getBoundingClientRect().bottom <= lastY) { best = mid; lo = mid + 1; }
+                else hi = mid - 1;
+            }
+            while (best >= 0) {
+                const tail = original.cloneNode(false);
+                tail.appendChild(cut(best).extractContents());
+                if (fits()) return tail;
+                while (tail.firstChild) block.appendChild(tail.firstChild);
+                best -= 5;
+                if (best >= 0 && !spots[best][0].isConnected) break;
+            }
+            return null;
         }
 
         async function renderPreview() {
@@ -1723,54 +2095,45 @@
             let currentPage = createPageElement(docId, dateStr, recipientLines, salutation, subject, bodyHtml, true, true, warmth, signoff);
             container.appendChild(currentPage);
 
-            // Multi-page block splitting when rich body (or signoff) overflows A4 height
+            // Multi-page splitting: whole blocks move to the next page; a long table, list or paragraph is divided
+            const PAGE_LIMIT = 1126;
+            currentPage.style.zoom = "1";
             let safety = 0;
-            while (currentPage.scrollHeight > 1126 && safety < 10) {
+            while (currentPage.scrollHeight > PAGE_LIMIT && safety < 40) {
                 safety++;
-                const bodyEl = currentPage.querySelector(".lh-body");
-                const signEl = currentPage.querySelector(".lh-signoff");
-                const childNodes = Array.from(bodyEl.childNodes);
-
-                if (childNodes.length <= 1) {
-                    const rawText = bodyEl.textContent || "";
-                    if (childNodes.length === 1 && childNodes[0].nodeType === Node.TEXT_NODE && rawText.includes("\n")) {
-                        const lines = rawText.split("\n");
-                        let splitIdx = lines.length - 1;
-                        if (signEl) signEl.remove();
-                        while (splitIdx > 1 && currentPage.scrollHeight > 1126) {
-                            splitIdx--;
-                            bodyEl.textContent = lines.slice(0, splitIdx).join("\n");
-                        }
-                        const rem = lines.slice(splitIdx).join("\n").replace(/^\n+/, "");
-                        const nextPage = createPageElement(docId, dateStr, "", "", "", rem ? rem.replace(/\n/g, "<br />") : "", false, true, warmth, signoff);
-                        container.appendChild(nextPage);
-                        currentPage = nextPage;
-                        continue;
-                    }
-                    // Only signoff overflowed a single-block body -> move signoff to next page
-                    if (signEl) {
-                        signEl.remove();
-                        const nextPage = createPageElement(docId, dateStr, "", "", "", "", false, true, warmth, signoff);
-                        container.appendChild(nextPage);
-                        currentPage = nextPage;
-                        continue;
-                    }
-                    break;
-                }
-
+                const page = currentPage;
+                const bodyEl = page.querySelector(".lh-body");
+                const signEl = page.querySelector(".lh-signoff");
+                const fits = () => page.scrollHeight <= PAGE_LIMIT;
                 if (signEl) signEl.remove();
-                const movedNodes = [];
-                while (bodyEl.childNodes.length > 1 && currentPage.scrollHeight > 1126) {
-                    movedNodes.unshift(bodyEl.removeChild(bodyEl.lastChild));
+
+                const rest = document.createElement("div");
+                while (bodyEl.childNodes.length > 1 && !fits()) {
+                    rest.prepend(bodyEl.lastChild);
                 }
-                // If only signoff caused the overflow, also bring the last non-empty block with it so Page 2 isn't bare
-                if (!movedNodes.length && signEl && bodyEl.childNodes.length > 1) {
-                    movedNodes.unshift(bodyEl.removeChild(bodyEl.lastChild));
+                if (!fits() && bodyEl.lastChild) {
+                    // One block alone is longer than the page
+                    const tail = splitBlock(bodyEl.lastChild, fits);
+                    if (tail) rest.prepend(tail);
+                } else if (rest.firstChild) {
+                    // A big block did not fit: begin it here instead of leaving a large empty space
+                    const big = rest.firstChild;
+                    bodyEl.appendChild(big);
+                    const height = big.nodeType === Node.ELEMENT_NODE ? big.offsetHeight : 0;
+                    const tail = height > 300 ? splitBlock(big, fits) : null;
+                    if (tail) rest.prepend(tail);
+                    else rest.prepend(big);
+                } else if (signEl && bodyEl.childNodes.length > 1) {
+                    // Only the signature did not fit: take the last text with it so the next page isn't bare
+                    let node;
+                    do {
+                        node = bodyEl.lastChild;
+                        rest.prepend(node);
+                    } while (!node.textContent.trim() && bodyEl.childNodes.length > 1);
                 }
 
-                const tempDiv = document.createElement("div");
-                movedNodes.forEach((n) => tempDiv.appendChild(n));
-                const nextPage = createPageElement(docId, dateStr, "", "", "", tempDiv.innerHTML, false, true, warmth, signoff);
+                const nextPage = createPageElement(docId, dateStr, "", "", "", rest.innerHTML, false, true, warmth, signoff);
+                nextPage.style.zoom = "1";
                 container.appendChild(nextPage);
                 currentPage = nextPage;
             }
@@ -1890,22 +2253,44 @@
             }
         }
 
+        let queueBusy = false;
         async function syncPendingQueue() {
             const adminKey = sessionStorage.getItem(SESSION_PASS_KEY);
-            if (!adminKey || !navigator.onLine) return;
-            const items = await getPendingItems();
-            for (const item of items) {
-                try {
-                    const res = await callGas({ action: "issueDocument", adminKey, ...item });
-                    if (res.status === "success") {
-                        await removePendingItem(item.docId);
+            if (!adminKey || !navigator.onLine || queueBusy) return;
+            queueBusy = true;
+            const btn = document.getElementById("sync-pending-btn");
+            btn.disabled = true;
+            try {
+                for (const item of await getPendingItems()) {
+                    try {
+                        const res = await callGas({ action: "issueDocument", adminKey, ...item });
+                        if (res.status === "success") {
+                            await removePendingItem(item.docId);
+                        } else if (res.status === "duplicate") {
+                            await removePendingItem(item.docId);
+                            showDuplicateMessage(item);
+                        }
+                    } catch (e) {
+                        console.warn("Pending sync retry failed for", item.docId);
                     }
-                } catch (e) {
-                    console.warn("Pending sync retry failed for", item.docId);
                 }
+            } finally {
+                queueBusy = false;
+                btn.disabled = false;
             }
             await refreshPendingBadge();
             loadRegistry();
+        }
+
+        function showDuplicateMessage(item) {
+            askPopup({
+                title: "Do not send this PDF",
+                text: `The letter for ${item.recipient} was not registered, because its ID already belongs to another letter. Tap "Generate PDF" again to get a new ID.`,
+                cancel: ""
+            });
+            const statusEl = document.getElementById("studio-status");
+            statusEl.style.display = "block";
+            statusEl.textContent = `⚠️ The letter for ${item.recipient} was NOT registered: ID ${item.docId} already belongs to another letter. Do not send that PDF. Tap Generate PDF again to get a new ID.`;
         }
 
         let cachedRegistryDocs = [];
@@ -1959,7 +2344,7 @@
                     <td></td>
                     <td><span class="${isActive ? 'badge-active' : 'badge-revoked'}"></span></td>
                     <td></td>
-                    <td><button type="button" class="btn btn-danger" style="padding: 5px 10px; font-size: 12px;"></button></td>
+                    <td><button type="button" class="btn btn-danger"></button></td>
                 `;
                 tr.querySelector("code").textContent = doc.docId;
                 tr.children[1].textContent = doc.recipient;
@@ -1980,15 +2365,44 @@
 
                 const toggleBtn = tr.querySelector("button");
                 toggleBtn.textContent = isActive ? "Revoke" : "Reactivate";
+                if (!isActive) toggleBtn.className = "btn btn-outline";
+                // On phones each letter is a card with these names
+                ["ID", "Recipient", "Date", "Status", "PDF"].forEach((name, i) => { tr.children[i].dataset.label = name; });
                 toggleBtn.onclick = async () => {
-                    toggleBtn.disabled = true;
-                    await callGas({
-                        action: "revokeDocument",
-                        adminKey,
-                        docId: doc.docId,
-                        newStatus: isActive ? "Revoked" : "Active"
+                    const yes = await askPopup(isActive ? {
+                        title: "Revoke this letter?",
+                        text: `Letter for ${doc.recipient}\n${doc.docId}\n\nAnyone who scans its QR will see "This letter was revoked". You can reactivate it later.`,
+                        ok: "Revoke letter",
+                        danger: true
+                    } : {
+                        title: "Reactivate this letter?",
+                        text: `Letter for ${doc.recipient}\n${doc.docId}\n\nAnyone who scans its QR will see it as registered and active again.`,
+                        ok: "Reactivate letter"
                     });
-                    loadRegistry({ append: false });
+                    if (!yes) return;
+                    toggleBtn.textContent = "Please wait...";
+                    toggleBtn.disabled = true;
+                    let ok = false;
+                    try {
+                        const res = await callGas({
+                            action: "revokeDocument",
+                            adminKey,
+                            docId: doc.docId,
+                            newStatus: isActive ? "Revoked" : "Active"
+                        });
+                        ok = res.status === "success";
+                    } catch (e) {}
+                    if (ok) {
+                        loadRegistry({ append: false });
+                    } else {
+                        toggleBtn.disabled = false;
+                        toggleBtn.textContent = isActive ? "Revoke" : "Reactivate";
+                        askPopup({
+                            title: "Nothing was changed",
+                            text: `The letter is still ${isActive ? "active" : "revoked"}, because the server did not answer. Check your internet and try again.`,
+                            cancel: ""
+                        });
+                    }
                 };
                 tbody.appendChild(tr);
             });
@@ -2055,27 +2469,16 @@
         function applyLineHeight(val) {
             currentLineHeight = String(val || "1.65");
             document.documentElement.style.setProperty("--body-line-height", currentLineHeight);
-            document.querySelectorAll("#rte-spacing-menu button[data-lh]").forEach((b) => {
-                b.style.color = b.dataset.lh === currentLineHeight ? "var(--gold)" : "";
-            });
         }
 
         function applyParaGap(val) {
             currentParaGap = String(val || "8px");
             document.documentElement.style.setProperty("--body-para-gap", currentParaGap);
-            document.querySelectorAll("#rte-spacing-menu button[data-pg]").forEach((b) => {
-                b.style.color = b.dataset.pg === currentParaGap ? "var(--gold)" : "";
-            });
         }
 
         function applyBodyFontSize(val) {
             currentFontSize = String(val || "14.5px");
             document.documentElement.style.setProperty("--body-font-size", currentFontSize);
-            const lbl = document.getElementById("rte-size-label");
-            if (lbl) lbl.textContent = currentFontSize.replace("px", "");
-            document.querySelectorAll("#rte-size-menu button").forEach((b) => {
-                b.style.color = b.dataset.fs === currentFontSize ? "var(--gold)" : "";
-            });
         }
 
         function saveDraft() {
@@ -2085,6 +2488,7 @@
                 if (!el) return;
                 draft[id] = id === "doc-body" ? sanitizeBodyHtml(el.innerHTML) : el.value;
             });
+            draft["show-subject"] = document.getElementById("show-subject").checked;
             draft["doc-line-height"] = currentLineHeight;
             draft["doc-font-size"] = currentFontSize;
             draft["doc-para-gap"] = currentParaGap;
@@ -2096,6 +2500,7 @@
                 const raw = localStorage.getItem(DRAFT_KEY);
                 if (!raw) return;
                 const draft = JSON.parse(raw);
+                document.getElementById("show-subject").checked = draft["show-subject"] !== false;
                 if (draft["doc-line-height"]) applyLineHeight(draft["doc-line-height"]);
                 if (draft["doc-font-size"]) applyBodyFontSize(draft["doc-font-size"]);
                 if (draft["doc-para-gap"]) applyParaGap(draft["doc-para-gap"]);
@@ -2115,6 +2520,15 @@
                         el.value = draft[id];
                     }
                 });
+                // Older drafts had one size and spacing for the whole letter: give them to each paragraph
+                document.querySelectorAll("#doc-body p, #doc-body li, #doc-body div").forEach((b) => {
+                    if (currentLineHeight !== "1.65" && !b.style.lineHeight) b.style.lineHeight = currentLineHeight;
+                    if (currentFontSize !== "14.5px" && !b.style.fontSize) b.style.fontSize = parseFloat(currentFontSize) * 0.75 + "pt";
+                    if (currentParaGap !== "8px" && !b.style.marginBottom) b.style.marginBottom = currentParaGap;
+                });
+                applyLineHeight("1.65");
+                applyBodyFontSize("14.5px");
+                applyParaGap("8px");
             } catch (e) {}
         }
 
@@ -2136,7 +2550,16 @@
             refreshPendingBadge();
             loadRegistry();
 
-            document.getElementById("clear-draft-btn").addEventListener("click", () => {
+            document.getElementById("clear-draft-btn").addEventListener("click", async () => {
+                const hasText = getBodyHtml() || document.getElementById("rec-name").value.trim();
+                const alreadyIssued = getUsedIds().includes(document.getElementById("doc-id").value.trim());
+                if (hasText && !alreadyIssued && !(await askPopup({
+                    title: "Start a new letter?",
+                    text: "This letter has no PDF yet. The text you wrote will be deleted and you cannot get it back.",
+                    ok: "Delete and start new",
+                    cancel: "Keep writing",
+                    danger: true
+                }))) return;
                 localStorage.removeItem(DRAFT_KEY);
                 ["rec-name", "rec-title", "rec-company", "doc-subject"].forEach((id) => {
                     document.getElementById(id).value = "";
@@ -2145,15 +2568,18 @@
                 applyLineHeight("1.65");
                 applyBodyFontSize("14.5px");
                 applyParaGap("8px");
+                document.getElementById("show-subject").checked = true;
                 document.getElementById("salutation-preset").value = "Dear";
                 document.getElementById("doc-warmth").value = "With warmth,";
                 document.getElementById("doc-signoff").value = "YatrAmore Official";
                 document.getElementById("doc-id").value = generateComplexDocId();
                 document.getElementById("studio-status").style.display = "none";
                 updateSalutationField();
+                resetHistory();
                 renderPreview();
             });
 
+            document.getElementById("show-subject").addEventListener("change", saveDraft);
             document.getElementById("regen-id-btn").addEventListener("click", () => {
                 document.getElementById("doc-id").value = generateComplexDocId();
                 renderPreview();
@@ -2163,6 +2589,11 @@
                 updateSalutationField();
                 saveDraft();
                 renderPreview();
+            });
+
+            // Your own greeting is kept when you change the name
+            document.getElementById("salutation-custom").addEventListener("input", () => {
+                document.getElementById("salutation-preset").value = "custom";
             });
 
             ["rec-name"].forEach((id) => {
@@ -2189,6 +2620,418 @@
             let savedSelectionRange = null;
             let activeTableCell = null;
 
+            // Works with mouse, finger and keyboard, and never takes the cursor out of the text
+            function onPress(btn, fn) {
+                btn.addEventListener("mousedown", (e) => { e.preventDefault(); if (e.button === 0) fn(e); });
+                btn.addEventListener("click", (e) => { if (e.detail === 0) fn(e); });
+            }
+
+            // Remember where the cursor was, also after a click in a menu or a number field
+            function rememberSelection() {
+                const sel = window.getSelection();
+                if (sel && sel.rangeCount && bodyEditor.contains(sel.anchorNode) && bodyEditor.contains(sel.focusNode)) {
+                    savedSelectionRange = sel.getRangeAt(0).cloneRange();
+                    return true;
+                }
+                return false;
+            }
+
+            function focusEditor() {
+                const range = savedSelectionRange;
+                const now = window.getSelection();
+                if (document.activeElement === bodyEditor && now.rangeCount && bodyEditor.contains(now.anchorNode)) return;
+                bodyEditor.focus({ preventScroll: true });
+                if (range && bodyEditor.contains(range.startContainer) && bodyEditor.contains(range.endContainer)) {
+                    const sel = window.getSelection();
+                    sel.removeAllRanges();
+                    sel.addRange(range);
+                } else {
+                    placeCursor(bodyEditor.lastElementChild || bodyEditor, false);
+                }
+            }
+
+            function placeCursor(node, atStart = true) {
+                const sel = window.getSelection();
+                const range = document.createRange();
+                range.selectNodeContents(node);
+                range.collapse(atStart);
+                sel.removeAllRanges();
+                sel.addRange(range);
+                savedSelectionRange = range.cloneRange();
+            }
+
+            let commandRunning = false;
+            function runCommand(cmd, value = null, css = false) {
+                focusEditor();
+                commandRunning = true;
+                // The browser sometimes drops the alignment or spacing of the line when only a word changes
+                const kept = /^(bold|italic|underline|foreColor|fontSize|removeFormat)$/.test(cmd)
+                    ? selectedBlocks().map((b) => [b, b.style.textAlign, b.style.lineHeight, b.style.marginBottom, b.style.marginLeft]) : [];
+                document.execCommand("styleWithCSS", false, css);
+                document.execCommand(cmd, false, value);
+                kept.forEach(([b, align, line, gap, left]) => {
+                    if (!b.isConnected) return;
+                    if (align) b.style.textAlign = align;
+                    if (line) b.style.lineHeight = line;
+                    if (gap) b.style.marginBottom = gap;
+                    if (left) b.style.marginLeft = left;
+                });
+                document.execCommand("styleWithCSS", false, false);
+                commandRunning = false;
+            }
+
+            function updateEmptyState() {
+                const empty = !bodyEditor.textContent.trim() && !bodyEditor.querySelector("table, li, blockquote")
+                    && bodyEditor.children.length < 2;
+                bodyEditor.classList.toggle("is-empty", empty);
+            }
+
+            // ---- Undo / redo for everything: text, colours, lists and tables ----
+            let history = [];
+            let historyPos = -1;
+            let lastTypingAt = 0;
+
+            function nodePath(node) {
+                const path = [];
+                while (node && node !== bodyEditor) {
+                    path.unshift(Array.prototype.indexOf.call(node.parentNode.childNodes, node));
+                    node = node.parentNode;
+                }
+                return path;
+            }
+
+            function recordHistory(isTyping = false) {
+                const html = bodyEditor.innerHTML;
+                const r = savedSelectionRange;
+                const cursor = r && bodyEditor.contains(r.endContainer) ? { path: nodePath(r.endContainer), offset: r.endOffset } : null;
+                if (history[historyPos] && history[historyPos].html === html) return;
+                history = history.slice(0, historyPos + 1);
+                const now = Date.now();
+                // Letters typed quickly one after the other are one step
+                if (isTyping && now - lastTypingAt < 700 && historyPos > 0 && history[historyPos].typing) {
+                    history[historyPos] = { html, cursor, typing: true };
+                } else {
+                    history.push({ html, cursor, typing: isTyping });
+                    if (history.length > 150) history.shift();
+                }
+                lastTypingAt = now;
+                historyPos = history.length - 1;
+                updateToolbarState();
+            }
+
+            function resetHistory() {
+                history = [];
+                historyPos = -1;
+                savedSelectionRange = null;
+                updateEmptyState();
+                recordHistory();
+            }
+
+            function stepHistory(delta) {
+                const step = history[historyPos + delta];
+                if (!step) return;
+                historyPos += delta;
+                lastTypingAt = 0;
+                bodyEditor.innerHTML = step.html;
+                savedSelectionRange = null;
+                bodyEditor.focus({ preventScroll: true });
+                let node = bodyEditor;
+                for (const i of (step.cursor ? step.cursor.path : [])) {
+                    if (!node.childNodes[i]) break;
+                    node = node.childNodes[i];
+                }
+                if (step.cursor && node !== bodyEditor) {
+                    placeCursor(node);
+                    const max = node.nodeType === Node.TEXT_NODE ? node.length : node.childNodes.length;
+                    window.getSelection().collapse(node, Math.min(step.cursor.offset, max));
+                    rememberSelection();
+                } else {
+                    placeCursor(bodyEditor.lastElementChild || bodyEditor, false);
+                }
+                afterEdit({ record: false });
+            }
+
+            // One place that runs after every change in the letter text
+            function afterEdit({ record = true, typing = false } = {}) {
+                rememberSelection();
+                updateEmptyState();
+                if (record) recordHistory(typing);
+                syncActiveTableState();
+                updateToolbarState();
+                saveDraft();
+                renderPreview();
+            }
+
+            // Buttons light up when the text at the cursor is bold, centred, in a list...
+            function updateToolbarState() {
+                const inside = bodyEditor.contains(window.getSelection().anchorNode);
+                document.querySelectorAll("#rte-toolbar .rte-btn[data-cmd]").forEach((btn) => {
+                    const cmd = btn.dataset.cmd;
+                    if (cmd === "undo") { btn.disabled = historyPos <= 0; return; }
+                    if (cmd === "redo") { btn.disabled = historyPos >= history.length - 1; return; }
+                    if (/indent|outdent|removeFormat|justify/.test(cmd)) return;
+                    const on = inside && document.queryCommandState(cmd);
+                    btn.classList.toggle("active", on);
+                    btn.setAttribute("aria-pressed", String(on));
+                });
+                if (!inside) return;
+                updateMenuValues();
+                listBtn.classList.toggle("active", Boolean(currentList()));
+                const color = document.queryCommandValue("foreColor");
+                if (color && colorDot) colorDot.style.background = color;
+            }
+
+            // ===== Like Word: every tool works on the selected text or paragraphs =====
+            const STANDARD = { pt: 11, px: "14.5px", line: "1.65", gap: "8px" };
+            const INDENT_STEP = 36;
+            let typingSize = null;
+            let nextTextSize = null; // size chosen without a selection: used for the next letters you type
+
+            function blockOf(node) {
+                const el = node.nodeType === Node.ELEMENT_NODE ? node : node.parentElement;
+                const block = el && el.closest("p, div, li, td, th");
+                return block && block !== bodyEditor && bodyEditor.contains(block) ? block : null;
+            }
+
+            // Every paragraph with its own pieces of text (a list point does not include the points inside it)
+            function allBlocks() {
+                const map = new Map();
+                const walker = document.createTreeWalker(bodyEditor, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT);
+                for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+                    if (n.nodeType !== Node.TEXT_NODE && n.nodeName !== "BR") continue;
+                    const block = blockOf(n);
+                    if (!block) continue;
+                    if (!map.has(block)) map.set(block, []);
+                    map.get(block).push(n);
+                }
+                return map;
+            }
+
+            function isSelected(node, range) {
+                if (!range.intersectsNode(node)) return false;
+                if (node.nodeType !== Node.TEXT_NODE) return true;
+                const from = range.startContainer === node ? range.startOffset : 0;
+                const to = range.endContainer === node ? range.endOffset : node.length;
+                return to > from;
+            }
+
+            function selectedBlocks() {
+                const range = savedSelectionRange;
+                if (!range || !bodyEditor.contains(range.startContainer)) return [];
+                const found = [];
+                if (!range.collapsed) {
+                    allBlocks().forEach((nodes, block) => { if (nodes.some((n) => isSelected(n, range))) found.push(block); });
+                }
+                if (!found.length) {
+                    const block = blockOf(range.startContainer);
+                    if (block) found.push(block);
+                }
+                return found;
+            }
+
+            function sizeOf(node) {
+                for (let el = node.nodeType === Node.ELEMENT_NODE ? node : node.parentElement; el && el !== bodyEditor; el = el.parentElement) {
+                    const size = el.style.fontSize;
+                    if (size === STANDARD.px) return STANDARD.pt;
+                    if (size.endsWith("pt")) return parseFloat(size);
+                    if (size.endsWith("px")) return Math.round(parseFloat(size) * 1.5) / 2;
+                }
+                return STANDARD.pt;
+            }
+
+            const cssSize = (pt) => (Number(pt) === STANDARD.pt ? STANDARD.px : pt + "pt");
+
+            function tidyStyle(el) {
+                if (!el.getAttribute("style")) el.removeAttribute("style");
+            }
+
+            // Keeps the same words selected while the tags around them change
+            function keepSelection(fn) {
+                const sel = window.getSelection();
+                const spot = [sel.anchorNode, sel.anchorOffset, sel.focusNode, sel.focusOffset];
+                fn();
+                if (spot[0] && spot[2] && spot[0].isConnected && spot[2].isConnected) {
+                    try { sel.setBaseAndExtent(...spot); } catch (e) {}
+                }
+                rememberSelection();
+            }
+
+            // When a whole paragraph has one size, the paragraph itself gets it (line height and bullets follow)
+            function liftSizes(blocks) {
+                const all = allBlocks();
+                blocks.forEach((block) => {
+                    const texts = (all.get(block) || []).filter((n) => n.nodeType === Node.TEXT_NODE && n.data.trim());
+                    if (!texts.length) return;
+                    const sizes = new Set(texts.map(sizeOf));
+                    if (sizes.size !== 1) return;
+                    const pt = [...sizes][0];
+                    texts.forEach((n) => {
+                        for (let el = n.parentElement; el && el !== block; ) {
+                            const up = el.parentElement;
+                            el.style.fontSize = "";
+                            tidyStyle(el);
+                            if (el.tagName === "SPAN" && !el.attributes.length) el.replaceWith(...el.childNodes);
+                            el = up;
+                        }
+                    });
+                    block.style.fontSize = "";
+                    if (sizeOf(block) !== pt) block.style.fontSize = cssSize(pt);
+                    tidyStyle(block);
+                });
+            }
+
+            function sizeMarkedText(pt) {
+                const marked = bodyEditor.querySelectorAll('[style*="xxx-large"]');
+                marked.forEach((el) => { el.style.fontSize = cssSize(pt); });
+                return marked.length;
+            }
+
+            function setTextSize(pt) {
+                const blocks = selectedBlocks();
+                const collapsed = !savedSelectionRange || savedSelectionRange.collapsed;
+                runCommand("fontSize", "7", true);
+                if (collapsed) {
+                    // An empty line takes the size at once; otherwise the next letters get it
+                    const block = blocks[0];
+                    if (block && !block.textContent.trim()) {
+                        block.style.fontSize = Number(pt) === STANDARD.pt ? "" : cssSize(pt);
+                        tidyStyle(block);
+                    }
+                    nextTextSize = pt;
+                    typingSize = pt;
+                    rememberSelection();
+                    updateToolbarState();
+                    return;
+                }
+                keepSelection(() => {
+                    sizeMarkedText(pt);
+                    liftSizes(blocks);
+                });
+                afterEdit();
+            }
+
+            function styleParagraphs(fn) {
+                focusEditor();
+                rememberSelection();
+                selectedBlocks().forEach((block) => { fn(block); tidyStyle(block); });
+                afterEdit();
+            }
+
+            function indentParagraphs(direction) {
+                focusEditor();
+                rememberSelection();
+                const blocks = selectedBlocks();
+                if (blocks.some((b) => b.closest("li, blockquote"))) {
+                    runCommand(direction > 0 ? "indent" : "outdent");
+                } else {
+                    blocks.filter((b) => !/^T[DH]$/.test(b.tagName)).forEach((b) => {
+                        const next = Math.min(360, Math.max(0, (parseFloat(b.style.marginLeft) || 0) + direction * INDENT_STEP));
+                        b.style.marginLeft = next ? next + "px" : "";
+                        tidyStyle(b);
+                    });
+                }
+                afterEdit();
+            }
+
+            function cursorAtBlockStart() {
+                const r = savedSelectionRange;
+                const block = r && r.collapsed && blockOf(r.startContainer);
+                if (!block) return null;
+                const before = document.createRange();
+                before.selectNodeContents(block);
+                before.setEnd(r.startContainer, r.startOffset);
+                return before.toString() === "" ? block : null;
+            }
+
+            function clearFormatting() {
+                const blocks = selectedBlocks();
+                const range = savedSelectionRange;
+                const all = allBlocks();
+                const whole = blocks.filter((b) => range && !range.collapsed && all.get(b).every((n) => n.nodeType !== Node.TEXT_NODE || !n.data.trim()
+                    || (isSelected(n, range) && (range.startContainer !== n || range.startOffset === 0) && (range.endContainer !== n || range.endOffset === n.length))));
+                runCommand("removeFormat");
+                whole.forEach((b) => {
+                    const width = /^T[DH]$/.test(b.tagName) ? b.style.width : "";
+                    b.removeAttribute("style");
+                    if (width) b.style.width = width;
+                });
+                rememberSelection();
+                const rest = blocks.filter((b) => !whole.includes(b) && b.style.fontSize);
+                if (rest.length && range && !range.collapsed) {
+                    runCommand("fontSize", "7", true);
+                    keepSelection(() => sizeMarkedText(STANDARD.pt));
+                }
+                afterEdit();
+            }
+
+            function markChosen(selector, isOn) {
+                document.querySelectorAll(selector).forEach((b) => b.setAttribute("aria-checked", String(Boolean(isOn(b)))));
+            }
+
+            // The menus show what the selected text has now (nothing ticked = mixed, like in Word)
+            function updateMenuValues() {
+                const range = savedSelectionRange;
+                const blocks = selectedBlocks();
+                const one = (list) => (new Set(list).size === 1 ? list[0] : null);
+                let size = nextTextSize;
+                if (size === null && range) {
+                    const all = allBlocks();
+                    const texts = range.collapsed ? [range.startContainer]
+                        : blocks.flatMap((b) => all.get(b) || []).filter((n) => n.nodeType === Node.TEXT_NODE && n.data.trim() && isSelected(n, range));
+                    size = one((texts.length ? texts : [range.startContainer]).map(sizeOf));
+                }
+                document.getElementById("rte-size-label").textContent = size === null ? "" : size;
+                markChosen("#rte-size-menu button", (b) => Number(b.dataset.pt) === Number(size));
+                const line = one(blocks.map((b) => Number(b.style.lineHeight || STANDARD.line)));
+                const gap = one(blocks.map((b) => b.style.marginBottom || STANDARD.gap));
+                markChosen("#rte-spacing-menu [data-lh]", (b) => Number(b.dataset.lh) === line);
+                markChosen("#rte-spacing-menu [data-pg]", (b) => b.dataset.pg === gap);
+                const list = currentList();
+                const kind = list ? list.style.listStyleType || (list.tagName === "OL" ? "decimal" : "disc") : "";
+                markChosen("#rte-list-menu button", (b) => b.dataset.listStyle === kind);
+                const align = one(blocks.map((b) => getComputedStyle(b).textAlign.replace("start", "left")));
+                [["justifyLeft", "left"], ["justifyCenter", "center"], ["justifyRight", "right"], ["justifyFull", "justify"]].forEach(([cmd, value]) => {
+                    const btn = document.querySelector(`#rte-toolbar [data-cmd=${cmd}]`);
+                    btn.classList.toggle("active", align === value);
+                    btn.setAttribute("aria-pressed", String(align === value));
+                });
+            }
+
+            function currentElement() {
+                const node = savedSelectionRange ? savedSelectionRange.startContainer : null;
+                if (!node || !bodyEditor.contains(node)) return null;
+                return node.nodeType === Node.ELEMENT_NODE ? node : node.parentElement;
+            }
+
+            function currentList() {
+                const list = currentElement()?.closest("ul, ol");
+                return list && bodyEditor.contains(list) ? list : null;
+            }
+
+            // ---- Menus: only one open, always inside the screen, Esc closes ----
+            const menus = [[sizeBtn, sizeMenu], [colorBtn, colorMenu], [listBtn, listMenu], [spacingBtn, spacingMenu], [tableBtn, tablePopover]];
+            function closeMenus() {
+                menus.forEach(([btn, menu]) => {
+                    menu.style.display = "none";
+                    btn.setAttribute("aria-expanded", "false");
+                });
+            }
+            menus.forEach(([btn, menu]) => {
+                btn.setAttribute("aria-expanded", "false");
+                onPress(btn, () => {
+                    const wasOpen = menu.style.display === "flex";
+                    closeMenus();
+                    if (wasOpen) return;
+                    menu.style.display = "flex";
+                    menu.style.marginLeft = "0px";
+                    btn.setAttribute("aria-expanded", "true");
+                    const limit = document.querySelector(".editor-card").getBoundingClientRect().right - 8;
+                    const over = menu.getBoundingClientRect().right - limit;
+                    if (over > 0) menu.style.marginLeft = -Math.ceil(over) + "px";
+                });
+            });
+            document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeMenus(); });
+
             function syncActiveTableState() {
                 const sel = window.getSelection();
                 const anchor = sel && sel.anchorNode ? (sel.anchorNode.nodeType === 1 ? sel.anchorNode : sel.anchorNode.parentElement) : null;
@@ -2203,163 +3046,119 @@
             }
 
             document.querySelectorAll("#rte-toolbar .rte-btn[data-cmd]").forEach((btn) => {
-                btn.addEventListener("mousedown", (e) => {
-                    e.preventDefault();
-                    bodyEditor.focus();
-                    document.execCommand(btn.dataset.cmd, false, null);
-                    saveDraft();
-                    renderPreview();
+                onPress(btn, () => {
+                    closeMenus();
+                    const cmd = btn.dataset.cmd;
+                    if (cmd === "undo") return stepHistory(-1);
+                    if (cmd === "redo") return stepHistory(1);
+                    if (cmd === "indent") return indentParagraphs(1);
+                    if (cmd === "outdent") return indentParagraphs(-1);
+                    if (cmd === "removeFormat") return clearFormatting();
+                    if (cmd.startsWith("justify")) {
+                        const align = { justifyLeft: "", justifyCenter: "center", justifyRight: "right", justifyFull: "justify" }[cmd];
+                        return styleParagraphs((b) => { b.style.textAlign = align; });
+                    }
+                    runCommand(cmd);
+                    afterEdit();
                 });
             });
 
-            listBtn.addEventListener("mousedown", (e) => {
-                e.preventDefault();
-                tablePopover.style.display = "none";
-                spacingMenu.style.display = "none";
-                listMenu.style.display = listMenu.style.display === "flex" ? "none" : "flex";
-            });
-
-            spacingBtn.addEventListener("mousedown", (e) => {
-                e.preventDefault();
-                tablePopover.style.display = "none";
-                listMenu.style.display = "none";
-                sizeMenu.style.display = "none";
-                colorMenu.style.display = "none";
-                spacingMenu.style.display = spacingMenu.style.display === "flex" ? "none" : "flex";
-            });
-
-            sizeBtn.addEventListener("mousedown", (e) => {
-                e.preventDefault();
-                tablePopover.style.display = "none";
-                listMenu.style.display = "none";
-                spacingMenu.style.display = "none";
-                colorMenu.style.display = "none";
-                sizeMenu.style.display = sizeMenu.style.display === "flex" ? "none" : "flex";
-            });
-
             document.querySelectorAll("#rte-size-menu button").forEach((btn) => {
-                btn.addEventListener("mousedown", (e) => {
-                    e.preventDefault();
-                    sizeMenu.style.display = "none";
-                    applyBodyFontSize(btn.dataset.fs);
-                    saveDraft();
-                    renderPreview();
+                onPress(btn, () => {
+                    closeMenus();
+                    setTextSize(btn.dataset.pt);
                 });
             });
 
             function applyTextColor(hex) {
-                if (savedSelectionRange) {
-                    const sel = window.getSelection();
-                    sel.removeAllRanges();
-                    sel.addRange(savedSelectionRange);
-                }
-                bodyEditor.focus();
-                try { document.execCommand("styleWithCSS", false, true); } catch (e) {}
-                document.execCommand("foreColor", false, hex);
-                if (colorDot) colorDot.style.background = hex;
-                saveDraft();
-                renderPreview();
+                closeMenus();
+                runCommand("foreColor", hex, true);
+                afterEdit();
             }
 
-            colorBtn.addEventListener("mousedown", (e) => {
-                e.preventDefault();
-                const sel = window.getSelection();
-                if (sel && sel.rangeCount > 0 && bodyEditor.contains(sel.anchorNode)) {
-                    savedSelectionRange = sel.getRangeAt(0).cloneRange();
-                }
-                tablePopover.style.display = "none";
-                listMenu.style.display = "none";
-                spacingMenu.style.display = "none";
-                sizeMenu.style.display = "none";
-                colorMenu.style.display = colorMenu.style.display === "flex" ? "none" : "flex";
-            });
-
             document.querySelectorAll("#rte-color-menu [data-color]").forEach((btn) => {
-                btn.addEventListener("mousedown", (e) => {
-                    e.preventDefault();
-                    colorMenu.style.display = "none";
-                    applyTextColor(btn.dataset.color);
-                });
+                onPress(btn, () => applyTextColor(btn.dataset.color));
             });
-
-            colorPicker.addEventListener("input", (e) => {
-                if (colorDot) colorDot.style.background = e.target.value;
-            });
-            colorPicker.addEventListener("change", (e) => {
-                colorMenu.style.display = "none";
-                applyTextColor(e.target.value);
-            });
+            colorPicker.addEventListener("change", (e) => applyTextColor(e.target.value));
 
             document.querySelectorAll("#rte-spacing-menu button[data-lh]").forEach((btn) => {
-                btn.addEventListener("mousedown", (e) => {
-                    e.preventDefault();
-                    spacingMenu.style.display = "none";
-                    applyLineHeight(btn.dataset.lh);
-                    saveDraft();
-                    renderPreview();
+                onPress(btn, () => {
+                    closeMenus();
+                    styleParagraphs((b) => { b.style.lineHeight = btn.dataset.lh === STANDARD.line ? "" : btn.dataset.lh; });
                 });
             });
 
             document.querySelectorAll("#rte-spacing-menu button[data-pg]").forEach((btn) => {
-                btn.addEventListener("mousedown", (e) => {
-                    e.preventDefault();
-                    spacingMenu.style.display = "none";
-                    applyParaGap(btn.dataset.pg);
-                    saveDraft();
-                    renderPreview();
+                onPress(btn, () => {
+                    closeMenus();
+                    styleParagraphs((b) => { b.style.marginBottom = btn.dataset.pg === STANDARD.gap ? "" : btn.dataset.pg; });
                 });
             });
 
             document.querySelectorAll("#rte-list-menu button").forEach((btn) => {
-                btn.addEventListener("mousedown", (e) => {
-                    e.preventDefault();
-                    listMenu.style.display = "none";
-                    bodyEditor.focus();
-                    document.execCommand(btn.dataset.listCmd, false, null);
-                    const sel = window.getSelection();
-                    const anchor = sel && sel.anchorNode ? (sel.anchorNode.nodeType === 1 ? sel.anchorNode : sel.anchorNode.parentElement) : null;
-                    const listEl = anchor ? anchor.closest("ul, ol") : null;
-                    if (listEl) listEl.style.listStyleType = btn.dataset.listStyle;
-                    saveDraft();
-                    renderPreview();
+                onPress(btn, () => {
+                    closeMenus();
+                    startList(btn.dataset.listCmd, btn.dataset.listStyle);
                 });
             });
 
-            tableBtn.addEventListener("mousedown", (e) => {
-                e.preventDefault();
-                listMenu.style.display = "none";
-                tablePopover.style.display = tablePopover.style.display === "flex" ? "none" : "flex";
-            });
+            function startList(command, style) {
+                const tag = command === "insertOrderedList" ? "OL" : "UL";
+                const list = currentList();
+                const now = list ? list.style.listStyleType || (list.tagName === "OL" ? "decimal" : "disc") : "";
+                // Same style again = remove the list. Another style = only change it.
+                if (!list || list.tagName !== tag || now === style) {
+                    runCommand(command);
+                    rememberSelection();
+                } else {
+                    focusEditor();
+                }
+                const listNow = currentList();
+                if (listNow) {
+                    listNow.style.listStyleType = style;
+                    // A list inside a paragraph is not valid: take it out
+                    const box = listNow.parentElement;
+                    if (/^(P|DIV)$/.test(box.tagName) && box !== bodyEditor && box.childNodes.length === 1) {
+                        keepSelection(() => box.replaceWith(listNow));
+                    }
+                }
+                afterEdit();
+            }
 
             document.getElementById("rte-table-insert").addEventListener("click", () => {
                 const rows = Math.min(15, Math.max(1, Number(document.getElementById("rte-table-rows").value) || 3));
                 const cols = Math.min(8, Math.max(1, Number(document.getElementById("rte-table-cols").value) || 2));
-                let html = "<table><thead><tr>";
-                for (let c = 0; c < cols; c++) html += `<th>Header ${c + 1}</th>`;
-                html += "</tr></thead><tbody>";
-                for (let r = 1; r < rows; r++) {
-                    html += "<tr>";
-                    for (let c = 0; c < cols; c++) html += "<td>Cell</td>";
-                    html += "</tr>";
+                closeMenus();
+                focusEditor();
+                const table = document.createElement("table");
+                const row = (tag) => `<tr>${`<${tag}><br></${tag}>`.repeat(cols)}</tr>`;
+                table.innerHTML = `<thead>${row("th")}</thead><tbody>${row("td").repeat(rows - 1)}</tbody>`;
+
+                // Put it after the line where the cursor is (or in its place, if that line is empty)
+                let block = savedSelectionRange ? savedSelectionRange.endContainer : null;
+                while (block && block !== bodyEditor && block.parentNode !== bodyEditor) block = block.parentNode;
+                if (!block || block === bodyEditor) bodyEditor.appendChild(table);
+                else {
+                    block.after(table);
+                    if (!block.textContent.trim() && !/^(TABLE|UL|OL)$/.test(block.nodeName)) block.remove();
                 }
-                html += "</tbody></table><p><br></p>";
-                tablePopover.style.display = "none";
-                bodyEditor.focus();
-                document.execCommand("insertHTML", false, html);
-                saveDraft();
-                renderPreview();
-                syncActiveTableState();
+                if (!table.nextElementSibling) {
+                    table.insertAdjacentHTML("afterend", "<p><br></p>");
+                }
+                placeCursor(table.querySelector("th, td"));
+                table.scrollIntoView({ block: "nearest" });
+                afterEdit();
             });
 
             function finishTableEdit(table) {
                 if (table && !table.querySelector("tr")) table.remove();
-                syncActiveTableState();
-                saveDraft();
-                renderPreview();
+                if (!bodyEditor.childNodes.length) bodyEditor.innerHTML = "<p><br></p>";
+                afterEdit();
+                if (activeTableCell) positionDragHandle(activeTableCell.closest("table"));
+                else dragHandle.style.display = "none";
             }
 
-            document.getElementById("tbl-add-row").addEventListener("mousedown", (e) => {
-                e.preventDefault();
+            onPress(document.getElementById("tbl-add-row"), () => {
                 if (!activeTableCell) return;
                 const row = activeTableCell.closest("tr");
                 const table = activeTableCell.closest("table");
@@ -2367,7 +3166,7 @@
                 const newRow = document.createElement("tr");
                 for (let i = 0; i < colCount; i++) {
                     const td = document.createElement("td");
-                    td.textContent = "Cell";
+                    td.innerHTML = "<br>";
                     newRow.appendChild(td);
                 }
                 if (row.parentElement.tagName === "THEAD") {
@@ -2379,25 +3178,39 @@
                 finishTableEdit(table);
             });
 
-            document.getElementById("tbl-del-row").addEventListener("mousedown", (e) => {
-                e.preventDefault();
+            onPress(document.getElementById("tbl-del-row"), () => {
                 if (!activeTableCell) return;
                 const row = activeTableCell.closest("tr");
                 const table = activeTableCell.closest("table");
+                const col = activeTableCell.cellIndex;
+                const all = Array.from(table.querySelectorAll("tr"));
+                const next = all[all.indexOf(row) + 1] || all[all.indexOf(row) - 1];
                 row.remove();
-                activeTableCell = null;
-                finishTableEdit(table);
+                keepCursorInTable(table, next && next.children[Math.min(col, next.children.length - 1)]);
             });
 
-            document.getElementById("tbl-add-col").addEventListener("mousedown", (e) => {
-                e.preventDefault();
+            // After deleting, the cursor stays in the table, so you can press the button again
+            function keepCursorInTable(table, cell) {
+                activeTableCell = cell || null;
+                if (cell) {
+                    placeCursor(cell);
+                } else {
+                    const after = table.nextElementSibling || table.previousElementSibling;
+                    table.remove();
+                    if (!bodyEditor.childNodes.length) bodyEditor.innerHTML = "<p><br></p>";
+                    placeCursor(after && bodyEditor.contains(after) ? after : bodyEditor.firstChild);
+                }
+                finishTableEdit(cell ? table : null);
+            }
+
+            onPress(document.getElementById("tbl-add-col"), () => {
                 if (!activeTableCell) return;
                 const table = activeTableCell.closest("table");
                 const colIdx = activeTableCell.cellIndex;
                 table.querySelectorAll("tr").forEach((tr) => {
                     const isHead = tr.parentElement.tagName === "THEAD" || tr.querySelector("th");
                     const cell = document.createElement(isHead ? "th" : "td");
-                    cell.textContent = isHead ? "Header" : "Cell";
+                    cell.innerHTML = "<br>";
                     const ref = tr.children[colIdx];
                     if (ref) ref.after(cell);
                     else tr.appendChild(cell);
@@ -2405,17 +3218,17 @@
                 finishTableEdit(table);
             });
 
-            document.getElementById("tbl-del-col").addEventListener("mousedown", (e) => {
-                e.preventDefault();
+            onPress(document.getElementById("tbl-del-col"), () => {
                 if (!activeTableCell) return;
                 const table = activeTableCell.closest("table");
                 const colIdx = activeTableCell.cellIndex;
+                const row = activeTableCell.closest("tr");
                 table.querySelectorAll("tr").forEach((tr) => {
                     if (tr.children[colIdx]) tr.children[colIdx].remove();
                     if (!tr.children.length) tr.remove();
                 });
-                activeTableCell = null;
-                finishTableEdit(table);
+                const left = row.children;
+                keepCursorInTable(table, left[Math.min(colIdx, left.length - 1)]);
             });
 
             function normalizeEditorBlocks() {
@@ -2437,7 +3250,7 @@
                             if (parts.length > 1) {
                                 const frag = document.createDocumentFragment();
                                 parts.forEach((part) => {
-                                    const p = document.createElement("p");
+                                    const p = node.tagName === "P" ? node.cloneNode(false) : document.createElement("p");
                                     p.innerHTML = part.trim() ? part : "<br>";
                                     frag.appendChild(p);
                                 });
@@ -2473,8 +3286,8 @@
                 targetTable = table;
                 const wrapRect = editorWrap.getBoundingClientRect();
                 const tblRect = table.getBoundingClientRect();
-                dragHandle.style.top = Math.max(2, tblRect.top - wrapRect.top - 10) + "px";
-                dragHandle.style.left = Math.max(6, tblRect.left - wrapRect.left) + "px";
+                dragHandle.style.top = Math.max(2, tblRect.top - wrapRect.top + 2) + "px";
+                dragHandle.style.left = Math.max(1, tblRect.left - wrapRect.left - 18) + "px";
                 dragHandle.style.display = "inline-flex";
             }
 
@@ -2501,6 +3314,51 @@
                     scheduleHideHandle();
                 }
             });
+
+            // Drag the line between two columns to change their width
+            let colDrag = null;
+            function columnBorderAt(e) {
+                if (e.pointerType === "touch") return null;
+                const cell = e.target.closest && e.target.closest("td, th");
+                if (!cell || !bodyEditor.contains(cell)) return null;
+                const r = cell.getBoundingClientRect();
+                if (r.right - e.clientX < 6 && cell.nextElementSibling) return cell;
+                if (e.clientX - r.left < 6 && cell.previousElementSibling) return cell.previousElementSibling;
+                return null;
+            }
+            bodyEditor.addEventListener("pointermove", (e) => {
+                if (!colDrag) {
+                    bodyEditor.classList.toggle("col-resize", Boolean(columnBorderAt(e)));
+                    return;
+                }
+                const { table, col, startX, width, sizes } = colDrag;
+                const both = sizes[col] + sizes[col + 1];
+                const left = Math.min(both - 6, Math.max(6, sizes[col] + ((e.clientX - startX) / width) * 100));
+                table.querySelectorAll("tr").forEach((tr) => {
+                    if (tr.children[col]) tr.children[col].style.width = left.toFixed(1) + "%";
+                    if (tr.children[col + 1]) tr.children[col + 1].style.width = (both - left).toFixed(1) + "%";
+                });
+            });
+            bodyEditor.addEventListener("pointerdown", (e) => {
+                const cell = e.button === 0 ? columnBorderAt(e) : null;
+                if (!cell) return;
+                e.preventDefault();
+                const table = cell.closest("table");
+                const width = table.getBoundingClientRect().width;
+                const sizes = Array.from(cell.parentElement.children).map((c) => (c.getBoundingClientRect().width / width) * 100);
+                table.querySelectorAll("tr").forEach((tr) => Array.from(tr.children).forEach((c, i) => {
+                    if (sizes[i]) c.style.width = sizes[i].toFixed(1) + "%";
+                }));
+                colDrag = { table, col: cell.cellIndex, startX: e.clientX, width, sizes };
+                bodyEditor.setPointerCapture(e.pointerId);
+            });
+            bodyEditor.addEventListener("mousedown", (e) => { if (colDrag) e.preventDefault(); });
+            ["pointerup", "pointercancel"].forEach((type) => bodyEditor.addEventListener(type, () => {
+                if (!colDrag) return;
+                colDrag = null;
+                bodyEditor.classList.remove("col-resize");
+                afterEdit();
+            }));
 
             bodyEditor.addEventListener("scroll", () => {
                 if (targetTable && dragHandle.style.display !== "none") {
@@ -2566,6 +3424,7 @@
                 if (!dragState) return;
                 const { table, cell, target, after } = dragState;
                 table.style.opacity = "";
+                if (!table.getAttribute("style")) table.removeAttribute("style");
                 dropLine.style.display = "none";
                 if (target && target !== table) {
                     bodyEditor.insertBefore(table, after ? target.nextSibling : target);
@@ -2636,13 +3495,11 @@
                 finishTableEdit(table);
             }
 
-            document.getElementById("tbl-move-up").addEventListener("mousedown", (e) => {
-                e.preventDefault();
+            onPress(document.getElementById("tbl-move-up"), () => {
                 moveActiveTable("up");
             });
 
-            document.getElementById("tbl-move-down").addEventListener("mousedown", (e) => {
-                e.preventDefault();
+            onPress(document.getElementById("tbl-move-down"), () => {
                 moveActiveTable("down");
             });
 
@@ -2673,36 +3530,78 @@
                 finishTableEdit(table);
             }
 
-            document.getElementById("tbl-col-narrow").addEventListener("mousedown", (e) => { e.preventDefault(); adjustColWidth(-5); });
-            document.getElementById("tbl-col-wide").addEventListener("mousedown", (e) => { e.preventDefault(); adjustColWidth(5); });
-            document.getElementById("tbl-row-compact").addEventListener("mousedown", (e) => { e.preventDefault(); adjustRowPadding(-2); });
-            document.getElementById("tbl-row-tall").addEventListener("mousedown", (e) => { e.preventDefault(); adjustRowPadding(2); });
+            onPress(document.getElementById("tbl-col-narrow"), () => { adjustColWidth(-5); });
+            onPress(document.getElementById("tbl-col-wide"), () => { adjustColWidth(5); });
+            onPress(document.getElementById("tbl-row-compact"), () => { adjustRowPadding(-2); });
+            onPress(document.getElementById("tbl-row-tall"), () => { adjustRowPadding(2); });
 
-            document.getElementById("tbl-del-all").addEventListener("mousedown", (e) => {
-                e.preventDefault();
+            onPress(document.getElementById("tbl-del-all"), async () => {
                 if (!activeTableCell) return;
                 const table = activeTableCell.closest("table");
-                if (table) table.remove();
-                activeTableCell = null;
-                finishTableEdit(null);
+                const cell = activeTableCell;
+                // An empty table goes away without a question
+                if (table.textContent.trim() && !(await askPopup({
+                    title: "Delete this table?",
+                    text: "The table and all its text will be deleted. You can bring it back with Undo.",
+                    ok: "Delete table",
+                    danger: true
+                }))) {
+                    // Back to the same cell, so you can go on writing
+                    bodyEditor.focus({ preventScroll: true });
+                    placeCursor(cell, false);
+                    syncActiveTableState();
+                    return;
+                }
+                if (!bodyEditor.contains(table)) return;
+                keepCursorInTable(table, null);
             });
 
             document.addEventListener("click", (e) => {
-                if (!e.target.closest("#rte-table-btn") && !e.target.closest("#rte-table-popover")) {
-                    tablePopover.style.display = "none";
+                if (!e.target.closest(".rte-toolbar")) closeMenus();
+            });
+
+            document.addEventListener("selectionchange", () => {
+                const old = savedSelectionRange;
+                if (!rememberSelection()) return;
+                const r = savedSelectionRange;
+                if (!old || old.startContainer !== r.startContainer || old.startOffset !== r.startOffset || !r.collapsed) nextTextSize = null;
+                syncActiveTableState();
+                updateToolbarState();
+            });
+
+            // Every line is a real paragraph, also the first one
+            document.execCommand("defaultParagraphSeparator", false, "p");
+            bodyEditor.addEventListener("focus", () => {
+                if (!bodyEditor.firstChild) {
+                    bodyEditor.innerHTML = "<p><br></p>";
+                    placeCursor(bodyEditor.firstChild);
                 }
-                if (!e.target.closest("#rte-list-btn") && !e.target.closest("#rte-list-menu")) {
-                    listMenu.style.display = "none";
+            });
+            bodyEditor.addEventListener("beforeinput", (e) => {
+                if (e.inputType === "historyUndo") { e.preventDefault(); stepHistory(-1); }
+                if (e.inputType === "historyRedo") { e.preventDefault(); stepHistory(1); }
+            });
+            bodyEditor.addEventListener("input", (e) => {
+                if (commandRunning) return; // the button records its own step
+                const first = bodyEditor.firstChild;
+                if (first && !e.isComposing && (first.nodeType === Node.TEXT_NODE || /^(SPAN|B|I|U|STRONG|EM)$/.test(first.nodeName)) && first.textContent.trim()) {
+                    document.execCommand("formatBlock", false, "p");
                 }
-                if (!e.target.closest("#rte-spacing-btn") && !e.target.closest("#rte-spacing-menu")) {
-                    spacingMenu.style.display = "none";
+                if (typingSize !== null && sizeMarkedText(typingSize)) typingSize = null;
+                // "- " or "1. " at the start of a line begins a list
+                if (e.inputType === "insertText" && e.data === " ") {
+                    rememberSelection();
+                    const block = savedSelectionRange && blockOf(savedSelectionRange.startContainer);
+                    const start = block && block.tagName === "P" ? block.textContent.replace(/\u00A0/g, " ") : "";
+                    if (/^([-*\u2022]|1[.)]) $/.test(start)) {
+                        afterEdit();
+                        block.innerHTML = "<br>";
+                        placeCursor(block);
+                        startList(/^1/.test(start) ? "insertOrderedList" : "insertUnorderedList", /^1/.test(start) ? "decimal" : "disc");
+                        return;
+                    }
                 }
-                if (!e.target.closest("#rte-size-btn") && !e.target.closest("#rte-size-menu")) {
-                    sizeMenu.style.display = "none";
-                }
-                if (!e.target.closest("#rte-color-btn") && !e.target.closest("#rte-color-menu")) {
-                    colorMenu.style.display = "none";
-                }
+                afterEdit({ typing: /^(insertText|insertCompositionText|deleteContent)/.test(e.inputType || "") });
             });
 
             bodyEditor.addEventListener("keyup", syncActiveTableState);
@@ -2742,6 +3641,11 @@
             window.addEventListener("resize", fitPreviewZoom);
 
             bodyEditor.addEventListener("keydown", (e) => {
+                if ((e.metaKey || e.ctrlKey) && !e.altKey && /^[zy]$/i.test(e.key)) {
+                    e.preventDefault();
+                    stepHistory(e.key.toLowerCase() === "y" || e.shiftKey ? 1 : -1);
+                    return;
+                }
                 if (e.key === "Tab") {
                     e.preventDefault();
                     const sel = window.getSelection();
@@ -2757,52 +3661,100 @@
                             range.selectNodeContents(nextCell);
                             sel.removeAllRanges();
                             sel.addRange(range);
+                        } else if (!e.shiftKey) {
+                            // Tab in the last cell adds a new row
+                            const row = cell.closest("tr");
+                            const newRow = document.createElement("tr");
+                            newRow.innerHTML = "<td><br></td>".repeat(row.children.length);
+                            const tbody = table.querySelector("tbody") || table.appendChild(document.createElement("tbody"));
+                            tbody.appendChild(newRow);
+                            placeCursor(newRow.firstChild);
+                            afterEdit();
                         }
                         return;
                     }
-                    if (anchor && anchor.closest("li")) {
-                        document.execCommand(e.shiftKey ? "outdent" : "indent", false, null);
-                    } else if (!e.shiftKey) {
-                        document.execCommand("insertText", false, "\u00A0\u00A0\u00A0\u00A0");
+                    rememberSelection();
+                    if (e.shiftKey) {
+                        indentParagraphs(-1);
+                    } else if (!sel.isCollapsed || (anchor && anchor.closest("li")) || cursorAtBlockStart()) {
+                        indentParagraphs(1);
                     } else {
-                        document.execCommand("outdent", false, null);
+                        document.execCommand("insertText", false, "\u00A0\u00A0\u00A0\u00A0");
                     }
-                    saveDraft();
-                    renderPreview();
+                    return;
+                }
+                if (e.key === "Backspace") {
+                    // At the start of an indented line: remove the indent first
+                    rememberSelection();
+                    const block = cursorAtBlockStart();
+                    if (block && parseFloat(block.style.marginLeft) > 0) {
+                        e.preventDefault();
+                        indentParagraphs(-1);
+                    }
                 }
             });
+
+            // Copy and paste inside the letter keeps sizes, colours and spacing
+            ["copy", "cut"].forEach((type) => bodyEditor.addEventListener(type, (e) => {
+                if (!rememberSelection() || savedSelectionRange.collapsed || !e.clipboardData) return;
+                const range = savedSelectionRange;
+                const box = document.createElement("div");
+                box.appendChild(range.cloneContents());
+                const common = range.commonAncestorContainer;
+                for (let el = common.nodeType === Node.ELEMENT_NODE ? common : common.parentElement; el && el !== bodyEditor && !/^(P|DIV|LI|UL|OL|TD|TH|TR|TBODY|THEAD|TABLE|BLOCKQUOTE)$/.test(el.tagName); el = el.parentElement) {
+                    const wrap = el.cloneNode(false);
+                    wrap.append(...box.childNodes);
+                    box.appendChild(wrap);
+                }
+                e.preventDefault();
+                e.clipboardData.setData("text/html", "<!--yatramore-letter-->" + sanitizeBodyHtml(box.innerHTML));
+                e.clipboardData.setData("text/plain", window.getSelection().toString());
+                if (type === "cut") {
+                    runCommand("delete");
+                    afterEdit();
+                }
+            }));
 
             bodyEditor.addEventListener("paste", (e) => {
                 const html = e.clipboardData?.getData("text/html");
-                if (html) {
-                    e.preventDefault();
-                    document.execCommand("insertHTML", false, sanitizeBodyHtml(html));
-                    saveDraft();
-                    renderPreview();
-                    return;
+                const plain = e.clipboardData?.getData("text/plain") || "";
+                e.preventDefault();
+                const inCell = Boolean(currentElement()?.closest("td, th"));
+                const escaped = (t) => { const d = document.createElement("div"); d.textContent = t; return d.innerHTML; };
+                let clean;
+                if (html && !inCell) {
+                    // Line breaks between tags are only code, not empty lines
+                    const tpl = document.createElement("template");
+                    tpl.innerHTML = sanitizeBodyHtml(html, !html.includes("<!--yatramore-letter-->")).replace(/\r?\n/g, " ");
+                    Array.from(tpl.content.childNodes).forEach((n) => {
+                        if (n.nodeType === Node.TEXT_NODE && !n.data.trim() && tpl.content.children.length) n.remove();
+                    });
+                    clean = tpl.innerHTML.trim();
+                } else {
+                    const lines = plain.replace(/\r\n/g, "\n").split("\n");
+                    clean = inCell || lines.length === 1
+                        ? lines.map(escaped).join("<br>")
+                        : lines.map((l) => `<p>${l.trim() ? escaped(l) : "<br>"}</p>`).join("");
                 }
-                const plain = e.clipboardData?.getData("text/plain");
-                if (plain && plain.includes("\n")) {
-                    e.preventDefault();
-                    const pHtml = plain.replace(/\r\n/g, "\n").split("\n").map((line) => {
-                        if (!line.trim()) return "<p><br></p>";
-                        const tmp = document.createElement("div");
-                        tmp.textContent = line;
-                        return `<p>${tmp.innerHTML}</p>`;
-                    }).join("");
-                    document.execCommand("insertHTML", false, pHtml);
-                    saveDraft();
-                    renderPreview();
-                }
+                if (clean) document.execCommand("insertHTML", false, clean);
+                afterEdit();
             });
 
-            ["doc-id", "doc-date", "rec-name", "rec-title", "rec-company", "salutation-custom", "doc-subject", "doc-body", "doc-warmth", "doc-signoff"].forEach((id) => {
+            ["doc-id", "doc-date", "rec-name", "rec-title", "rec-company", "salutation-custom", "doc-subject", "doc-warmth", "doc-signoff"].forEach((id) => {
                 document.getElementById(id).addEventListener("input", () => {
                     saveDraft();
                     renderPreview();
                 });
             });
 
+            // Status colour: green = done, orange = wait, red = problem
+            const statusBox = document.getElementById("studio-status");
+            new MutationObserver(() => {
+                const text = statusBox.textContent;
+                statusBox.dataset.kind = text.startsWith("\u2705") ? "ok" : text.startsWith("\u26A0") ? "warn" : /^(Error|Please)/.test(text) ? "error" : "";
+            }).observe(statusBox, { childList: true, characterData: true, subtree: true });
+
+            resetHistory();
             document.getElementById("sync-pending-btn").addEventListener("click", syncPendingQueue);
             document.getElementById("refresh-docs-btn").addEventListener("click", () => loadRegistry({ append: false }));
             document.getElementById("load-more-docs-btn").addEventListener("click", () => loadRegistry({ append: true }));
@@ -2813,7 +3765,13 @@
                     loadRegistry({ append: false });
                 }, 350);
             });
-            document.getElementById("lock-now-btn").addEventListener("click", () => {
+            document.getElementById("lock-now-btn").addEventListener("click", async () => {
+                const waiting = (await getPendingItems().catch(() => [])).length;
+                if (waiting && !(await askPopup({
+                    title: "Lock the studio?",
+                    text: `${waiting === 1 ? "1 letter is" : waiting + " letters are"} not registered yet, so the QR does not work. They stay saved on this device. Tap "Sync Pending" when you come back.`,
+                    ok: "Lock anyway"
+                }))) return;
                 sessionStorage.removeItem(SESSION_PASS_KEY);
                 location.reload();
             });
@@ -2822,7 +3780,7 @@
             window.addEventListener("offline", updateNetworkUI);
 
             document.getElementById("generate-btn").addEventListener("click", async () => {
-                const docId = document.getElementById("doc-id").value.trim();
+                let docId = document.getElementById("doc-id").value.trim();
                 const recipient = document.getElementById("rec-name").value.trim();
                 const dateStr = document.getElementById("doc-date").value.trim();
                 const subject = document.getElementById("doc-subject").value.trim();
@@ -2833,18 +3791,37 @@
 
                 if (!docId || !recipient || (!bodyText && !hasTable)) {
                     statusEl.style.display = "block";
-                    statusEl.textContent = "Please fill in Document ID, Recipient Name, and Body Text.";
+                    const missing = [
+                        ["doc-id", !docId, "the document ID"],
+                        ["rec-name", !recipient, "the recipient name"],
+                        ["doc-body", !bodyText && !hasTable, "the letter text"]
+                    ].filter((f) => f[1]);
+                    statusEl.textContent = "Please write " + missing.map((f) => f[2]).join(" and ") + ".";
+                    missing.forEach(([id]) => {
+                        const el = document.getElementById(id);
+                        el.classList.add("missing");
+                        el.addEventListener("input", () => { el.classList.remove("missing"); statusEl.style.display = "none"; }, { once: true });
+                    });
+                    const firstMissing = document.getElementById(missing[0][0]);
+                    firstMissing.focus({ preventScroll: true });
+                    firstMissing.scrollIntoView({ block: "center" });
                     return;
                 }
 
                 genBtn.disabled = true;
-                genBtn.textContent = "Generating & Compressing PDF...";
+                genBtn.textContent = "Making your PDF...";
                 statusEl.style.display = "block";
                 statusEl.textContent = "Rendering A4 PDF with custom QR...";
 
                 try {
+                    if (getUsedIds().includes(docId)) {
+                        docId = generateComplexDocId();
+                        document.getElementById("doc-id").value = docId;
+                    }
                     await renderPreview();
                     const { downloadBlob, driveBlob } = await buildDualPdfBlobs();
+                    const pageCount = document.querySelectorAll("#preview-pages .a4-page").length;
+                    const showSubject = document.getElementById("show-subject").checked;
                     const dlKb = Math.round(downloadBlob.size / 1024);
                     const driveKb = Math.round(driveBlob.size / 1024);
                     const safeName = recipient.toLowerCase().replace(/[^a-z0-9]+/g, "_");
@@ -2858,31 +3835,47 @@
                     a.click();
                     URL.revokeObjectURL(dlUrl);
 
+                    markIdUsed(docId);
+
                     const pdfBase64 = await blobToBase64(driveBlob);
-                    const payload = { docId, recipient, date: dateStr, subject, pdfBase64, filename };
+                    const payload = {
+                        docId, recipient, date: dateStr, subject, pdfBase64, filename,
+                        pages: pageCount, showSubject,
+                        // Two files exist: the PDF you send and the smaller copy in Drive. Both are originals.
+                        pdfHash: await fingerprintOf(downloadBlob),
+                        driveHash: await fingerprintOf(driveBlob)
+                    };
                     const adminKey = sessionStorage.getItem(SESSION_PASS_KEY);
 
+                    // Put it in the queue first: if the internet drops now, the letter is not lost
+                    await savePendingItem(payload);
+
+                    let res = null;
                     if (navigator.onLine) {
                         statusEl.textContent = `Downloaded (${dlKb} KB)! Saving compressed copy (${driveKb} KB) to Drive & verifying QR...`;
-                        const res = await callGas({ action: "issueDocument", adminKey, ...payload });
-                        if (res.status === "success") {
-                            statusEl.textContent = `✅ Done! Downloaded (${dlKb} KB) & Drive copy (${driveKb} KB) verified for ${docId}.`;
-                            loadRegistry();
-                        } else {
-                            await savePendingItem(payload);
-                            await refreshPendingBadge();
-                            statusEl.textContent = `⚠️ Downloaded (${dlKb} KB), Drive copy (${driveKb} KB) queued (${res.message || "GAS error"}).`;
+                        try {
+                            res = await callGas({ action: "issueDocument", adminKey, ...payload });
+                        } catch (e) {
+                            res = { status: "error", message: "no connection to the server" };
                         }
-                    } else {
-                        await savePendingItem(payload);
-                        await refreshPendingBadge();
-                        statusEl.textContent = `📴 Offline: Downloaded (${dlKb} KB)! Drive copy (${driveKb} KB) queued to sync when online.`;
                     }
+
+                    if (res && res.status === "success") {
+                        await removePendingItem(docId);
+                        statusEl.textContent = `✅ Done! Downloaded (${dlKb} KB) & Drive copy (${driveKb} KB) verified for ${docId}.`;
+                        loadRegistry();
+                    } else if (res && res.status === "duplicate") {
+                        await removePendingItem(docId);
+                        showDuplicateMessage(payload);
+                    } else {
+                        statusEl.textContent = `⚠️ Downloaded (${dlKb} KB), but NOT registered yet (${res ? res.message || "server error" : "you are offline"}). The QR will not work until you tap "Sync Pending". Wait before sending the letter.`;
+                    }
+                    await refreshPendingBadge();
                 } catch (err) {
                     statusEl.textContent = "Error: " + err.message;
                 } finally {
                     genBtn.disabled = false;
-                    genBtn.textContent = "Generate";
+                    genBtn.textContent = "Generate PDF";
                 }
             });
         }

@@ -1247,7 +1247,7 @@
             return { wrap, inp };
         };
         const fFood = makeOptField('food', 'Favorite food', 'comfortFood');
-        const fHoliday = makeOptField('holiday', 'Big holiday', 'holiday');
+        const fHoliday = makeOptField('holiday', 'Favorite celebration (family festivity)', 'holiday');
         const fRelative = makeOptField('relative', 'A relative (who visits/texts)', 'relativeTitle');
         optWrap.appendChild(fFood.wrap);
         optWrap.appendChild(fHoliday.wrap);
